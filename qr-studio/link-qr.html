@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>Link QR Designer | Rifora Studio</title>
+
+<style>
+:root{
+ --bg:#071426;
+ --panel:#10243d;
+ --panel2:#142d49;
+ --blue:#2878e8;
+ --gold:#efc45b;
+ --white:#f5f8ff;
+ --muted:#9eb1ca;
+ --border:rgba(255,255,255,.10);
+ --green:#43d49a;
+ --red:#ff8181;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,"Noto Sans Bengali",sans-serif;
+ background:
+ radial-gradient(ellipse at 10% 0%,rgba(35,105,190,.22),transparent 38%),
+ radial-gradient(ellipse at 90% 25%,rgba(239,196,91,.08),transparent 32%),
+ var(--bg);
+ color:var(--white);
+ min-height:100vh;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.topbar{
+ position:sticky;top:0;z-index:20;
+ background:rgba(7,20,38,.95);
+ border-bottom:1px solid var(--border);
+}
+.nav{
+ max-width:1250px;margin:auto;padding:14px 22px;
+ display:flex;align-items:center;justify-content:space-between;gap:15px;
+}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:white}
+.brand-icon{
+ width:44px;height:44px;border-radius:13px;
+ background:linear-gradient(135deg,#3287f5,#104b9e);
+ display:flex;align-items:center;justify-content:center;font-size:24px;
+ box-shadow:0 7px 22px rgba(30,105,220,.3);
+}
+.brand-name{font-size:19px;font-weight:800;letter-spacing:1px}
+.brand-name span{color:var(--gold)}
+.brand-sub{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:3px}
+.nav-right{display:flex;gap:10px}
+.nav-link{
+ color:#dceaff;text-decoration:none;border:1px solid var(--border);
+ padding:10px 15px;border-radius:9px;font-size:12px;
+}
+.nav-link:hover{background:var(--panel2)}
+.page{max-width:1250px;margin:auto;padding:35px 22px 60px}
+.breadcrumb{font-size:12px;color:var(--muted);margin-bottom:25px}
+.breadcrumb a{color:#83b7ff;text-decoration:none}
+.hero{
+ display:flex;justify-content:space-between;align-items:center;
+ gap:25px;margin-bottom:28px;
+}
+.hero-text{max-width:750px}
+.eyebrow{
+ display:inline-block;padding:7px 13px;border-radius:30px;
+ background:rgba(40,120,232,.13);
+ border:1px solid rgba(40,120,232,.28);
+ color:#8dbdff;font-size:11px;font-weight:bold;letter-spacing:.6px;
+}
+.hero h1{font-size:clamp(28px,4vw,43px);margin:16px 0 12px;line-height:1.2}
+.hero h1 span{color:var(--gold)}
+.hero p{color:var(--muted);line-height:1.9;font-size:14px;margin:0}
+.hero-icon{
+ width:105px;height:105px;flex-shrink:0;border-radius:26px;
+ background:linear-gradient(145deg,rgba(40,120,232,.24),rgba(239,196,91,.08));
+ border:1px solid rgba(239,196,91,.25);
+ display:flex;align-items:center;justify-content:center;font-size:48px;
+}
+.quick-section{
+ background:rgba(16,36,61,.78);
+ border:1px solid var(--border);
+ border-radius:15px;padding:20px;margin-bottom:22px;
+}
+.section-heading{font-size:15px;font-weight:bold;margin:0 0 6px}
+.section-sub{font-size:11px;color:var(--muted);margin:0 0 16px}
+.quick-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.quick-btn{
+ background:#102b49;border:1px solid #294968;
+ color:#e5f0ff;border-radius:11px;padding:13px 8px;
+ text-align:center;font-size:12px;transition:.2s;
+}
+.quick-btn:hover{border-color:#438cf1;background:#173b63;transform:translateY(-2px)}
+.quick-icon{display:block;font-size:23px;margin-bottom:7px}
+.workspace{
+ display:grid;grid-template-columns:minmax(0,1.1fr) minmax(310px,.9fr);
+ gap:20px;align-items:start;
+}
+.card{
+ background:linear-gradient(145deg,rgba(20,45,73,.97),rgba(12,31,53,.98));
+ border:1px solid var(--border);border-radius:17px;
+ padding:23px;box-shadow:0 15px 40px rgba(0,0,0,.16);
+}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:21px}
+.step{
+ width:36px;height:36px;border-radius:10px;
+ display:flex;align-items:center;justify-content:center;
+ color:#94c1ff;background:rgba(40,120,232,.16);font-weight:bold;
+}
+.card-head h2{font-size:17px;margin:0}
+.card-head p{font-size:11px;color:var(--muted);margin:5px 0 0}
+.field{margin-bottom:19px}
+.field-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:9px}
+label{font-size:12px;font-weight:bold;color:#e7f0ff}
+input[type=text],select{
+ width:100%;height:46px;padding:0 13px;
+ border:1px solid #344e6c;border-radius:9px;
+ background:#091a2d;color:#fff;outline:none;font-size:14px;
+}
+input:focus,select:focus{
+ border-color:#438cf1;box-shadow:0 0 0 3px rgba(40,120,232,.13);
+}
+input::placeholder{color:#7186a1}
+.url-help{color:var(--muted);font-size:11px;line-height:1.7;margin-top:8px}
+.url-status{font-size:11px;margin-top:8px;min-height:16px}
+.url-status.good{color:var(--green)}
+.url-status.bad{color:var(--red)}
+.settings-title{
+ font-size:13px;font-weight:bold;color:#e9f2ff;
+ border-top:1px solid var(--border);padding-top:18px;margin:4px 0 16px;
+}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.color-control{
+ display:flex;align-items:center;gap:10px;
+ border:1px solid #344e6c;background:#091a2d;
+ padding:5px 9px;border-radius:9px;height:44px;
+}
+input[type=color]{width:32px;height:30px;border:0;padding:0;background:transparent;cursor:pointer}
+.color-value{font-size:12px;color:#c6d6ea}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{
+ border:0;border-radius:10px;padding:13px 17px;
+ font-size:12px;font-weight:bold;transition:.2s;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.primary{background:linear-gradient(135deg,#3287f5,#1559b8);color:white}
+.gold{background:linear-gradient(135deg,#f7d77e,#e7b643);color:#17253a}
+.light{background:#203b5a;color:#dceaff;border:1px solid var(--border)}
+.preview-card{position:sticky;top:92px}
+.preview-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}
+.preview-head h2{font-size:17px;margin:0}
+.live{
+ background:rgba(67,212,154,.1);color:var(--green);
+ padding:7px 10px;border-radius:20px;font-size:10px;font-weight:bold;
+}
+.qr-stage{
+ min-height:310px;background:
+ radial-gradient(circle at center,rgba(40,120,232,.12),transparent 65%),#091a2d;
+ border:1px dashed #405b7a;border-radius:14px;
+ display:flex;align-items:center;justify-content:center;
+ padding:20px;overflow:hidden;
+}
+#qrcode{display:none;background:#fff;padding:12px;border-radius:5px;max-width:100%}
+#qrcode img,#qrcode canvas{display:block;max-width:100%;height:auto}
+.empty{text-align:center;color:var(--muted)}
+.empty-icon{font-size:47px;margin-bottom:12px}
+.empty strong{display:block;color:#dceaff;font-size:13px;margin-bottom:7px}
+.empty p{font-size:11px;line-height:1.7;margin:0}
+.preview-info{
+ display:flex;justify-content:space-between;gap:10px;
+ border-bottom:1px solid var(--border);padding:13px 2px;
+ color:var(--muted);font-size:11px;
+}
+.preview-info strong{color:#eaf2ff}
+.link-display{
+ display:none;margin-top:13px;padding:12px;
+ background:#091a2d;border:1px solid var(--border);
+ border-radius:9px;overflow-wrap:anywhere;
+ color:#a9caff;font-size:11px;line-height:1.7;
+}
+.download{width:100%;margin-top:16px}
+.status{text-align:center;font-size:11px;line-height:1.7;min-height:19px;margin-top:12px;color:var(--gold)}
+.tips{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:21px;
+}
+.tip{
+ padding:17px;border:1px solid var(--border);
+ border-radius:12px;background:rgba(16,36,61,.72);
+}
+.tip-icon{font-size:23px;margin-bottom:9px}
+.tip strong{font-size:12px;display:block;margin-bottom:6px}
+.tip p{font-size:11px;color:var(--muted);line-height:1.7;margin:0}
+.footer{
+ border-top:1px solid var(--border);text-align:center;
+ padding:25px 15px;color:#8095af;font-size:11px;line-height:1.8;
+}
+.footer strong{color:var(--gold)}
+@media(max-width:850px){
+ .workspace{grid-template-columns:1fr}
+ .preview-card{position:static}
+ .hero-icon{width:80px;height:80px;font-size:37px}
+}
+@media(max-width:600px){
+ .page{padding:25px 14px 40px}
+ .nav{padding:12px 14px}
+ .brand-name{font-size:16px}
+ .brand-icon{width:38px;height:38px}
+ .nav-link{font-size:10px;padding:9px}
+ .hero{align-items:flex-start}
+ .hero-icon{width:62px;height:62px;font-size:28px}
+ .hero p{font-size:12px}
+ .card{padding:17px}
+ .quick-grid{grid-template-columns:repeat(3,1fr)}
+ .settings-grid{grid-template-columns:1fr}
+ .tips{grid-template-columns:1fr}
+ .qr-stage{min-height:270px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+ <nav class="nav">
+  <a class="brand" href="index.html">
+   <div class="brand-icon">◈</div>
+   <div>
+    <div class="brand-name">RIFORA <span>STUDIO</span></div>
+    <div class="brand-sub">CREATE • DESIGN • TOOLS</div>
+   </div>
+  </a>
+  <div class="nav-right">
+   <a class="nav-link" href="index.html">← QR Studio Home</a>
+  </div>
+ </nav>
+</header>
+
+<main class="page">
+
+ <div class="breadcrumb">
+  <a href="index.html">QR Studio</a> › Link QR Designer
+ </div>
+
+ <section class="hero">
+  <div class="hero-text">
+   <div class="eyebrow">✦ PROFESSIONAL QR DESIGN TOOL</div>
+   <h1>Link <span>QR Designer</span></h1>
+   <p>
+    ওয়েবসাইট, সোশ্যাল মিডিয়া অথবা যেকোনো অনলাইন লিংকের জন্য
+    নিজের পছন্দমতো QR Code তৈরি করুন।
+    <br>
+    <span style="color:#8da6c5">Create beautiful QR codes for your digital links.</span>
+   </p>
+  </div>
+  <div class="hero-icon">🔗</div>
+ </section>
+
+ <section class="quick-section">
+  <h2 class="section-heading">Quick Link Selection</h2>
+  <p class="section-sub">দ্রুত লিংক বসাতে নিচের যেকোনো একটি নির্বাচন করুন।</p>
+
+  <div class="quick-grid">
+   <button class="quick-btn" onclick="setQuickLink('https://www.google.com')">
+    <span class="quick-icon">🔎</span>Google
+   </button>
+   <button class="quick-btn" onclick="setQuickLink('https://www.youtube.com')">
+    <span class="quick-icon">▶️</span>YouTube
+   </button>
+   <button class="quick-btn" onclick="setQuickLink('https://www.facebook.com')">
+    <span class="quick-icon">📘</span>Facebook
+   </button>
+   <button class="quick-btn" onclick="setQuickLink('https://www.instagram.com')">
+    <span class="quick-icon">📸</span>Instagram
+   </button>
+   <button class="quick-btn" onclick="setQuickLink('https://www.whatsapp.com')">
+    <span class="quick-icon">💬</span>WhatsApp
+   </button>
+  </div>
+ </section>
+
+ <section class="workspace">
+
+  <div class="card">
+   <div class="card-head">
+    <div class="step">01</div>
+    <div>
+     <h2>আপনার লিংক তৈরি করুন</h2>
+     <p>Enter your website or social media URL</p>
+    </div>
+   </div>
+
+   <div class="field">
+    <div class="field-top">
+     <label for="linkText">Website / Social Media Link</label>
+    </div>
+    <input type="text" id="linkText" maxlength="2000"
+     placeholder="https://example.com">
+    <div class="url-help">
+     সম্পূর্ণ URL লিখুন। উদাহরণ: https://www.youtube.com
+    </div>
+    <div id="urlStatus" class="url-status" aria-live="polite"></div>
+   </div>
+
+   <div class="settings-title">🎨 QR Design Settings</div>
+
+   <div class="settings-grid">
+    <div class="field">
+     <label for="qrSize">QR Code Size</label>
+     <select id="qrSize">
+      <option value="180">Small — 180 × 180</option>
+      <option value="240" selected>Medium — 240 × 240</option>
+      <option value="300">Large — 300 × 300</option>
+      <option value="360">Extra Large — 360 × 360</option>
+     </select>
+    </div>
+
+    <div class="field">
+     <label for="qrLevel">Error Correction</label>
+     <select id="qrLevel">
+      <option value="L">Low — L</option>
+      <option value="M">Medium — M</option>
+      <option value="Q">Quality — Q</option>
+      <option value="H" selected>High — H</option>
+     </select>
+    </div>
+
+    <div class="field">
+     <label for="qrColor">QR Color</label>
+     <div class="color-control">
+      <input type="color" id="qrColor" value="#000000">
+      <span class="color-value" id="qrColorValue">#000000</span>
+     </div>
+    </div>
+
+    <div class="field">
+     <label for="bgColor">Background Color</label>
+     <div class="color-control">
+      <input type="color" id="bgColor" value="#ffffff">
+      <span class="color-value" id="bgColorValue">#ffffff</span>
+     </div>
+    </div>
+   </div>
+
+   <div class="btn-row">
+    <button type="button" class="btn primary" id="generateBtn">✦ Generate QR Code</button>
+    <button type="button" class="btn light" id="clearBtn">↻ Clear All</button>
+   </div>
+
+   <div class="status" id="status" aria-live="polite"></div>
+  </div>
+
+  <div class="card preview-card">
+   <div class="preview-head">
+    <h2>Live QR Preview</h2>
+    <span class="live">● PREVIEW</span>
+   </div>
+
+   <div class="qr-stage">
+    <div class="empty" id="emptyState">
+     <div class="empty-icon">▦</div>
+     <strong>Your QR Code Preview</strong>
+     <p>আপনার লিংক লিখে Generate QR Code চাপুন।</p>
+    </div>
+    <div id="qrcode"></div>
+   </div>
+
+   <div class="preview-info">
+    <span>File Format</span>
+    <strong>PNG Image</strong>
+   </div>
+   <div class="preview-info">
+    <span>QR Size</span>
+    <strong id="sizeInfo">240 × 240 px</strong>
+   </div>
+
+   <div class="link-display" id="linkDisplay"></div>
+
+   <button type="button" class="btn gold download" id="downloadBtn" disabled>
+    ↓ Download QR Code PNG
+   </button>
+
+   <button type="button" class="btn light download" id="copyBtn" disabled>
+    Copy Website Link
+   </button>
+
+   <div class="status" id="downloadStatus" aria-live="polite"></div>
+  </div>
+
+ </section>
+
+ <section class="tips">
+  <div class="tip">
+   <div class="tip-icon">🌐</div>
+   <strong>Any Website Link</strong>
+   <p>যেকোনো বৈধ ওয়েবসাইট বা অনলাইন URL-এর QR তৈরি করুন।</p>
+  </div>
+  <div class="tip">
+   <div class="tip-icon">🎨</div>
+   <strong>Custom QR Design</strong>
+   <p>QR Code ও Background-এর রং এবং সাইজ পরিবর্তন করুন।</p>
+  </div>
+  <div class="tip">
+   <div class="tip-icon">📥</div>
+   <strong>Easy PNG Export</strong>
+   <p>তৈরি করা QR Code ছবি হিসেবে ডাউনলোড করুন।</p>
+  </div>
+ </section>
+
+</main>
+
+<footer class="footer">
+ <strong>RIFORA STUDIO</strong><br>
+ Learn • Create • Design • Get Things Done<br>
+ © 2026 Rifora Studio. All Rights Reserved.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+var currentQR = false;
+var lastURL = "";
+
+var linkText = document.getElementById("linkText");
+var qrSize = document.getElementById("qrSize");
+var qrColor = document.getElementById("qrColor");
+var bgColor = document.getElementById("bgColor");
+var qrLevel = document.getElementById("qrLevel");
+var qrArea = document.getElementById("qrcode");
+var statusBox = document.getElementById("status");
+var downloadStatus = document.getElementById("downloadStatus");
+var downloadBtn = document.getElementById("downloadBtn");
+var copyBtn = document.getElementById("copyBtn");
+var emptyState = document.getElementById("emptyState");
+
+function setQuickLink(url){
+ linkText.value = url;
+ validateInput();
+ linkText.focus();
+}
+
+function isValidURL(value){
+ try{
+  var parsed = new URL(value);
+  return (parsed.protocol === "http:" || parsed.protocol === "https:") &&
+         parsed.hostname.indexOf(".") > 0 &&
+         parsed.hostname.indexOf(" ") === -1;
+ }catch(error){
+  return false;
+ }
+}
+
+function validateInput(){
+ var value = linkText.value.replace(/^\s+|\s+$/g,"");
+ var box = document.getElementById("urlStatus");
+
+ if(!value){
+  box.innerHTML = "";
+  box.className = "url-status";
+  return false;
+ }
+
+ if(isValidURL(value)){
+  box.innerHTML = "✓ URL format looks valid";
+  box.className = "url-status good";
+  return true;
+ }
+
+ box.innerHTML = "⚠ সঠিক URL লিখুন। https:// অথবা http:// ব্যবহার করুন।";
+ box.className = "url-status bad";
+ return false;
+}
+
+function updateColors(){
+ document.getElementById("qrColorValue").innerHTML = qrColor.value;
+ document.getElementById("bgColorValue").innerHTML = bgColor.value;
+}
+
+function updateSize(){
+ document.getElementById("sizeInfo").innerHTML =
+  qrSize.value + " × " + qrSize.value + " px";
+}
+
+function generateQR(){
+ var url = linkText.value.replace(/^\s+|\s+$/g,"");
+ var size = parseInt(qrSize.value,10);
+
+ statusBox.innerHTML = "";
+ downloadStatus.innerHTML = "";
+
+ if(!url){
+  statusBox.innerHTML = "⚠ প্রথমে একটি ওয়েবসাইটের লিংক লিখুন।";
+  linkText.focus();
+  return;
+ }
+
+ if(!isValidURL(url)){
+  statusBox.innerHTML = "⚠ সঠিক ওয়েবসাইটের URL লিখুন।";
+  linkText.focus();
+  validateInput();
+  return;
+ }
+
+ if(typeof QRCode === "undefined"){
+  statusBox.innerHTML = "QR Library লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।";
+  return;
+ }
+
+ try{
+  qrArea.innerHTML = "";
+  qrArea.style.display = "block";
+  qrArea.style.background = bgColor.value;
+  qrArea.style.padding = "12px";
+  emptyState.style.display = "none";
+
+  var correction = QRCode.CorrectLevel.H;
+  if(qrLevel.value === "L") correction = QRCode.CorrectLevel.L;
+  if(qrLevel.value === "M") correction = QRCode.CorrectLevel.M;
+  if(qrLevel.value === "Q") correction = QRCode.CorrectLevel.Q;
+
+  new QRCode(qrArea,{
+   text:url,
+   width:size,
+   height:size,
+   colorDark:qrColor.value,
+   colorLight:bgColor.value,
+   correctLevel:correction
+  });
+
+  currentQR = true;
+  lastURL = url;
+  downloadBtn.disabled = false;
+  copyBtn.disabled = false;
+
+  document.getElementById("linkDisplay").style.display = "block";
+  document.getElementById("linkDisplay").innerHTML =
+   "<strong>Generated Link:</strong><br>" + escapeHTML(url);
+
+  statusBox.innerHTML = "✓ সফলভাবে Link QR Code তৈরি হয়েছে!";
+  updateSize();
+
+ }catch(error){
+  currentQR = false;
+  downloadBtn.disabled = true;
+  copyBtn.disabled = true;
+  qrArea.style.display = "none";
+  emptyState.style.display = "block";
+  statusBox.innerHTML = "QR তৈরি করা যায়নি। লিংকটি ছোট করে আবার চেষ্টা করুন।";
+ }
+}
+
+function escapeHTML(value){
+ return value.replace(/&/g,"&amp;")
+             .replace(/</g,"&lt;")
+             .replace(/>/g,"&gt;")
+             .replace(/"/g,"&quot;")
+             .replace(/'/g,"&#039;");
+}
+
+function downloadQR(){
+ if(!currentQR){
+  downloadStatus.innerHTML = "আগে QR Code তৈরি করুন।";
+  return;
+ }
+
+ var canvas = qrArea.getElementsByTagName("canvas")[0];
+ var img = qrArea.getElementsByTagName("img")[0];
+ var dataURL = "";
+
+ if(canvas){
+  try{
+   dataURL = canvas.toDataURL("image/png");
+  }catch(error){
+   downloadStatus.innerHTML = "ছবি তৈরি করা যায়নি। আবার চেষ্টা করুন।";
+   return;
+  }
+ }else if(img && img.src){
+  dataURL = img.src;
+ }else{
+  downloadStatus.innerHTML = "QR Code পাওয়া যায়নি। আবার Generate করুন।";
+  return;
+ }
+
+ var link = document.createElement("a");
+ link.href = dataURL;
+ link.download = "Rifora-Link-QR.png";
+ document.body.appendChild(link);
+ link.click();
+ document.body.removeChild(link);
+
+ downloadStatus.innerHTML = "✓ PNG ডাউনলোডের অনুরোধ পাঠানো হয়েছে।";
+}
+
+function copyLink(){
+ if(!currentQR || !lastURL){
+  downloadStatus.innerHTML = "আগে QR Code তৈরি করুন।";
+  return;
+ }
+
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(lastURL).then(function(){
+   downloadStatus.innerHTML = "✓ Website Link কপি হয়েছে!";
+  }).catch(function(){
+   fallbackCopy(lastURL);
+  });
+ }else{
+  fallbackCopy(lastURL);
+ }
+}
+
+function fallbackCopy(value){
+ var field = document.createElement("textarea");
+ field.value = value;
+ field.style.position = "fixed";
+ field.style.left = "-9999px";
+ document.body.appendChild(field);
+ field.select();
+
+ try{
+  var result = document.execCommand("copy");
+  downloadStatus.innerHTML = result ?
+   "✓ Website Link কপি হয়েছে!" :
+   "লিংক কপি করা যায়নি। নিজে নির্বাচন করে কপি করুন।";
+ }catch(error){
+  downloadStatus.innerHTML = "লিংক কপি করা যায়নি।";
+ }
+
+ document.body.removeChild(field);
+}
+
+function clearAll(){
+ linkText.value = "";
+ qrArea.innerHTML = "";
+ qrArea.style.display = "none";
+ emptyState.style.display = "block";
+
+ currentQR = false;
+ lastURL = "";
+
+ downloadBtn.disabled = true;
+ copyBtn.disabled = true;
+
+ statusBox.innerHTML = "";
+ downloadStatus.innerHTML = "";
+ document.getElementById("urlStatus").innerHTML = "";
+ document.getElementById("urlStatus").className = "url-status";
+ document.getElementById("linkDisplay").style.display = "none";
+}
+
+document.getElementById("generateBtn").onclick = generateQR;
+document.getElementById("downloadBtn").onclick = downloadQR;
+document.getElementById("copyBtn").onclick = copyLink;
+document.getElementById("clearBtn").onclick = clearAll;
+
+linkText.oninput = validateInput;
+linkText.onkeydown = function(event){
+ if(event.key === "Enter"){
+  generateQR();
+ }
+};
+
+qrSize.onchange = updateSize;
+qrColor.onchange = updateColors;
+bgColor.onchange = updateColors;
+
+updateColors();
+updateSize();
+</script>
+
+</body>
+</html>
