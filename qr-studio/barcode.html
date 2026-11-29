@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071a30">
+<title>Rifora QR & Barcode Professional Studio</title>
+<meta name="description" content="Create QR codes and professional barcodes. Text, links, PDF, Word and image QR tools.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
+<style>
+:root{
+ --navy:#071a30;--navy2:#102e50;--blue:#174d7e;
+ --blue2:#2876b8;--gold:#e8bd64;--bg:#f1f5fa;
+ --white:#fff;--text:#192d43;--muted:#78879a;
+ --border:#dce5ef;--green:#198754;--red:#c43d4c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Bengali",sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.topbar{background:var(--navy);color:white;padding:13px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:3px solid var(--gold)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:bold;letter-spacing:1px}
+.logo-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,var(--gold),#fff0bd);color:var(--navy);font-size:21px}
+.logo small{display:block;font-size:10px;color:#b9c9da;letter-spacing:2px;margin-top:3px}
+.home-link{color:#f5d78d;font-size:13px;text-decoration:none;font-weight:bold}
+.hero{background:linear-gradient(120deg,#071a30,#174d7e);color:white;text-align:center;padding:38px 15px 48px}
+.hero-tag{color:var(--gold);letter-spacing:3px;font-size:11px;font-weight:bold}
+.hero h1{font-size:30px;margin:12px 0}
+.hero p{color:#d6e2f0;max-width:720px;margin:auto;font-size:14px;line-height:1.9}
+.hero-line{width:65px;height:3px;background:var(--gold);margin:18px auto 0;border-radius:5px}
+.container{max-width:1180px;margin:-22px auto 40px;padding:0 15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:white;border:1px solid var(--border);border-radius:13px;padding:14px 8px;text-align:center;box-shadow:0 8px 25px rgba(7,26,48,.06)}
+.stat strong{display:block;color:var(--blue);font-size:15px}
+.stat span{font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:9px;flex-wrap:wrap;background:white;padding:12px;border:1px solid var(--border);border-radius:13px;margin-bottom:18px}
+.tab{border:0;padding:12px 19px;border-radius:9px;background:#edf2f8;color:#30445b;font-weight:bold;font-size:13px}
+.tab.active{background:var(--blue);color:white}
+.panel{display:none}
+.panel.active{display:block}
+.layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.8fr);gap:18px;align-items:start}
+.card{background:white;border:1px solid var(--border);border-radius:15px;padding:21px;margin-bottom:17px;box-shadow:0 8px 25px rgba(7,26,48,.06)}
+.card-title{display:flex;align-items:center;gap:10px;color:var(--navy2);font-size:18px;margin:0 0 18px}
+.card-icon{width:35px;height:35px;display:grid;place-items:center;background:#edf4fc;border-radius:10px}
+.field{margin-bottom:16px}
+label{display:block;font-weight:bold;font-size:13px;color:#30445b;margin-bottom:7px}
+input[type=text],input[type=url],input[type=number],select,textarea{width:100%;padding:12px 13px;border:1px solid #d5deea;border-radius:9px;outline:none;background:white;color:var(--text)}
+textarea{min-height:105px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(35,107,167,.1)}
+input[type=color]{width:100%;height:43px;padding:4px;border:1px solid var(--border);border-radius:8px;background:white;cursor:pointer}
+input[type=file]{width:100%;padding:12px;border:1px dashed #9db0c5;background:#f8fafd;border-radius:9px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.hint{display:block;color:var(--muted);font-size:11px;line-height:1.8;margin-top:6px}
+.btn-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}
+.btn{border:0;border-radius:9px;padding:12px 17px;font-size:13px;font-weight:bold}
+.btn-primary{background:var(--blue);color:white}
+.btn-gold{background:var(--gold);color:#182b40}
+.btn-light{background:#edf2f8;color:#30445b}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.preview-card{position:sticky;top:15px}
+.preview-area{background:linear-gradient(145deg,#f2f6fb,#e9eff7);border:1px solid var(--border);border-radius:13px;padding:22px 10px;text-align:center;min-height:260px;display:flex;flex-direction:column;justify-content:center;align-items:center;overflow:hidden}
+.preview-paper{display:inline-block;background:white;padding:17px;border-radius:10px;box-shadow:0 7px 22px rgba(7,26,48,.1);max-width:100%;overflow:hidden}
+#qrOutput canvas,#qrOutput img{max-width:100%;height:auto}
+#barcodeSvg{max-width:100%;height:auto}
+.placeholder{color:#8a9aae;font-size:13px;line-height:1.8}
+.placeholder b{display:block;font-size:45px;margin-bottom:10px}
+.preview-label{color:var(--muted);font-size:11px;margin-top:12px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+.status{font-size:12px;line-height:1.8}
+.notice{background:#fff8e9;border-left:4px solid var(--gold);color:#6c562c;padding:13px;border-radius:8px;font-size:12px;line-height:1.9;margin-top:14px}
+.success{background:#edf8f1;border-left:4px solid var(--green);color:#225d39;padding:12px;border-radius:8px;font-size:12px;line-height:1.8;margin-top:13px}
+.error{background:#fff0f1;border-left:4px solid var(--red);color:#96313c;padding:12px;border-radius:8px;font-size:12px;line-height:1.8;margin-top:13px}
+.section-note{color:var(--muted);font-size:12px;line-height:1.9}
+.hidden{display:none!important}
+.format-list{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.format-item{padding:10px;border:1px solid var(--border);border-radius:9px;background:#f8fafd}
+.format-item strong{display:block;color:var(--blue);font-size:12px}
+.format-item span{color:var(--muted);font-size:10px}
+.file-info{font-size:12px;line-height:1.8;color:#43566b;margin-top:9px;overflow-wrap:anywhere}
+footer{background:var(--navy);color:#c9d5e3;text-align:center;padding:27px 15px;font-size:12px;line-height:2}
+footer strong{color:var(--gold);letter-spacing:2px}
+footer a{color:#f1cf81;text-decoration:none}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.preview-card{position:static}}
+@media(max-width:550px){.topbar{padding:12px 15px}.hero h1{font-size:24px}.stats{grid-template-columns:1fr 1fr;gap:8px}.card{padding:16px}.grid2{grid-template-columns:1fr}.tab{flex:1;padding:11px 8px}.preview-area{min-height:220px}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+ <div class="logo">
+  <div class="logo-icon">R</div>
+  <div>RIFORA STUDIO<small>CREATE • DESIGN • SHARE</small></div>
+ </div>
+ <a class="home-link" href="index.html">← QR Studio Home</a>
+</header>
+
+<section class="hero">
+ <div class="hero-tag">ALL-IN-ONE DIGITAL CODE DESIGNER</div>
+ <h1>QR & Barcode Professional Studio</h1>
+ <p>Text, Website, PDF, Word, Image QR Code এবং Professional Barcode তৈরি করুন একই জায়গায়।</p>
+ <div class="hero-line"></div>
+</section>
+
+<main class="container">
+ <div class="stats">
+  <div class="stat"><strong>5 QR Modes</strong><span>Text, Link & Files</span></div>
+  <div class="stat"><strong>7 Formats</strong><span>Barcode Generator</span></div>
+  <div class="stat"><strong>Custom Design</strong><span>Colors & Size</span></div>
+  <div class="stat"><strong>PNG / SVG</strong><span>Download Options</span></div>
+ </div>
+
+ <nav class="tabs">
+  <button class="tab active" onclick="switchTab('qr',this)">▦ QR Code Studio</button>
+  <button class="tab" onclick="switchTab('barcode',this)">▥ Barcode Studio</button>
+  <button class="tab" onclick="switchTab('guide',this)">ⓘ Guide</button>
+ </nav>
+
+ <!-- QR CODE PANEL -->
+ <section id="qr" class="panel active">
+  <div class="layout">
+   <div>
+    <div class="card">
+     <h2 class="card-title"><span class="card-icon">▦</span> QR Code Type</h2>
+     <div class="field">
+      <label for="qrType">কী ধরনের QR Code তৈরি করবেন?</label>
+      <select id="qrType" onchange="changeQRType()">
+       <option value="text">Text QR Code</option>
+       <option value="link">Website / Link QR Code</option>
+       <option value="file">PDF / Word / Image Upload QR</option>
+       <option value="online">Online File Link QR</option>
+      </select>
+     </div>
+
+     <div id="textBox" class="field">
+      <label for="qrText">আপনার লেখা লিখুন</label>
+      <textarea id="qrText" maxlength="2500" placeholder="এখানে আপনার লেখা লিখুন..."></textarea>
+      <span class="hint">সর্বোচ্চ ২৫০০ অক্ষর।</span>
+     </div>
+
+     <div id="linkBox" class="field hidden">
+      <label for="qrLink">Website URL</label>
+      <input type="url" id="qrLink" placeholder="https://example.com">
+      <span class="hint">সম্পূর্ণ ওয়েব ঠিকানা লিখুন, যেমন https://www.youtube.com</span>
+     </div>
+
+     <div id="fileBox" class="field hidden">
+      <label for="qrFile">কম্পিউটার থেকে ফাইল নির্বাচন করুন</label>
+      <input type="file" id="qrFile" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.webp">
+      <div class="file-info" id="fileInfo">PDF, DOC, DOCX, JPG, PNG অথবা WEBP নির্বাচন করুন।</div>
+      <div class="notice">
+       গুরুত্বপূর্ণ: এই মোডে ফাইলটি শুধু আপনার বর্তমান ব্রাউজারে অস্থায়ীভাবে ব্যবহার হবে।
+       তৈরি QR অন্য ডিভাইসে কাজ করবে না। স্থায়ী ও শেয়ারযোগ্য QR-এর জন্য অনলাইন আপলোড প্রয়োজন।
+      </div>
+     </div>
+
+     <div id="onlineBox" class="field hidden">
+      <label for="onlineLink">অনলাইনে থাকা ফাইলের URL</label>
+      <input type="url" id="onlineLink" placeholder="https://example.com/document.pdf">
+      <span class="hint">আগে থেকেই ইন্টারনেটে প্রকাশিত PDF, Word অথবা Image-এর লিংক দিন।</span>
+      <div class="notice">এই মোডে ফাইল আপলোড করা হয় না। এটি আপনার দেওয়া অনলাইন ঠিকানার QR তৈরি করে। লিংকটি সবার জন্য উন্মুক্ত কিনা পরীক্ষা করুন।</div>
+     </div>
+
+     <div class="btn-row">
+      <button class="btn btn-primary" onclick="generateQR()">✦ Generate QR Code</button>
+      <button class="btn btn-light" onclick="clearQR()">↻ Clear</button>
+     </div>
+     <div id="qrStatus" class="status"></div>
+    </div>
+
+    <div class="card">
+     <h2 class="card-title"><span class="card-icon">🎨</span> QR Design Settings</h2>
+     <div class="grid2">
+      <div class="field">
+       <label for="qrColor">QR Color</label>
+       <input type="color" id="qrColor" value="#071a30">
+      </div>
+      <div class="field">
+       <label for="qrBg">Background Color</label>
+       <input type="color" id="qrBg" value="#ffffff">
+      </div>
+      <div class="field">
+       <label for="qrSize">QR Size</label>
+       <select id="qrSize">
+        <option value="180">Small - 180</option>
+        <option value="240" selected>Medium - 240</option>
+        <option value="300">Large - 300</option>
+        <option value="360">Extra Large - 360</option>
+       </select>
+      </div>
+      <div class="field">
+       <label for="qrLevel">Error Correction</label>
+       <select id="qrLevel">
+        <option value="L">Low</option>
+        <option value="M" selected>Medium</option>
+        <option value="Q">Quartile</option>
+        <option value="H">High</option>
+       </select>
+      </div>
+     </div>
+     <div class="field">
+      <label for="qrCaption">QR Caption (Optional)</label>
+      <input type="text" id="qrCaption" maxlength="60" placeholder="Example: Scan Me">
+     </div>
+    </div>
+   </div>
+
+   <aside>
+    <div class="card preview-card">
+     <h2 class="card-title"><span class="card-icon">👁</span> QR Preview</h2>
+     <div class="preview-area">
+      <div id="qrPlaceholder" class="placeholder"><b>▦</b>আপনার QR Code এখানে দেখা যাবে।</div>
+      <div id="qrResult" class="hidden">
+       <div class="preview-paper">
+        <div id="qrOutput"></div>
+        <div id="qrCaptionPreview" style="font-size:13px;font-weight:bold;margin-top:9px"></div>
+       </div>
+       <div class="preview-label">RIFORA QR STUDIO</div>
+      </div>
+     </div>
+     <div class="actions">
+      <button class="btn btn-gold" id="qrDownload" onclick="downloadQR()" disabled>⬇ Download PNG</button>
+      <button class="btn btn-light" onclick="copyQRContent()">Copy Content</button>
+     </div>
+     <div id="qrDownloadStatus" class="status"></div>
+    </div>
+    <div class="card">
+     <h3 class="card-title"><span class="card-icon">🔒</span> Privacy</h3>
+     <p class="section-note">QR তৈরি আপনার ব্রাউজারে হয়। আপনার লেখা বা নির্বাচিত ফাইল কোনো সার্ভারে আপলোড করা হয় না।</p>
+    </div>
+   </aside>
+  </div>
+ </section>
+
+ <!-- BARCODE PANEL -->
+ <section id="barcode" class="panel">
+  <div class="layout">
+   <div>
+    <div class="card">
+     <h2 class="card-title"><span class="card-icon">▥</span> Barcode Information</h2>
+     <div class="field">
+      <label for="format">Barcode Format</label>
+      <select id="format">
+       <option value="CODE128">CODE128 - General Purpose</option>
+       <option value="CODE39">CODE39 - Alphanumeric</option>
+       <option value="EAN13">EAN-13 - Retail Product</option>
+       <option value="EAN8">EAN-8 - Small Product</option>
+       <option value="UPC">UPC-A - Retail Product</option>
+       <option value="ITF">ITF - Numeric Packaging</option>
+       <option value="ITF14">ITF-14 - Shipping Carton</option>
+      </select>
+     </div>
+     <div class="field">
+      <label for="barcodeValue">Barcode Number / Text</label>
+      <input type="text" id="barcodeValue" maxlength="80" placeholder="Example: RIFORA2026">
+     </div>
+     <div class="btn-row">
+      <button class="btn btn-primary" onclick="generateBarcode()">✦ Generate Barcode</button>
+      <button class="btn btn-light" onclick="clearBarcode()">↻ Reset</button>
+     </div>
+     <div id="barcodeStatus" class="status"></div>
+    </div>
+
+    <div class="card">
+     <h2 class="card-title"><span class="card-icon">🎨</span> Barcode Design Studio</h2>
+     <div class="grid2">
+      <div class="field"><label for="lineColor">Barcode Color</label><input type="color" id="lineColor" value="#071a30"></div>
+      <div class="field"><label for="backgroundColor">Background Color</label><input type="color" id="backgroundColor" value="#ffffff"></div>
+      <div class="field"><label for="barWidth">Bar Width</label>
+       <select id="barWidth"><option value="1">Thin</option><option value="2" selected>Normal</option><option value="3">Wide</option><option value="4">Extra Wide</option></select>
+      </div>
+      <div class="field"><label for="barHeight">Barcode Height</label>
+       <select id="barHeight"><option value="45">Small</option><option value="65" selected>Medium</option><option value="85">Large</option><option value="110">Extra Large</option></select>
+      </div>
+      <div class="field"><label for="fontSize">Text Size</label>
+       <select id="fontSize"><option value="10">Small</option><option value="12" selected>Normal</option><option value="16">Large</option><option value="20">Extra Large</option></select>
+      </div>
+      <div class="field"><label for="margin">Barcode Margin</label>
+       <select id="margin"><option value="5">Small</option><option value="10" selected>Normal</option><option value="15">Large</option><option value="20">Extra Large</option></select>
+      </div>
+     </div>
+     <div class="field">
+      <label for="displayValue">Display Value</label>
+      <select id="displayValue"><option value="true" selected>Show Text</option><option value="false">Hide Text</option></select>
+     </div>
+     <div class="field">
+      <label for="customText">Custom Caption (Optional)</label>
+      <input type="text" id="customText" maxlength="40" placeholder="RIFORA STUDIO">
+     </div>
+    </div>
+   </div>
+
+   <aside>
+    <div class="card preview-card">
+     <h2 class="card-title"><span class="card-icon">📦</span> Barcode Preview</h2>
+     <div class="preview-area">
+      <div id="barcodePlaceholder" class="placeholder"><b>▥</b>আপনার Barcode এখানে দেখা যাবে।</div>
+      <div id="barcodeResult" class="hidden">
+       <div class="preview-paper">
+        <svg id="barcodeSvg"></svg>
+        <div id="barcodeCaption" style="font-size:12px;font-weight:bold;color:#174d7e;margin-top:8px"></div>
+       </div>
+       <div class="preview-label">RIFORA BARCODE STUDIO</div>
+      </div>
+     </div>
+     <div class="actions">
+      <button class="btn btn-gold" id="barcodePng" onclick="downloadBarcodePNG()" disabled>⬇ Download PNG</button>
+      <button class="btn btn-light" id="barcodeSvgBtn" onclick="downloadBarcodeSVG()" disabled>Download SVG</button>
+     </div>
+    </div>
+    <div class="card">
+     <h3 class="card-title"><span class="card-icon">💡</span> Supported Formats</h3>
+     <div class="format-list">
+      <div class="format-item"><strong>CODE128</strong><span>General purpose</span></div>
+      <div class="format-item"><strong>CODE39</strong><span>Alphanumeric</span></div>
+      <div class="format-item"><strong>EAN-13</strong><span>Retail products</span></div>
+      <div class="format-item"><strong>EAN-8</strong><span>Small products</span></div>
+      <div class="format-item"><strong>UPC-A</strong><span>Retail products</span></div>
+      <div class="format-item"><strong>ITF / ITF-14</strong><span>Packaging</span></div>
+     </div>
+     <div class="notice">EAN/UPC বারকোড দোকানে ব্যবহারের জন্য অনুমোদিত GS1 নম্বর প্রয়োজন হতে পারে। এই টুল পণ্য নিবন্ধন করে না।</div>
+    </div>
+   </aside>
+  </div>
+ </section>
+
+ <!-- GUIDE PANEL -->
+ <section id="guide" class="panel">
+  <div class="card">
+   <h2 class="card-title"><span class="card-icon">📘</span> Rifora Studio ব্যবহার নির্দেশিকা</h2>
+   <h3>QR Code তৈরি</h3>
+   <p class="section-note">Text, Website Link, PDF, Word ও Image-এর জন্য QR তৈরি করতে QR Code Studio নির্বাচন করুন। ফাইল নির্বাচন করে তৈরি করা QR বর্তমান ব্রাউজারের অস্থায়ী ঠিকানা ব্যবহার করে। অন্য ডিভাইসে কাজ করবে এমন QR পেতে অনলাইন ফাইল লিংক ব্যবহার করুন।</p>
+   <h3>Barcode তৈরি</h3>
+   <p class="section-note">Barcode Studio থেকে Format নির্বাচন করুন, নম্বর বা লেখা দিন, ডিজাইন ঠিক করে Generate Barcode চাপুন। এরপর PNG অথবা SVG ডাউনলোড করুন।</p>
+   <h3>ফাইল আপলোড ও নিরাপত্তা</h3>
+   <p class="section-note">এই সংস্করণে PDF, Word ও Image ফাইল স্থানীয়ভাবে নির্বাচন করা যায়। স্থায়ী অনলাইন আপলোড, শেয়ার লিংক ও ফাইল সংরক্ষণের জন্য নিরাপদ Cloud Storage এবং Backend সংযোগ পরবর্তী ধাপে যুক্ত করতে হবে।</p>
+   <div class="notice">কোনো গোপনীয় বা ব্যক্তিগত ফাইল অনলাইনে শেয়ার করার আগে অনুমতি ও নিরাপত্তা যাচাই করুন।</div>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <strong>RIFORA STUDIO</strong><br>
+ Learn • Create • Design • Improve<br>
+ QR & Barcode Professional Studio<br>
+ <a href="index.html">Back to QR Studio Home</a>
+</footer>
+
+<script>
+var currentQRContent = "";
+var qrReady = false;
+var barcodeReady = false;
+var localFileURL = null;
+
+function switchTab(id,button){
+ var panels=document.querySelectorAll(".panel");
+ var tabs=document.querySelectorAll(".tab");
+ for(var i=0;i<panels.length;i++)panels[i].classList.remove("active");
+ for(var j=0;j<tabs.length;j++)tabs[j].classList.remove("active");
+ document.getElementById(id).classList.add("active");
+ button.classList.add("active");
+}
+
+function changeQRType(){
+ var type=document.getElementById("qrType").value;
+ document.getElementById("textBox").classList.toggle("hidden",type!=="text");
+ document.getElementById("linkBox").classList.toggle("hidden",type!=="link");
+ document.getElementById("fileBox").classList.toggle("hidden",type!=="file");
+ document.getElementById("onlineBox").classList.toggle("hidden",type!=="online");
+ resetQRPreview();
+}
+
+function resetQRPreview(){
+ qrReady=false;
+ document.getElementById("qrOutput").innerHTML="";
+ document.getElementById("qrResult").classList.add("hidden");
+ document.getElementById("qrPlaceholder").classList.remove("hidden");
+ document.getElementById("qrDownload").disabled=true;
+ document.getElementById("qrStatus").innerHTML="";
+ document.getElementById("qrDownloadStatus").innerHTML="";
+}
+
+function showQRMessage(message,isError){
+ document.getElementById("qrStatus").innerHTML='<div class="'+(isError?"error":"success")+'">'+escapeHTML(message)+'</div>';
+}
+
+function escapeHTML(str){
+ return String(str).replace(/[&<>"']/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+ });
+}
+
+function generateQR(){
+ if(typeof QRCode==="undefined"){
+  showQRMessage("QR লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।",true);
+  return;
+ }
+ var type=document.getElementById("qrType").value;
+ var content="";
+
+ if(type==="text"){
+  content=document.getElementById("qrText").value.trim();
+  if(!content){showQRMessage("প্রথমে আপনার লেখা লিখুন।",true);return;}
+ }
+ if(type==="link"){
+  content=document.getElementById("qrLink").value.trim();
+  if(!validURL(content)){showQRMessage("সঠিক Website URL লিখুন। https:// দিয়ে শুরু করুন।",true);return;}
+ }
+ if(type==="online"){
+  content=document.getElementById("onlineLink").value.trim();
+  if(!validURL(content)){showQRMessage("সঠিক Online File URL লিখুন।",true);return;}
+ }
+ if(type==="file"){
+  var file=document.getElementById("qrFile").files[0];
+  if(!file){showQRMessage("প্রথমে একটি ফাইল নির্বাচন করুন।",true);return;}
+  var allowed=/\.(pdf|doc|docx|jpg|jpeg|png|webp)$/i;
+  if(!allowed.test(file.name)){showQRMessage("এই ফাইল ফরম্যাট সমর্থিত নয়।",true);return;}
+  if(file.size>20*1024*1024){showQRMessage("ফাইলের আকার ২০ MB-এর বেশি হতে পারবে না।",true);return;}
+  if(localFileURL)URL.revokeObjectURL(localFileURL);
+  localFileURL=URL.createObjectURL(file);
+  content=localFileURL;
+  document.getElementById("fileInfo").textContent="Selected: "+file.name+" | "+(file.size/1024/1024).toFixed(2)+" MB";
+ }
+
+ if(!content){showQRMessage("QR Content পাওয়া যায়নি।",true);return;}
+
+ var size=parseInt(document.getElementById("qrSize").value,10);
+ var level=document.getElementById("qrLevel").value;
+ var correction=QRCode.CorrectLevel[level];
+ var color=document.getElementById("qrColor").value;
+ var bg=document.getElementById("qrBg").value;
+
+ var output=document.getElementById("qrOutput");
+ output.innerHTML="";
+ try{
+  new QRCode(output,{
+   text:content,
+   width:size,
+   height:size,
+   colorDark:color,
+   colorLight:bg,
+   correctLevel:correction
+  });
+  currentQRContent=content;
+  document.getElementById("qrCaptionPreview").textContent=document.getElementById("qrCaption").value.trim();
+  document.getElementById("qrPlaceholder").classList.add("hidden");
+  document.getElementById("qrResult").classList.remove("hidden");
+  document.getElementById("qrDownload").disabled=false;
+  qrReady=true;
+  if(type==="file"){
+   showQRMessage("QR তৈরি হয়েছে। এটি অস্থায়ী Local File QR; অন্য ডিভাইসে কাজ করবে না।",false);
+  }else{
+   showQRMessage("QR Code সফলভাবে তৈরি হয়েছে।",false);
+  }
+ }catch(e){
+  resetQRPreview();
+  showQRMessage("QR তৈরি করা যায়নি। লেখা বা লিংক পরীক্ষা করুন।",true);
+ }
+}
+
+function validURL(value){
+ try{
+  var u=new URL(value);
+  return u.protocol==="http:"||u.protocol==="https:";
+ }catch(e){return false;}
+}
+
+function getQRImage(){
+ var canvas=document.querySelector("#qrOutput canvas");
+ if(canvas)return canvas;
+ var img=document.querySelector("#qrOutput img");
+ if(img)return img;
+ return null;
+}
+
+function downloadQR(){
+ if(!qrReady)return;
+ var item=getQRImage();
+ if(!item){showQRMessage("QR Image প্রস্তুত হয়নি। আবার Generate করুন।",true);return;}
+ var canvas=document.createElement("canvas");
+ var size=parseInt(document.getElementById("qrSize").value,10);
+ var caption=document.getElementById("qrCaption").value.trim();
+ var extra=caption?35:0;
+ canvas.width=size;
+ canvas.height=size+extra;
+ var ctx=canvas.getContext("2d");
+ ctx.fillStyle=document.getElementById("qrBg").value;
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+ var img=new Image();
+ img.onload=function(){
+  ctx.drawImage(img,0,0,size,size);
+  if(caption){
+   ctx.fillStyle=document.getElementById("qrColor").value;
+   ctx.font="bold 14px Arial";
+   ctx.textAlign="center";
+   ctx.fillText(caption,size/2,size+23);
+  }
+  var a=document.createElement("a");
+  a.href=canvas.toDataURL("image/png");
+  a.download="rifora-qr-code.png";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+ };
+ if(item.tagName==="CANVAS")img.src=item.toDataURL("image/png");
+ else img.src=item.src;
+}
+
+function copyQRContent(){
+ if(!currentQRContent){showQRMessage("আগে QR তৈরি করুন।",true);return;}
+ if(navigator.clipboard && navigator.clipboard.writeText){
+  navigator.clipboard.writeText(currentQRContent).then(function(){
+   document.getElementById("qrDownloadStatus").innerHTML='<div class="success">Content কপি হয়েছে।</div>';
+  }).catch(function(){fallbackCopy(currentQRContent);});
+ }else{fallbackCopy(currentQRContent);}
+}
+function fallbackCopy(text){
+ var t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();
+ try{document.execCommand("copy");document.getElementById("qrDownloadStatus").innerHTML='<div class="success">Content কপি হয়েছে।</div>';}
+ catch(e){document.getElementById("qrDownloadStatus").innerHTML='<div class="error">কপি করা যায়নি।</div>';}
+ document.body.removeChild(t);
+}
+function clearQR(){
+ document.getElementById("qrText").value="";
+ document.getElementById("qrLink").value="";
+ document.getElementById("onlineLink").value="";
+ document.getElementById("qrFile").value="";
+ document.getElementById("fileInfo").textContent="PDF, DOC, DOCX, JPG, PNG অথবা WEBP নির্বাচন করুন।";
+ document.getElementById("qrCaption").value="";
+ if(localFileURL){URL.revokeObjectURL(localFileURL);localFileURL=null;}
+ resetQRPreview();
+}
+
+/* BARCODE */
+function validateBarcode(value,format){
+ if(!value)return "প্রথমে বারকোডের নম্বর বা লেখা লিখুন।";
+ if(format==="EAN13"&&!/^\d{12,13}$/.test(value))return "EAN-13 এর জন্য 12 অথবা 13টি সংখ্যা দিন।";
+ if(format==="EAN8"&&!/^\d{7,8}$/.test(value))return "EAN-8 এর জন্য 7 অথবা 8টি সংখ্যা দিন।";
+ if(format==="UPC"&&!/^\d{11,12}$/.test(value))return "UPC-A এর জন্য 11 অথবা 12টি সংখ্যা দিন।";
+ if(format==="ITF"&&(!/^\d+$/.test(value)||value.length%2!==0))return "ITF-এর জন্য জোড় সংখ্যক ডিজিট দিন।";
+ if(format==="ITF14"&&!/^\d{13,14}$/.test(value))return "ITF-14 এর জন্য 13 অথবা 14টি সংখ্যা দিন।";
+ if(format==="CODE39"&&!/^[0-9A-Z .\-$/+%]+$/.test(value))return "CODE39-এ বড় হাতের ইংরেজি অক্ষর, সংখ্যা এবং নির্দিষ্ট চিহ্ন ব্যবহার করুন।";
+ return "";
+}
+
+function generateBarcode(){
+ if(typeof JsBarcode==="undefined"){showBarcodeError("Barcode Library লোড হয়নি।");return;}
+ var value=document.getElementById("barcodeValue").value.trim();
+ var format=document.getElementById("format").value;
+ var error=validateBarcode(value,format);
+ if(error){showBarcodeError(error);return;}
+ var svg=document.getElementById("barcodeSvg");
+ svg.innerHTML="";
+ try{
+  JsBarcode(svg,value,{
+   format:format,
+   lineColor:document.getElementById("lineColor").value,
+   background:document.getElementById("backgroundColor").value,
+   width:parseInt(document.getElementById("barWidth").value,10),
+   height:parseInt(document.getElementById("barHeight").value,10),
+   fontSize:parseInt(document.getElementById("fontSize").value,10),
+   margin:parseInt(document.getElementById("margin").value,10),
+   displayValue:document.getElementById("displayValue").value==="true",
+   textMargin:5
+  });
+  if(!svg.querySelector("rect")&&!svg.querySelector("path"))throw new Error("Empty barcode");
+  document.getElementById("barcodeCaption").textContent=document.getElementById("customText").value.trim();
+  document.getElementById("barcodePlaceholder").classList.add("hidden");
+  document.getElementById("barcodeResult").classList.remove("hidden");
+  document.getElementById("barcodePng").disabled=false;
+  document.getElementById("barcodeSvgBtn").disabled=false;
+  document.getElementById("barcodeStatus").innerHTML='<div class="success">Barcode সফলভাবে তৈরি হয়েছে।</div>';
+  barcodeReady=true;
+ }catch(e){
+  clearBarcodePreview();
+  showBarcodeError("এই ইনপুট দিয়ে Barcode তৈরি করা যায়নি। নম্বর ও Format পরীক্ষা করুন।");
+ }
+}
+
+function showBarcodeError(message){
+ document.getElementById("barcodeStatus").innerHTML='<div class="error">'+escapeHTML(message)+'</div>';
+}
+function clearBarcodePreview(){
+ barcodeReady=false;
+ document.getElementById("barcodeSvg").innerHTML="";
+ document.getElementById("barcodePlaceholder").classList.remove("hidden");
+ document.getElementById("barcodeResult").classList.add("hidden");
+ document.getElementById("barcodePng").disabled=true;
+ document.getElementById("barcodeSvgBtn").disabled=true;
+}
+function clearBarcode(){
+ document.getElementById("barcodeValue").value="";
+ document.getElementById("customText").value="";
+ document.getElementById("barcodeStatus").innerHTML="";
+ clearBarcodePreview();
+}
+function downloadBarcodeSVG(){
+ if(!barcodeReady)return;
+ var svg=document.getElementById("barcodeSvg").cloneNode(true);
+ svg.setAttribute("xmlns","http://www.w3.org/2000/svg");
+ var source=new XMLSerializer().serializeToString(svg);
+ var blob=new Blob([source],{type:"image/svg+xml;charset=utf-8"});
+ downloadBlob(blob,"rifora-barcode.svg");
+}
+function downloadBlob(blob,name){
+ var url=URL.createObjectURL(blob);
+ var a=document.createElement("a");a.href=url;a.download=name;
+ document.body.appendChild(a);a.click();document.body.removeChild(a);
+ setTimeout(function(){URL.revokeObjectURL(url);},1200);
+}
+function downloadBarcodePNG(){
+ if(!barcodeReady)return;
+ var svg=document.getElementById("barcodeSvg").cloneNode(true);
+ svg.setAttribute("xmlns","http://www.w3.org/2000/svg");
+ var rect=svg.getBoundingClientRect();
+ var width=parseInt(svg.getAttribute("width"),10)||rect.width;
+ var height=parseInt(svg.getAttribute("height"),10)||rect.height;
+ var source=new XMLSerializer().serializeToString(svg);
+ var blob=new Blob([source],{type:"image/svg+xml;charset=utf-8"});
+ var url=URL.createObjectURL(blob);
+ var img=new Image();
+ img.onload=function(){
+  var canvas=document.createElement("canvas");
+  canvas.width=width*2;canvas.height=height*2;
+  var ctx=canvas.getContext("2d");
+  ctx.scale(2,2);
+  ctx.fillStyle=document.getElementById("backgroundColor").value;
+  ctx.fillRect(0,0,width,height);
+  ctx.drawImage(img,0,0,width,height);
+  try{
+   var a=document.createElement("a");a.href=canvas.toDataURL("image/png");
+   a.download="rifora-barcode.png";document.body.appendChild(a);a.click();document.body.removeChild(a);
+  }catch(e){alert("PNG তৈরি করা যায়নি। SVG ডাউনলোড করে ব্যবহার করুন।");}
+  URL.revokeObjectURL(url);
+ };
+ img.onerror=function(){URL.revokeObjectURL(url);alert("PNG তৈরি করা যায়নি। SVG ব্যবহার করুন।");};
+ img.src=url;
+}
+</script>
+</body>
+</html>
