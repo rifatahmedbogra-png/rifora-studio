@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+
+<title>PDF QR Studio Pro | Rifora Studio</title>
+<meta name="description" content="Create professional PDF QR codes with custom colors, sizes and captions using Rifora Studio.">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+:root{
+ --bg:#071426;
+ --panel:#10243d;
+ --panel2:#152e4b;
+ --gold:#e9bd62;
+ --blue:#3189d5;
+ --white:#f4f7fc;
+ --muted:#a9bad0;
+ --border:#294461;
+ --success:#42c994;
+ --danger:#ff7777;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--white);
+ font-family:Arial,"Noto Sans Bengali",sans-serif;
+}
+button,input,select{font:inherit}
+a{color:var(--gold);text-decoration:none}
+.topbar{
+ background:#091a30;
+ border-bottom:1px solid var(--border);
+ padding:13px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ flex-wrap:wrap;
+}
+.brand{
+ font-size:20px;
+ font-weight:800;
+ color:var(--gold);
+ letter-spacing:.4px;
+}
+.brand span{color:white}
+.toplinks a{
+ margin-left:18px;
+ font-size:13px;
+ color:#d4dfed;
+}
+.hero{
+ padding:48px 15px 38px;
+ text-align:center;
+ background:radial-gradient(ellipse at top,#1a4165,#071426 70%);
+ border-bottom:1px solid var(--border);
+}
+.hero .tag{
+ display:inline-block;
+ padding:7px 14px;
+ border:1px solid #9c793c;
+ border-radius:30px;
+ color:var(--gold);
+ font-size:12px;
+ letter-spacing:1px;
+}
+.hero h1{
+ font-size:clamp(27px,5vw,43px);
+ margin:17px 0 12px;
+}
+.hero h1 span{color:var(--gold)}
+.hero p{
+ color:#c0cede;
+ max-width:650px;
+ margin:auto;
+ line-height:1.8;
+}
+.container{
+ max-width:1150px;
+ margin:30px auto;
+ padding:0 16px;
+}
+.layout{
+ display:grid;
+ grid-template-columns:1.12fr .88fr;
+ gap:22px;
+ align-items:start;
+}
+.card{
+ background:linear-gradient(145deg,#122943,#0e2138);
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:23px;
+ box-shadow:0 12px 35px #0003;
+ margin-bottom:20px;
+}
+.card-title{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ margin:0 0 20px;
+ color:var(--gold);
+ font-size:20px;
+}
+.step{
+ width:30px;
+ height:30px;
+ border-radius:9px;
+ background:#254b70;
+ color:white;
+ display:inline-flex;
+ justify-content:center;
+ align-items:center;
+ font-size:14px;
+}
+label{
+ display:block;
+ font-weight:bold;
+ margin:17px 0 8px;
+ font-size:14px;
+}
+input[type="text"],input[type="url"],select{
+ width:100%;
+ padding:13px 14px;
+ border:1px solid #395571;
+ border-radius:10px;
+ background:#07182c;
+ color:white;
+ outline:none;
+}
+input:focus,select:focus{border-color:var(--gold)}
+input[type="color"]{
+ width:100%;
+ height:48px;
+ padding:4px;
+ border:1px solid #395571;
+ background:#07182c;
+ border-radius:10px;
+ cursor:pointer;
+}
+.hint{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.7;
+ margin-top:7px;
+}
+.grid2{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px;
+}
+.grid3{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+}
+.preset{
+ background:#173654;
+ border:1px solid #355574;
+ color:#dce8f6;
+ border-radius:9px;
+ padding:10px 5px;
+ cursor:pointer;
+ font-size:12px;
+}
+.preset:hover,.preset.active{
+ border-color:var(--gold);
+ color:var(--gold);
+}
+.primary,.secondary,.outline,.danger{
+ padding:13px 17px;
+ border-radius:10px;
+ border:0;
+ cursor:pointer;
+ font-weight:bold;
+ transition:.2s;
+}
+.primary{
+ background:linear-gradient(135deg,#f2cf7c,#d6a744);
+ color:#102037;
+}
+.secondary{
+ background:#2475b7;
+ color:white;
+}
+.outline{
+ background:transparent;
+ border:1px solid #58718a;
+ color:#e6edf7;
+}
+.danger{background:#813c49;color:white}
+.primary:hover,.secondary:hover,.outline:hover,.danger:hover{
+ transform:translateY(-2px);
+ filter:brightness(1.08);
+}
+.actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+ margin-top:22px;
+}
+.actions button{flex:1;min-width:125px}
+.preview-card{
+ position:sticky;
+ top:18px;
+}
+.preview{
+ min-height:330px;
+ background:#f8f9fc;
+ border-radius:14px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ padding:24px;
+ color:#12243a;
+ overflow:hidden;
+}
+#qrcode{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ max-width:100%;
+}
+#qrcode img,#qrcode canvas{
+ max-width:100%;
+ height:auto;
+}
+#qrCaption{
+ margin-top:15px;
+ text-align:center;
+ font-weight:bold;
+ font-size:16px;
+ color:#10243d;
+ max-width:100%;
+ word-break:break-word;
+}
+.placeholder{
+ text-align:center;
+ color:#74849a;
+ line-height:1.8;
+}
+.placeholder .big{font-size:53px}
+.status{
+ padding:12px 14px;
+ margin-top:15px;
+ border-radius:9px;
+ background:#1b3852;
+ color:#e8d39f;
+ font-size:13px;
+ line-height:1.7;
+ display:none;
+}
+.status.success{display:block;border-left:4px solid var(--success)}
+.status.error{display:block;border-left:4px solid var(--danger)}
+.status.info{display:block;border-left:4px solid var(--gold)}
+.preview-buttons{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+ margin-top:15px;
+}
+.preview-buttons button{width:100%}
+.feature{
+ display:grid;
+ grid-template-columns:42px 1fr;
+ gap:12px;
+ padding:13px 0;
+ border-bottom:1px solid #29425b;
+}
+.feature:last-child{border:0}
+.feature-icon{
+ width:40px;height:40px;
+ display:flex;align-items:center;justify-content:center;
+ background:#1b3b5b;
+ border-radius:11px;
+ font-size:19px;
+}
+.feature strong{display:block;margin-bottom:5px}
+.feature p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.notice{
+ background:#342e22;
+ border:1px solid #665431;
+ color:#f1dca9;
+ padding:14px;
+ border-radius:11px;
+ font-size:13px;
+ line-height:1.8;
+ margin-top:17px;
+}
+footer{
+ text-align:center;
+ padding:30px 15px;
+ border-top:1px solid var(--border);
+ color:#9dafc5;
+ font-size:13px;
+ line-height:2;
+}
+footer strong{color:var(--gold)}
+@media(max-width:800px){
+ .layout{grid-template-columns:1fr}
+ .preview-card{position:static}
+}
+@media(max-width:520px){
+ .card{padding:17px}
+ .grid2{grid-template-columns:1fr}
+ .toplinks{display:none}
+ .hero{padding:36px 15px}
+ .preview{min-height:280px}
+ .actions button{min-width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="topbar">
+ <div class="brand">RIFORA <span>STUDIO</span></div>
+ <div class="toplinks">
+  <a href="../index.html">Home</a>
+  <a href="index.html">QR Studio</a>
+ </div>
+</nav>
+
+<section class="hero">
+ <div class="tag">PROFESSIONAL QR DESIGN TOOL</div>
+ <h1>PDF <span>QR Studio Pro</span></h1>
+ <p>
+  আপনার PDF ডকুমেন্টের জন্য তৈরি করুন সুন্দর ও প্রফেশনাল QR Code।
+  Create and customize your PDF QR code in seconds.
+ </p>
+</section>
+
+<main class="container">
+
+ <div class="layout">
+
+  <div>
+
+   <section class="card">
+    <h2 class="card-title"><span class="step">01</span> PDF Document Link</h2>
+
+    <label for="pdfUrl">আপনার PDF-এর অনলাইন লিংক</label>
+    <input type="url" id="pdfUrl" placeholder="https://example.com/document.pdf">
+
+    <div class="hint">
+     PDF ফাইলটি আগে অনলাইনে আপলোড করে তার সরাসরি লিংক এখানে দিন।
+     শুধু আপনার কম্পিউটারের ফাইলের লোকেশন কাজ করবে না।
+    </div>
+
+    <label for="caption">QR Code-এর শিরোনাম</label>
+    <input type="text" id="caption" maxlength="70" placeholder="My Important PDF Document">
+
+    <div class="grid3" style="margin-top:15px">
+     <button class="preset" onclick="setSample('https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf')">Demo PDF</button>
+     <button class="preset" onclick="setSample('https://www.adobe.com/support/products/enterprise/knowledgecenter/media/c4611_sample_explain.pdf')">Sample 2</button>
+     <button class="preset" onclick="clearAll()">Reset</button>
+    </div>
+   </section>
+
+   <section class="card">
+    <h2 class="card-title"><span class="step">02</span> QR Code Customization</h2>
+
+    <label>QR Code Size</label>
+    <div class="grid3">
+     <button class="preset" onclick="setSize(180,this)">Small</button>
+     <button class="preset active" onclick="setSize(240,this)">Medium</button>
+     <button class="preset" onclick="setSize(300,this)">Large</button>
+    </div>
+
+    <label for="qrSize">Custom Size</label>
+    <select id="qrSize">
+     <option value="180">180 × 180 px</option>
+     <option value="240" selected>240 × 240 px</option>
+     <option value="300">300 × 300 px</option>
+     <option value="360">360 × 360 px</option>
+     <option value="420">420 × 420 px</option>
+    </select>
+
+    <div class="grid2">
+     <div>
+      <label for="qrColor">QR Code Color</label>
+      <input type="color" id="qrColor" value="#071426">
+     </div>
+     <div>
+      <label for="bgColor">Background Color</label>
+      <input type="color" id="bgColor" value="#ffffff">
+     </div>
+    </div>
+
+    <label for="level">Error Correction Level</label>
+    <select id="level">
+     <option value="L">Low (L)</option>
+     <option value="M" selected>Medium (M)</option>
+     <option value="Q">Quartile (Q)</option>
+     <option value="H">High (H)</option>
+    </select>
+
+    <div class="hint">
+     QR Code-এর রং ও সাইজ পরিবর্তন করে নিজের পছন্দমতো ডিজাইন করুন।
+     স্ক্যান সহজ রাখতে গাঢ় QR এবং হালকা ব্যাকগ্রাউন্ড ব্যবহার করুন।
+    </div>
+
+    <div class="actions">
+     <button class="primary" onclick="generateQR()">✦ Generate QR Code</button>
+     <button class="outline" onclick="clearAll()">Clear All</button>
+    </div>
+
+    <div id="status" class="status"></div>
+   </section>
+
+   <section class="card">
+    <h2 class="card-title">✨ Professional Features</h2>
+
+    <div class="feature">
+     <div class="feature-icon">📄</div>
+     <div>
+      <strong>PDF Link QR</strong>
+      <p>অনলাইন PDF-এর জন্য QR Code তৈরি করুন।</p>
+     </div>
+    </div>
+
+    <div class="feature">
+     <div class="feature-icon">🎨</div>
+     <div>
+      <strong>Custom QR Design</strong>
+      <p>রং, ব্যাকগ্রাউন্ড ও সাইজ পরিবর্তন করুন।</p>
+     </div>
+    </div>
+
+    <div class="feature">
+     <div class="feature-icon">⬇️</div>
+     <div>
+      <strong>High Quality PNG</strong>
+      <p>PNG ফরম্যাটে QR Code ডাউনলোড করুন।</p>
+     </div>
+    </div>
+
+    <div class="feature">
+     <div class="feature-icon">📱</div>
+     <div>
+      <strong>Easy Sharing</strong>
+      <p>মোবাইল দিয়ে স্ক্যান করে PDF খুলুন।</p>
+     </div>
+    </div>
+   </section>
+
+  </div>
+
+  <div>
+
+   <section class="card preview-card">
+    <h2 class="card-title">03 QR Code Preview</h2>
+
+    <div class="preview" id="preview">
+     <div id="qrcode">
+      <div class="placeholder">
+       <div class="big">▦</div>
+       <strong>Your QR Code Will Appear Here</strong>
+       <br>
+       প্রথমে PDF লিংক দিন এবং Generate চাপুন।
+      </div>
+     </div>
+     <div id="qrCaption"></div>
+    </div>
+
+    <div class="preview-buttons">
+     <button class="primary" onclick="downloadQR()">⬇ Download PNG</button>
+     <button class="secondary" onclick="copyLink()">Copy PDF Link</button>
+    </div>
+
+    <div class="notice">
+     <strong>Important:</strong> QR Code তৈরি হলেই PDF সবার জন্য উন্মুক্ত হয়ে যায় না।
+     PDF লিংকটি অন্য ডিভাইস থেকেও খোলা যায় কি না পরীক্ষা করুন।
+    </div>
+   </section>
+
+   <section class="card">
+    <h2 class="card-title">📘 How to Use</h2>
+    <div class="feature">
+     <div class="feature-icon">1</div>
+     <div><strong>Upload PDF</strong><p>PDF ফাইল অনলাইনে রাখুন।</p></div>
+    </div>
+    <div class="feature">
+     <div class="feature-icon">2</div>
+     <div><strong>Paste Link</strong><p>PDF-এর লিংক এখানে বসান।</p></div>
+    </div>
+    <div class="feature">
+     <div class="feature-icon">3</div>
+     <div><strong>Customize</strong><p>রং ও সাইজ নির্বাচন করুন।</p></div>
+    </div>
+    <div class="feature">
+     <div class="feature-icon">4</div>
+     <div><strong>Download</strong><p>QR Code PNG ডাউনলোড করুন।</p></div>
+    </div>
+   </section>
+
+  </div>
+ </div>
+
+ <p style="text-align:center;margin:28px 0">
+  <a href="index.html">← Back to Rifora QR Studio</a>
+ </p>
+
+</main>
+
+<footer>
+ <strong>RIFORA STUDIO</strong><br>
+ Learn • Create • Design • Improve<br>
+ © 2026 Rifora Studio. All Rights Reserved.
+</footer>
+
+<script>
+var currentURL = "";
+var currentQR = null;
+
+function showStatus(message,type){
+ var box=document.getElementById("status");
+ box.className="status "+type;
+ box.innerHTML=message;
+}
+
+function setSample(url){
+ document.getElementById("pdfUrl").value=url;
+ showStatus("Demo PDF লিংক বসানো হয়েছে। Generate QR Code চাপুন।","info");
+}
+
+function setSize(size,button){
+ document.getElementById("qrSize").value=String(size);
+
+ var buttons=document.querySelectorAll(".preset");
+ for(var i=0;i<buttons.length;i++){
+  if(buttons[i].parentNode && buttons[i].parentNode.className.indexOf("grid3")!==-1){
+   buttons[i].classList.remove("active");
+  }
+ }
+ button.classList.add("active");
+}
+
+function getCorrection(){
+ var value=document.getElementById("level").value;
+ if(value==="L")return QRCode.CorrectLevel.L;
+ if(value==="Q")return QRCode.CorrectLevel.Q;
+ if(value==="H")return QRCode.CorrectLevel.H;
+ return QRCode.CorrectLevel.M;
+}
+
+function generateQR(){
+
+ var url=document.getElementById("pdfUrl").value.trim();
+
+ if(!url){
+  showStatus("⚠️ প্রথমে PDF-এর অনলাইন লিংক দিন।","error");
+  return;
+ }
+
+ if(!/^https?:\/\/\S+$/i.test(url)){
+  showStatus("⚠️ সঠিক HTTP অথবা HTTPS লিংক দিন।","error");
+  return;
+ }
+
+ if(!/\.pdf(?:[?#]|$)/i.test(url)){
+  showStatus("⚠️ লিংকটি সরাসরি PDF ফাইলের লিংক হতে হবে।","error");
+  return;
+ }
+
+ if(typeof QRCode==="undefined"){
+  showStatus("QR লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।","error");
+  return;
+ }
+
+ var size=parseInt(document.getElementById("qrSize").value,10);
+ var color=document.getElementById("qrColor").value;
+ var background=document.getElementById("bgColor").value;
+ var caption=document.getElementById("caption").value.trim();
+
+ if(color.toLowerCase()===background.toLowerCase()){
+  showStatus("⚠️ QR Code ও Background-এর রং আলাদা নির্বাচন করুন।","error");
+  return;
+ }
+
+ var box=document.getElementById("qrcode");
+ box.innerHTML="";
+ document.getElementById("qrCaption").innerHTML="";
+
+ try{
+  currentQR=new QRCode(box,{
+   text:url,
+   width:size,
+   height:size,
+   colorDark:color,
+   colorLight:background,
+   correctLevel:getCorrection()
+  });
+
+  currentURL=url;
+  document.getElementById("qrCaption").textContent=caption;
+
+  showStatus("✓ আপনার PDF QR Code সফলভাবে তৈরি হয়েছে! এখন PNG ডাউনলোড করতে পারবেন।","success");
+
+ }catch(error){
+  currentQR=null;
+  currentURL="";
+  showStatus("QR Code তৈরি করা যায়নি। অন্য একটি PDF লিংক দিয়ে চেষ্টা করুন।","error");
+ }
+}
+
+function downloadQR(){
+
+ var box=document.getElementById("qrcode");
+ var canvas=box.getElementsByTagName("canvas")[0];
+ var img=box.getElementsByTagName("img")[0];
+
+ if(!currentURL || (!canvas && !img)){
+  showStatus("আগে একটি QR Code তৈরি করুন।","error");
+  return;
+ }
+
+ var data="";
+
+ try{
+  if(canvas){
+   data=canvas.toDataURL("image/png");
+  }else{
+   data=img.src;
+  }
+
+  var link=document.createElement("a");
+  link.href=data;
+  link.download="rifora-pdf-qr.png";
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  showStatus("✓ QR Code PNG ডাউনলোড শুরু হয়েছে।","success");
+
+ }catch(error){
+  showStatus("ডাউনলোড করা যায়নি। আবার চেষ্টা করুন।","error");
+ }
+}
+
+function copyLink(){
+
+ if(!currentURL){
+  showStatus("আগে QR Code তৈরি করুন।","error");
+  return;
+ }
+
+ var area=document.createElement("textarea");
+ area.value=currentURL;
+ area.style.position="fixed";
+ area.style.left="-9999px";
+ document.body.appendChild(area);
+ area.select();
+
+ var copied=false;
+ try{
+  copied=document.execCommand("copy");
+ }catch(error){}
+
+ document.body.removeChild(area);
+
+ if(copied){
+  showStatus("✓ PDF লিংক কপি হয়েছে।","success");
+ }else{
+  showStatus("লিংক কপি করা যায়নি। PDF লিংকটি নিজে কপি করুন।","error");
+ }
+}
+
+function clearAll(){
+
+ document.getElementById("pdfUrl").value="";
+ document.getElementById("caption").value="";
+ document.getElementById("qrSize").value="240";
+ document.getElementById("qrColor").value="#071426";
+ document.getElementById("bgColor").value="#ffffff";
+ document.getElementById("level").value="M";
+
+ document.getElementById("qrcode").innerHTML=
+ '<div class="placeholder"><div class="big">▦</div><strong>Your QR Code Will Appear Here</strong><br>প্রথমে PDF লিংক দিন এবং Generate চাপুন।</div>';
+
+ document.getElementById("qrCaption").innerHTML="";
+ currentURL="";
+ currentQR=null;
+
+ var status=document.getElementById("status");
+ status.className="status";
+ status.innerHTML="";
+}
+</script>
+
+</body>
+</html>
