@@ -5,70 +5,252 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#071a30">
 <title>Create Account | Rifora Studio</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#eef3f9;color:#18314b;min-height:100vh;display:flex;flex-direction:column}
-header{background:#071a30;color:white;padding:16px 6%;border-bottom:3px solid #e8bd64;display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:bold;letter-spacing:1px}.logo span{color:#e8bd64}
-header a{color:#f2d58e;text-decoration:none;font-size:13px}
-main{flex:1;display:flex;align-items:center;justify-content:center;padding:30px 15px}
-.card{width:100%;max-width:460px;background:white;border:1px solid #dce5ef;border-radius:18px;padding:29px;box-shadow:0 15px 45px rgba(7,26,48,.09)}
-.icon{width:62px;height:62px;background:#eaf2fc;border-radius:17px;display:grid;place-items:center;font-size:30px;margin:0 auto 15px}
-h1{text-align:center;font-size:25px;margin:0 0 8px;color:#102e50}
-.subtitle{text-align:center;color:#78879a;font-size:13px;line-height:1.8;margin-bottom:22px}
-label{display:block;font-size:13px;font-weight:bold;margin:14px 0 7px}
-input{width:100%;padding:13px;border:1px solid #d5deea;border-radius:9px;font-size:14px;outline:none}
-input:focus{border-color:#2876b8;box-shadow:0 0 0 3px #2876b81a}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eef3f9;
+ color:#18314b;
+ min-height:100vh;
+ display:flex;
+ flex-direction:column
+}
+header{
+ background:#071a30;
+ color:white;
+ padding:18px 6%;
+ border-bottom:3px solid #e8bd64;
+ text-align:center
+}
+.logo{font-weight:bold;letter-spacing:2px;font-size:21px}
+.logo span{color:#e8bd64}
+main{
+ flex:1;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:30px 15px
+}
+.card{
+ width:100%;
+ max-width:460px;
+ background:white;
+ border:1px solid #dce5ef;
+ border-radius:18px;
+ padding:29px;
+ box-shadow:0 15px 45px rgba(7,26,48,.09)
+}
+.icon{
+ width:62px;
+ height:62px;
+ background:#eaf2fc;
+ border-radius:17px;
+ display:grid;
+ place-items:center;
+ font-size:30px;
+ margin:0 auto 15px
+}
+h1{
+ text-align:center;
+ font-size:25px;
+ margin:0 0 8px;
+ color:#102e50
+}
+.subtitle{
+ text-align:center;
+ color:#78879a;
+ font-size:13px;
+ line-height:1.8;
+ margin-bottom:22px
+}
+label{
+ display:block;
+ font-size:13px;
+ font-weight:bold;
+ margin:14px 0 7px
+}
+input{
+ width:100%;
+ padding:13px;
+ border:1px solid #d5deea;
+ border-radius:9px;
+ font-size:14px;
+ outline:none
+}
+input:focus{
+ border-color:#2876b8;
+ box-shadow:0 0 0 3px #2876b81a
+}
 .password-wrap{position:relative}
 .password-wrap input{padding-right:65px}
-.show{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:none;color:#2876b8;font-size:12px;cursor:pointer}
-.hint{font-size:11px;color:#8996a5;line-height:1.7;margin-top:6px}
-.submit{width:100%;border:0;border-radius:9px;background:#174d7e;color:white;padding:14px;font-size:15px;font-weight:bold;margin-top:22px;cursor:pointer}
+.show{
+ position:absolute;
+ right:10px;
+ top:50%;
+ transform:translateY(-50%);
+ border:0;
+ background:none;
+ color:#2876b8;
+ font-size:12px;
+ cursor:pointer
+}
+.hint{
+ font-size:11px;
+ color:#8996a5;
+ line-height:1.7;
+ margin-top:6px
+}
+.submit{
+ width:100%;
+ border:0;
+ border-radius:9px;
+ background:#174d7e;
+ color:white;
+ padding:14px;
+ font-size:15px;
+ font-weight:bold;
+ margin-top:22px;
+ cursor:pointer
+}
 .submit:disabled{opacity:.6;cursor:wait}
-.message{font-size:13px;line-height:1.8;margin-top:14px;padding:11px;border-radius:8px;display:none}
+.message{
+ font-size:13px;
+ line-height:1.8;
+ margin-top:14px;
+ padding:11px;
+ border-radius:8px;
+ display:none
+}
 .error{display:block;background:#fff0f1;color:#96313c}
 .success{display:block;background:#edf8f1;color:#225d39}
-.links{text-align:center;font-size:13px;line-height:2.2;margin-top:19px;color:#78879a}
-.links a{color:#174d7e;font-weight:bold;text-decoration:none}
-.terms{font-size:11px;color:#8996a5;line-height:1.8;margin-top:16px}
-footer{text-align:center;background:#071a30;color:#b9c9da;padding:20px;font-size:12px;line-height:2}
+.links{
+ text-align:center;
+ font-size:13px;
+ line-height:2.2;
+ margin-top:19px;
+ color:#78879a
+}
+.links a{
+ color:#174d7e;
+ font-weight:bold;
+ text-decoration:none
+}
+.terms{
+ font-size:11px;
+ color:#8996a5;
+ line-height:1.8;
+ margin-top:16px
+}
+footer{
+ text-align:center;
+ background:#071a30;
+ color:#b9c9da;
+ padding:20px;
+ font-size:12px;
+ line-height:2
+}
 footer strong{color:#e8bd64;letter-spacing:2px}
 </style>
 </head>
+
 <body>
+
 <header>
  <div class="logo">RIFORA <span>STUDIO</span></div>
- <a href="index.html">← Studio Home</a>
 </header>
 
 <main>
  <section class="card">
+
   <div class="icon">✨</div>
+
   <h1>Create Account</h1>
-  <div class="subtitle">Rifora Studio-তে নতুন অ্যাকাউন্ট তৈরি করুন<br>Join Rifora Studio</div>
+
+  <div class="subtitle">
+   Rifora Studio-তে নতুন অ্যাকাউন্ট তৈরি করুন<br>
+   Join Rifora Studio
+  </div>
 
   <form id="registerForm">
+
    <label for="name">Full Name / আপনার নাম</label>
-   <input type="text" id="name" minlength="2" maxlength="100" placeholder="আপনার সম্পূর্ণ নাম" required>
+   <input
+    type="text"
+    id="name"
+    minlength="2"
+    maxlength="100"
+    placeholder="আপনার সম্পূর্ণ নাম"
+    autocomplete="name"
+    required
+   >
 
    <label for="email">Email Address</label>
-   <input type="email" id="email" maxlength="254" placeholder="example@email.com" required>
+   <input
+    type="email"
+    id="email"
+    maxlength="254"
+    placeholder="example@email.com"
+    autocomplete="email"
+    required
+   >
 
    <label for="password">Create Password</label>
+
    <div class="password-wrap">
-    <input type="password" id="password" minlength="8" maxlength="128" placeholder="কমপক্ষে ৮ অক্ষর" required>
-    <button type="button" class="show" onclick="togglePassword('password',this)">Show</button>
+    <input
+     type="password"
+     id="password"
+     minlength="8"
+     maxlength="128"
+     placeholder="কমপক্ষে ৮ অক্ষর"
+     autocomplete="new-password"
+     required
+    >
+    <button
+     type="button"
+     class="show"
+     onclick="togglePassword('password',this)"
+    >Show</button>
    </div>
-   <div class="hint">পাসওয়ার্ড কমপক্ষে ৮ অক্ষর এবং সর্বোচ্চ ১২৮ অক্ষর হতে হবে।</div>
+
+   <div class="hint">
+    পাসওয়ার্ড কমপক্ষে ৮ অক্ষর এবং সর্বোচ্চ ১২৮ অক্ষর হতে হবে।
+   </div>
 
    <label for="confirmPassword">Confirm Password</label>
+
    <div class="password-wrap">
-    <input type="password" id="confirmPassword" minlength="8" maxlength="128" placeholder="আবার পাসওয়ার্ড লিখুন" required>
-    <button type="button" class="show" onclick="togglePassword('confirmPassword',this)">Show</button>
+    <input
+     type="password"
+     id="confirmPassword"
+     minlength="8"
+     maxlength="128"
+     placeholder="আবার পাসওয়ার্ড লিখুন"
+     autocomplete="new-password"
+     required
+    >
+    <button
+     type="button"
+     class="show"
+     onclick="togglePassword('confirmPassword',this)"
+    >Show</button>
    </div>
 
-   <button type="submit" class="submit" id="submitBtn">Create Account / নিবন্ধন</button>
-   <div id="message" class="message" role="status" aria-live="polite"></div>
+   <button
+    type="submit"
+    class="submit"
+    id="submitBtn"
+   >Create Account / নিবন্ধন</button>
+
+   <div
+    id="message"
+    class="message"
+    role="status"
+    aria-live="polite"
+   ></div>
+
   </form>
 
   <div class="terms">
@@ -76,13 +258,17 @@ footer strong{color:#e8bd64;letter-spacing:2px}
   </div>
 
   <div class="links">
-   আগে থেকেই অ্যাকাউন্ট আছে? <a href="login.html">Login / লগইন করুন</a><br>
-   <a href="index.html">Back to Rifora Studio</a>
+   আগে থেকেই অ্যাকাউন্ট আছে?
+   <a href="login.html">Login / লগইন করুন</a>
   </div>
+
  </section>
 </main>
 
-<footer><strong>RIFORA STUDIO</strong><br>Learn • Create • Design • Improve</footer>
+<footer>
+ <strong>RIFORA STUDIO</strong><br>
+ Learn • Create • Design • Improve
+</footer>
 
 <script>
 var API="https://rifat-ai-photo-editor.rifatahmedbogra.workers.dev";
@@ -92,13 +278,21 @@ function showMessage(text,type){
  box.textContent=text;
  box.className="message "+type;
 }
+
 function togglePassword(id,button){
  var p=document.getElementById(id);
- if(p.type==="password"){p.type="text";button.textContent="Hide";}
- else{p.type="password";button.textContent="Show";}
+
+ if(p.type==="password"){
+  p.type="text";
+  button.textContent="Hide";
+ }else{
+  p.type="password";
+  button.textContent="Show";
+ }
 }
 
 document.getElementById("registerForm").addEventListener("submit",async function(e){
+
  e.preventDefault();
 
  var name=document.getElementById("name").value.trim();
@@ -108,24 +302,35 @@ document.getElementById("registerForm").addEventListener("submit",async function
  var btn=document.getElementById("submitBtn");
 
  if(name.length<2||name.length>100){
-  showMessage("নাম ২ থেকে ১০০ অক্ষরের মধ্যে লিখুন।","error");return;
+  showMessage("নাম ২ থেকে ১০০ অক্ষরের মধ্যে লিখুন।","error");
+  return;
  }
+
  if(password.length<8||password.length>128){
-  showMessage("পাসওয়ার্ড ৮ থেকে ১২৮ অক্ষরের মধ্যে হতে হবে।","error");return;
+  showMessage("পাসওয়ার্ড ৮ থেকে ১২৮ অক্ষরের মধ্যে হতে হবে।","error");
+  return;
  }
+
  if(password!==confirm){
-  showMessage("দুটি পাসওয়ার্ড মিলছে না। আবার পরীক্ষা করুন।","error");return;
+  showMessage("দুটি পাসওয়ার্ড মিলছে না। আবার পরীক্ষা করুন।","error");
+  return;
  }
 
  btn.disabled=true;
  btn.textContent="Creating Account...";
+
  showMessage("আপনার অ্যাকাউন্ট তৈরি করা হচ্ছে...","success");
 
  try{
+
   var response=await fetch(API+"/api/register",{
    method:"POST",
    headers:{"Content-Type":"application/json"},
-   body:JSON.stringify({name:name,email:email,password:password})
+   body:JSON.stringify({
+    name:name,
+    email:email,
+    password:password
+   })
   });
 
   var data=await response.json();
@@ -134,7 +339,11 @@ document.getElementById("registerForm").addEventListener("submit",async function
    throw new Error(data.message||"Registration সম্পন্ন হয়নি।");
   }
 
-  showMessage("অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে! এখন Login করুন।","success");
+  showMessage(
+   "অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে! এখন Login করুন।",
+   "success"
+  );
+
   document.getElementById("registerForm").reset();
 
   setTimeout(function(){
@@ -142,11 +351,18 @@ document.getElementById("registerForm").addEventListener("submit",async function
   },1500);
 
  }catch(error){
-  showMessage(error.message||"সার্ভারের সঙ্গে সংযোগ করা যায়নি।","error");
+
+  showMessage(
+   error.message||"সার্ভারের সঙ্গে সংযোগ করা যায়নি।",
+   "error"
+  );
+
   btn.disabled=false;
   btn.textContent="Create Account / নিবন্ধন";
  }
+
 });
 </script>
+
 </body>
 </html>
