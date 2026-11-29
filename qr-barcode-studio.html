@@ -87,7 +87,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
  padding:15px;display:flex;justify-content:center;
  align-items:center;overflow:auto;color:#153d57;
 }
-.preview img,.preview svg{max-width:100%;height:auto}
+.preview img,.preview svg{display:block;max-width:100%;height:auto}
+#barcodePreview svg{width:auto;max-width:100%;height:auto;overflow:visible}
 .result{
  background:#081a2c;border:1px solid #34536e;
  border-radius:9px;padding:13px;margin-top:12px;overflow-wrap:anywhere;
@@ -344,7 +345,7 @@ footer{
       <button type="button" class="secondary" id="downloadQR" disabled>PNG ডাউনলোড</button>
      </div>
      <div id="qrStatus" class="status">QR Code তৈরির জন্য প্রস্তুত।</div>
-     <p class="small">নতুন QR তৈরি ও ডাউনলোডের জন্য Backend অনুমতি প্রয়োজন।</p>
+     <p class="small">কম্পিউটারে সরাসরি খোলা ফাইলে Local Test Mode-এ পরীক্ষা করা যাবে। অনলাইন সদস্য ব্যবহারের জন্য Backend অনুমতি প্রয়োজন।</p>
     </div>
 
     <div>
@@ -512,6 +513,10 @@ footer{
 const ACCESS_API = "";
 const FILE_QR_API = "";
 
+// Local testing is allowed ONLY when this HTML file is opened directly from your computer.
+// On GitHub Pages / HTTPS, real backend authorization is still required.
+const LOCAL_TEST_MODE = window.location.protocol === "file:";
+
 const $ = id => document.getElementById(id);
 
 function setStatus(id, message, type = "") {
@@ -542,10 +547,22 @@ function downloadBlob(blob, filename) {
 /* ---------- BACKEND AUTHORIZATION ---------- */
 
 async function authorizeUse(service) {
+  // Safe local test: this bypass works only for a file opened from the user's computer.
+  // It does NOT bypass access checks on the published GitHub Pages website.
+  if (LOCAL_TEST_MODE) {
+    const status = $("accessStatus");
+    if (status) {
+      status.textContent = "Local Test Mode: এই কম্পিউটারে পরীক্ষা চলছে। অনলাইন সাইটে Backend অনুমতি প্রয়োজন।";
+    }
+    console.log("Rifora local test authorization:", service);
+    return true;
+  }
+
   if (!ACCESS_API) {
-    alert(
-      "এই সেবাটি এখনো চালু হয়নি। নিরাপদ Backend ও Payment Verification যুক্ত হওয়ার পর ব্যবহার করা যাবে।"
-    );
+    const message = "নিরাপদ Backend ও Payment Verification এখনো যুক্ত করা হয়নি।";
+    const status = $("accessStatus");
+    if (status) status.textContent = message;
+    alert(message);
     return false;
   }
 
@@ -557,19 +574,14 @@ async function authorizeUse(service) {
       body: JSON.stringify({service})
     });
 
-    if (!response.ok) {
-      throw new Error("Authorization failed");
-    }
+    if (!response.ok) throw new Error("Authorization failed");
 
     const data = await response.json();
-
     if (data.allowed !== true) {
       alert(data.message || "এই সেবা ব্যবহারের অনুমতি পাওয়া যায়নি।");
       return false;
     }
-
     return true;
-
   } catch (error) {
     alert("সার্ভারের সঙ্গে সংযোগ করা যায়নি। পরে আবার চেষ্টা করুন।");
     return false;
@@ -1041,8 +1053,8 @@ async function downloadQrWithFrame() {
           ctx.textBaseline = "middle";
 
           const captionY = captionPosition === "top"
-            ? padding/2 + captionHeight/2
-            : height-captionHeight/2-padding/2;
+            ? padding + captionHeight/2
+            : height - padding - captionHeight/2;
 
           ctx.fillText(caption,width/2,captionY,width-20);
         }
@@ -1082,48 +1094,72 @@ $("downloadQR").addEventListener("click",downloadQrWithFrame);
 let barcodeSvg = "";
 
 $("makeBarcode").addEventListener("click",async () => {
+  const preview = $("barcodePreview");
+  const svgDownload = $("downloadBarcode");
+  const pngDownload = $("downloadBarcodePNG");
+  barcodeSvg = "";
+  svgDownload.disabled = true;
+  pngDownload.disabled = true;
+  preview.innerHTML = '<div style="color:#153d57;font-weight:bold">Barcode তৈরি হচ্ছে...</div>';
+
   try {
     const allowed = await authorizeUse("barcode_generator");
-    if (!allowed) return;
+    if (!allowed) {
+      preview.innerHTML = '<div style="color:#153d57">অনুমতি পাওয়া যায়নি।</div>';
+      return;
+    }
 
     if (typeof JsBarcode === "undefined") {
-      throw new Error("Barcode Library লোড হয়নি।");
+      throw new Error("Barcode Library লোড হয়নি। Internet সংযোগ পরীক্ষা করুন।");
     }
 
     const value = $("barcodeText").value.trim();
+    if (!value) throw new Error("Barcode-এর জন্য Text বা Number লিখুন।");
 
-    if (!value) {
-      throw new Error("Barcode-এর জন্য Text বা Number লিখুন।");
-    }
-
-    const svg = document.createElementNS(
-      "http://www.w3.org/2000/svg","svg"
-    );
-
-    JsBarcode(svg,value,{
-      format:$("barcodeFormat").value,
-      lineColor:$("barcodeColor").value,
-      background:$("barcodeBg").value,
-      width:Number($("barcodeWidth").value),
-      height:Number($("barcodeHeight").value),
-      fontSize:Number($("barcodeFontSize").value),
-      margin:Number($("barcodeMargin").value),
-      displayValue:$("barcodeDisplay").value === "true"
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    JsBarcode(svg, value, {
+      format: $("barcodeFormat").value,
+      lineColor: $("barcodeColor").value,
+      background: $("barcodeBg").value,
+      width: Number($("barcodeWidth").value),
+      height: Number($("barcodeHeight").value),
+      fontSize: Number($("barcodeFontSize").value),
+      margin: Number($("barcodeMargin").value),
+      displayValue: $("barcodeDisplay").value === "true",
+      textMargin: 5
     });
 
-    $("barcodePreview").innerHTML = "";
-    $("barcodePreview").appendChild(svg);
+    // Ensure the generated SVG has explicit dimensions and namespace for reliable display/export.
+    if (!svg.getAttribute("xmlns")) {
+      svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    }
+    const box = svg.getBBox();
+    const width = Number(svg.getAttribute("width")) || Math.ceil(box.width + 2 * Number($("barcodeMargin").value));
+    const height = Number(svg.getAttribute("height")) || Math.ceil(box.height + 2 * Number($("barcodeMargin").value));
+    svg.setAttribute("width", String(width));
+    svg.setAttribute("height", String(height));
+    svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", "Generated barcode");
+    svg.style.display = "block";
+    svg.style.width = "auto";
+    svg.style.maxWidth = "100%";
+    svg.style.height = "auto";
 
+    preview.innerHTML = "";
+    preview.appendChild(svg);
     barcodeSvg = new XMLSerializer().serializeToString(svg);
 
-    $("downloadBarcode").disabled = false;
-    $("downloadBarcodePNG").disabled = false;
-
-    setStatus("barcodeStatus","Barcode তৈরি হয়েছে।","success");
-
+    svgDownload.disabled = false;
+    pngDownload.disabled = false;
+    setStatus("barcodeStatus", "Barcode তৈরি হয়েছে। এখন SVG অথবা PNG ডাউনলোড করতে পারবেন।", "success");
   } catch (error) {
-    setStatus("barcodeStatus",error.message,"error");
-    alert(error.message);
+    preview.innerHTML = '<div style="color:#9d2020;font-weight:bold">Barcode তৈরি করা যায়নি।</div>';
+    barcodeSvg = "";
+    svgDownload.disabled = true;
+    pngDownload.disabled = true;
+    setStatus("barcodeStatus", error.message || "Barcode তৈরি করা যায়নি।", "error");
+    alert(error.message || "Barcode তৈরি করা যায়নি।");
   }
 });
 
@@ -1164,24 +1200,29 @@ $("downloadBarcodePNG").addEventListener("click",async () => {
   const image = new Image();
 
   image.onload = () => {
-    const canvas = document.createElement("canvas");
-    canvas.width = image.width || 600;
-    canvas.height = image.height || 200;
+    try {
+      const naturalWidth = image.naturalWidth || image.width || 600;
+      const naturalHeight = image.naturalHeight || image.height || 200;
+      const scale = 2;
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.ceil(naturalWidth * scale));
+      canvas.height = Math.max(1, Math.ceil(naturalHeight * scale));
 
-    const ctx = canvas.getContext("2d");
-    ctx.fillStyle = $("barcodeBg").value;
-    ctx.fillRect(0,0,canvas.width,canvas.height);
-    ctx.drawImage(image,0,0);
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("Canvas চালু করা যায়নি।");
+      ctx.fillStyle = $("barcodeBg").value;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
 
-    canvas.toBlob(blob => {
+      canvas.toBlob(blob => {
+        URL.revokeObjectURL(url);
+        if (blob) downloadBlob(blob, "rifora-barcode.png");
+        else alert("PNG তৈরি করা যায়নি।");
+      }, "image/png");
+    } catch (error) {
       URL.revokeObjectURL(url);
-
-      if (blob) {
-        downloadBlob(blob,"rifora-barcode.png");
-      } else {
-        alert("PNG তৈরি করা যায়নি।");
-      }
-    },"image/png");
+      alert("PNG তৈরি করা যায়নি: " + error.message);
+    }
   };
 
   image.onerror = () => {
@@ -1568,6 +1609,13 @@ $("downloadResults").addEventListener("click",() => {
 
 document.addEventListener("DOMContentLoaded",() => {
   updateQrMode("text");
+
+  const accessStatus = $("accessStatus");
+  if (accessStatus && LOCAL_TEST_MODE) {
+    accessStatus.textContent = "Local Test Mode চালু: এই ফাইলটি কম্পিউটার থেকে খোলা হয়েছে। অনলাইন GitHub Pages-এ Backend যাচাই ছাড়া সদস্যদের ব্যবহার অনুমোদিত হবে না।";
+  } else if (accessStatus && !ACCESS_API) {
+    accessStatus.textContent = "নিরাপদ Backend ও Payment Verification এখনো সংযুক্ত করা হয়নি।";
+  }
 
   console.log("Rifora Studio QR & Barcode Studio loaded.");
 });
