@@ -17,6 +17,25 @@
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Bengali",sans-serif}
+body.auth-check{visibility:hidden}
+.account-box{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.account-name{color:#fff;font-size:12px;font-weight:bold}
+.logout-btn{border:1px solid rgba(245,215,141,.65);background:transparent;color:#f5d78d;border-radius:7px;padding:8px 12px;font-size:12px;font-weight:bold;cursor:pointer}
+.logout-btn:hover{background:rgba(255,255,255,.1)}
+.auth-gate{position:fixed;inset:0;z-index:99999;background:#071a30;color:#fff;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}
+.auth-gate-card{max-width:420px;background:#102e50;border:1px solid #e8bd64;border-radius:16px;padding:28px;box-shadow:0 15px 45px rgba(0,0,0,.3)}
+.auth-gate-card h2{color:#e8bd64;margin-top:0}
+.auth-gate-card p{font-size:14px;line-height:1.8;color:#d6e2f0}
+.auth-gate-card a{display:inline-block;margin-top:10px;padding:11px 18px;border-radius:8px;background:#e8bd64;color:#071a30;text-decoration:none;font-weight:bold}
+.account-box{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.account-name{color:#fff;font-size:12px;font-weight:bold}
+.logout-btn{border:1px solid rgba(245,215,141,.65);background:transparent;color:#f5d78d;border-radius:7px;padding:8px 12px;font-size:12px;font-weight:bold;cursor:pointer}
+.logout-btn:hover{background:rgba(255,255,255,.1)}
+.auth-gate{position:fixed;inset:0;z-index:99999;background:#071a30;color:#fff;display:flex;align-items:center;justify-content:center;padding:20px;text-align:center}
+.auth-gate-card{max-width:420px;background:#102e50;border:1px solid #e8bd64;border-radius:16px;padding:28px;box-shadow:0 15px 45px rgba(0,0,0,.3)}
+.auth-gate-card h2{color:#e8bd64;margin-top:0}
+.auth-gate-card p{font-size:14px;line-height:1.8;color:#d6e2f0}
+.auth-gate-card a{display:inline-block;margin-top:10px;padding:11px 18px;border-radius:8px;background:#e8bd64;color:#071a30;text-decoration:none;font-weight:bold}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 .topbar{background:var(--navy);color:white;padding:13px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:3px solid var(--gold)}
@@ -85,14 +104,14 @@ footer a{color:#f1cf81;text-decoration:none}
 @media(max-width:550px){.topbar{padding:12px 15px}.hero h1{font-size:24px}.stats{grid-template-columns:1fr 1fr;gap:8px}.card{padding:16px}.grid2{grid-template-columns:1fr}.tab{flex:1;padding:11px 8px}.preview-area{min-height:220px}}
 </style>
 </head>
-<body>
+<body class="auth-check">
 
 <header class="topbar">
  <div class="logo">
   <div class="logo-icon">R</div>
   <div>RIFORA STUDIO<small>CREATE • DESIGN • SHARE</small></div>
  </div>
- <a class="home-link" href="index.html">← QR Studio Home</a>
+ <div class="account-box" id="accountArea"></div>
 </header>
 
 <section class="hero">
@@ -635,5 +654,111 @@ function downloadBarcodePNG(){
  img.src=url;
 }
 </script>
+
+<div id="authGate" class="auth-gate hidden">
+ <div class="auth-gate-card">
+  <h2>Rifora Studio</h2>
+  <p id="authGateMessage">আপনার লগইন যাচাই করা হচ্ছে...</p>
+  <a id="authGateLink" href="login.html" class="hidden">Login করুন</a>
+ </div>
+</div>
+
+<script>
+/* LOGIN PROTECTION — Rifora QR & Barcode Studio */
+(function(){
+ "use strict";
+
+ var API_BASE = "https://rifat-ai-photo-editor.rifatahmedbogra.workers.dev";
+ var LOGIN_PAGE = "login.html";
+ var token = localStorage.getItem("rifat_ai_token");
+ var gate = document.getElementById("authGate");
+ var gateMessage = document.getElementById("authGateMessage");
+ var gateLink = document.getElementById("authGateLink");
+ var accountArea = document.getElementById("accountArea");
+
+ function clearSession(){
+  localStorage.removeItem("rifat_ai_token");
+  localStorage.removeItem("rifat_ai_user");
+ }
+
+ function showGate(message, showLogin){
+  document.body.classList.remove("auth-check");
+  document.body.style.visibility = "visible";
+  gate.classList.remove("hidden");
+  gateMessage.textContent = message;
+  if(showLogin) gateLink.classList.remove("hidden");
+ }
+
+ if(!token){
+  window.location.replace(LOGIN_PAGE);
+  return;
+ }
+
+ fetch(API_BASE + "/api/me", {
+  method:"GET",
+  headers:{
+   "Authorization":"Bearer " + token,
+   "Accept":"application/json"
+  },
+  cache:"no-store"
+ })
+ .then(function(response){
+  if(!response.ok){
+   if(response.status===401 || response.status===403){
+    clearSession();
+    window.location.replace(LOGIN_PAGE);
+    throw new Error("SESSION_EXPIRED");
+   }
+   throw new Error("VERIFY_FAILED");
+  }
+  return response.json();
+ })
+ .then(function(data){
+  if(!data || data.success===false || !data.user){
+   clearSession();
+   window.location.replace(LOGIN_PAGE);
+   return;
+  }
+
+  var userName = data.user.name || data.user.email || "Member";
+  accountArea.innerHTML =
+   '<span class="account-name">স্বাগতম, ' + escapeHTML(userName) + '</span>' +
+   '<button type="button" class="logout-btn" id="logoutButton">Logout</button>';
+
+  document.getElementById("logoutButton").addEventListener("click", logout);
+  document.body.classList.remove("auth-check");
+ })
+ .catch(function(error){
+  if(error && error.message==="SESSION_EXPIRED") return;
+  showGate("লগইন যাচাই করা যাচ্ছে না। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।", true);
+ });
+
+ function logout(){
+  var logoutToken = localStorage.getItem("rifat_ai_token");
+  var button = document.getElementById("logoutButton");
+  if(button){button.disabled=true;button.textContent="Logging out...";}
+
+  fetch(API_BASE + "/api/logout", {
+   method:"POST",
+   headers:{
+    "Authorization":"Bearer " + logoutToken,
+    "Accept":"application/json"
+   }
+  })
+  .catch(function(){})
+  .then(function(){
+   clearSession();
+   window.location.replace(LOGIN_PAGE);
+  });
+ }
+
+ function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,function(c){
+   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+ }
+})();
+</script>
+
 </body>
 </html>
