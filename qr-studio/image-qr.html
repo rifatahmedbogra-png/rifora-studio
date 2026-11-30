@@ -10,391 +10,92 @@
 
 <style>
 :root{
- --navy:#071a30;
- --navy2:#102e50;
- --blue:#174d7e;
- --blue2:#2876b8;
- --gold:#e8bd64;
- --bg:#f1f5fa;
- --white:#fff;
- --text:#192d43;
- --muted:#78879a;
- --border:#dce5ef;
- --green:#198754;
- --red:#c43d4c;
+ --navy:#071a30;--navy2:#102e50;--blue:#174d7e;--blue2:#2876b8;
+ --gold:#e8bd64;--bg:#f1f5fa;--white:#fff;--text:#192d43;
+ --muted:#78879a;--border:#dce5ef;--green:#198754;--red:#c43d4c;
  --shadow:0 10px 30px rgba(7,26,48,.07);
 }
 *{box-sizing:border-box}
-body{
- margin:0;
- background:var(--bg);
- color:var(--text);
- font-family:Arial,"Noto Sans Bengali",sans-serif;
-}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Bengali",sans-serif}
+body.auth-check{visibility:hidden}
 button,input,select{font:inherit}
 button{cursor:pointer}
-.topbar{
- background:var(--navy);
- color:white;
- padding:13px 5%;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:12px;
- border-bottom:3px solid var(--gold);
-}
-.logo{
- display:flex;
- align-items:center;
- gap:10px;
- font-weight:bold;
- letter-spacing:1px;
-}
-.logo-icon{
- width:40px;height:40px;
- display:grid;place-items:center;
- border-radius:11px;
- background:linear-gradient(135deg,var(--gold),#fff0bd);
- color:var(--navy);
- font-size:21px;
-}
-.logo small{
- display:block;
- font-size:10px;
- color:#b9c9da;
- letter-spacing:2px;
- margin-top:3px;
-}
-.home-link{
- color:#f5d78d;
- font-size:13px;
- text-decoration:none;
- font-weight:bold;
-}
-.hero{
- background:linear-gradient(120deg,#071a30,#174d7e);
- color:white;
- text-align:center;
- padding:37px 15px 44px;
-}
-.hero-tag{
- color:var(--gold);
- letter-spacing:3px;
- font-size:11px;
- font-weight:bold;
-}
+.topbar{background:var(--navy);color:white;padding:13px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:3px solid var(--gold)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:bold;letter-spacing:1px}
+.logo-icon{width:40px;height:40px;display:grid;place-items:center;border-radius:11px;background:linear-gradient(135deg,var(--gold),#fff0bd);color:var(--navy);font-size:21px}
+.logo small{display:block;font-size:10px;color:#b9c9da;letter-spacing:2px;margin-top:3px}
+.home-link{color:#f5d78d;font-size:13px;text-decoration:none;font-weight:bold}
+.account-area{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.account-name{color:#fff;font-size:12px}
+.logout-btn{background:#8b3b4b;color:white;border:0;border-radius:7px;padding:9px 12px;font-weight:bold;cursor:pointer}
+.auth-gate{display:none;position:fixed;inset:0;z-index:99999;background:#071a30;align-items:center;justify-content:center;padding:20px}
+.auth-gate-card{max-width:440px;width:100%;background:#102943;border:1px solid #e8bd64;border-radius:16px;padding:28px;text-align:center;color:white}
+.auth-gate-card h2{color:#e8bd64}
+.auth-gate-card p{line-height:1.8;color:#d2deeb}
+.auth-gate-card button{background:#e8bd64;color:#071a30;border:0;border-radius:9px;padding:12px 20px;font-weight:bold;cursor:pointer}
+.hero{background:linear-gradient(120deg,#071a30,#174d7e);color:white;text-align:center;padding:37px 15px 44px}
+.hero-tag{color:var(--gold);letter-spacing:3px;font-size:11px;font-weight:bold}
 .hero h1{font-size:30px;margin:12px 0 9px}
-.hero p{
- color:#d6e2f0;
- max-width:700px;
- margin:auto;
- font-size:14px;
- line-height:1.9;
-}
-.hero-line{
- width:65px;height:3px;
- background:var(--gold);
- margin:18px auto 0;
- border-radius:5px;
-}
-.container{
- max-width:1160px;
- margin:-20px auto 40px;
- padding:0 15px;
-}
-.stats{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:12px;
- margin-bottom:18px;
-}
-.stat{
- background:white;
- border:1px solid var(--border);
- border-radius:13px;
- padding:14px 8px;
- text-align:center;
- box-shadow:var(--shadow);
-}
-.stat strong{
- display:block;
- color:var(--blue);
- font-size:15px;
-}
+.hero p{color:#d6e2f0;max-width:700px;margin:auto;font-size:14px;line-height:1.9}
+.hero-line{width:65px;height:3px;background:var(--gold);margin:18px auto 0;border-radius:5px}
+.container{max-width:1160px;margin:-20px auto 40px;padding:0 15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{background:white;border:1px solid var(--border);border-radius:13px;padding:14px 8px;text-align:center;box-shadow:var(--shadow)}
+.stat strong{display:block;color:var(--blue);font-size:15px}
 .stat span{font-size:11px;color:var(--muted)}
-.layout{
- display:grid;
- grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr);
- gap:18px;
- align-items:start;
-}
-.card{
- background:white;
- border:1px solid var(--border);
- border-radius:15px;
- padding:21px;
- margin-bottom:17px;
- box-shadow:var(--shadow);
-}
-.card-title{
- display:flex;
- align-items:center;
- gap:10px;
- color:var(--navy2);
- font-size:18px;
- margin:0 0 18px;
-}
-.card-icon{
- width:35px;height:35px;
- display:grid;place-items:center;
- background:#edf4fc;
- border-radius:10px;
-}
-.mode-tabs{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
- margin-bottom:18px;
-}
-.mode-tab{
- background:#f8fafd;
- border:1px solid var(--border);
- border-radius:10px;
- padding:14px 8px;
- color:var(--blue);
- font-weight:bold;
-}
-.mode-tab small{
- display:block;
- margin-top:5px;
- font-size:10px;
- font-weight:normal;
-}
-.mode-tab.active{
- background:var(--navy2);
- color:white;
- border-color:var(--navy2);
-}
+.layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr);gap:18px;align-items:start}
+.card{background:white;border:1px solid var(--border);border-radius:15px;padding:21px;margin-bottom:17px;box-shadow:var(--shadow)}
+.card-title{display:flex;align-items:center;gap:10px;color:var(--navy2);font-size:18px;margin:0 0 18px}
+.card-icon{width:35px;height:35px;display:grid;place-items:center;background:#edf4fc;border-radius:10px}
+.mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.mode-tab{background:#f8fafd;border:1px solid var(--border);border-radius:10px;padding:14px 8px;color:var(--blue);font-weight:bold}
+.mode-tab small{display:block;margin-top:5px;font-size:10px;font-weight:normal}
+.mode-tab.active{background:var(--navy2);color:white;border-color:var(--navy2)}
 .field{margin-bottom:16px}
-label{
- display:block;
- font-weight:bold;
- font-size:13px;
- color:#30445b;
- margin-bottom:7px;
-}
-input[type=text],input[type=url],select{
- width:100%;
- padding:12px 13px;
- border:1px solid #d5deea;
- border-radius:9px;
- outline:none;
- background:white;
- color:var(--text);
-}
-input:focus,select:focus{
- border-color:var(--blue2);
- box-shadow:0 0 0 3px rgba(35,107,167,.1);
-}
-input[type=color]{
- width:100%;
- height:43px;
- padding:4px;
- border:1px solid var(--border);
- border-radius:8px;
- background:white;
- cursor:pointer;
-}
+label{display:block;font-weight:bold;font-size:13px;color:#30445b;margin-bottom:7px}
+input[type=text],input[type=url],select{width:100%;padding:12px 13px;border:1px solid #d5deea;border-radius:9px;outline:none;background:white;color:var(--text)}
+input:focus,select:focus{border-color:var(--blue2);box-shadow:0 0 0 3px rgba(35,107,167,.1)}
+input[type=color]{width:100%;height:43px;padding:4px;border:1px solid var(--border);border-radius:8px;background:white;cursor:pointer}
 input[type=file]{display:none}
-.upload-zone{
- border:2px dashed #a8bed6;
- border-radius:14px;
- padding:27px 15px;
- background:#f7faff;
- text-align:center;
- transition:.2s;
-}
-.upload-zone:hover{
- border-color:var(--blue2);
- background:#f0f6ff;
-}
+.upload-zone{border:2px dashed #a8bed6;border-radius:14px;padding:27px 15px;background:#f7faff;text-align:center;transition:.2s}
+.upload-zone:hover{border-color:var(--blue2);background:#f0f6ff}
 .upload-icon{font-size:40px;margin-bottom:8px}
-.upload-zone strong{
- display:block;
- color:var(--blue);
- font-size:15px;
-}
-.upload-zone p{
- color:var(--muted);
- font-size:12px;
- line-height:1.8;
- margin:8px 0 13px;
-}
-.upload-btn{
- display:inline-block;
- padding:11px 19px;
- background:var(--blue);
- color:white;
- border-radius:8px;
- font-weight:bold;
- font-size:13px;
- cursor:pointer;
-}
-.image-info{
- display:none;
- margin-top:13px;
- padding:13px;
- border:1px solid #c5e4ce;
- background:#eef8f1;
- border-radius:10px;
- font-size:12px;
- line-height:1.9;
- overflow-wrap:anywhere;
-}
+.upload-zone strong{display:block;color:var(--blue);font-size:15px}
+.upload-zone p{color:var(--muted);font-size:12px;line-height:1.8;margin:8px 0 13px}
+.upload-btn{display:inline-block;padding:11px 19px;background:var(--blue);color:white;border-radius:8px;font-weight:bold;font-size:13px;cursor:pointer}
+.image-info{display:none;margin-top:13px;padding:13px;border:1px solid #c5e4ce;background:#eef8f1;border-radius:10px;font-size:12px;line-height:1.9;overflow-wrap:anywhere}
 .image-info strong{color:#17653a}
-.image-preview{
- display:none;
- margin-top:13px;
- background:#f3f6fa;
- border:1px solid var(--border);
- border-radius:10px;
- padding:12px;
- text-align:center;
-}
-.image-preview img{
- max-width:100%;
- max-height:220px;
- object-fit:contain;
- border-radius:8px;
-}
-.hint{
- display:block;
- color:var(--muted);
- font-size:11px;
- line-height:1.8;
- margin-top:6px;
-}
-.grid2{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:13px;
-}
-.notice{
- background:#fff8e9;
- border-left:4px solid var(--gold);
- color:#6c562c;
- padding:13px;
- border-radius:8px;
- font-size:12px;
- line-height:1.9;
- margin-top:14px;
-}
-.success{
- background:#edf8f1;
- border-left:4px solid var(--green);
- color:#225d39;
- padding:12px;
- border-radius:8px;
- font-size:12px;
- line-height:1.8;
- margin-top:13px;
-}
-.btn-row{
- display:flex;
- gap:9px;
- flex-wrap:wrap;
- margin-top:16px;
-}
-.btn{
- border:0;
- border-radius:9px;
- padding:12px 17px;
- font-size:13px;
- font-weight:bold;
- transition:.15s;
-}
+.image-preview{display:none;margin-top:13px;background:#f3f6fa;border:1px solid var(--border);border-radius:10px;padding:12px;text-align:center}
+.image-preview img{max-width:100%;max-height:220px;object-fit:contain;border-radius:8px}
+.hint{display:block;color:var(--muted);font-size:11px;line-height:1.8;margin-top:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.notice{background:#fff8e9;border-left:4px solid var(--gold);color:#6c562c;padding:13px;border-radius:8px;font-size:12px;line-height:1.9;margin-top:14px}
+.success{background:#edf8f1;border-left:4px solid var(--green);color:#225d39;padding:12px;border-radius:8px;font-size:12px;line-height:1.8;margin-top:13px}
+.btn-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.btn{border:0;border-radius:9px;padding:12px 17px;font-size:13px;font-weight:bold;transition:.15s}
 .btn:hover{filter:brightness(.96);transform:translateY(-1px)}
 .btn-primary{background:var(--blue);color:white}
 .btn-gold{background:var(--gold);color:#182b40}
 .btn-light{background:#edf2f8;color:#30445b}
 .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
 .preview-card{position:sticky;top:15px}
-.preview-area{
- background:linear-gradient(145deg,#f2f6fb,#e9eff7);
- border:1px solid var(--border);
- border-radius:13px;
- padding:22px 12px;
- text-align:center;
- min-height:300px;
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:center;
-}
-.qr-paper{
- display:inline-block;
- padding:15px;
- border-radius:12px;
- background:white;
- box-shadow:0 7px 22px rgba(7,26,48,.1);
- max-width:100%;
-}
-#qrcode img,#qrcode canvas{
- display:block;
- max-width:100%;
- height:auto;
-}
-#placeholder{
- color:#8a9aae;
- font-size:13px;
- line-height:1.8;
-}
-#placeholder .big{
- display:block;
- font-size:45px;
- margin-bottom:10px;
-}
-#captionPreview{
- margin-top:12px;
- color:var(--navy);
- font-size:13px;
- font-weight:bold;
- overflow-wrap:anywhere;
-}
-.preview-label{
- color:var(--muted);
- font-size:11px;
- margin-top:14px;
-}
-.preview-actions{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:9px;
- margin-top:13px;
-}
+.preview-area{background:linear-gradient(145deg,#f2f6fb,#e9eff7);border:1px solid var(--border);border-radius:13px;padding:22px 12px;text-align:center;min-height:300px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.qr-paper{display:inline-block;padding:15px;border-radius:12px;background:white;box-shadow:0 7px 22px rgba(7,26,48,.1);max-width:100%}
+#qrcode img,#qrcode canvas{display:block;max-width:100%;height:auto}
+#placeholder{color:#8a9aae;font-size:13px;line-height:1.8}
+#placeholder .big{display:block;font-size:45px;margin-bottom:10px}
+#captionPreview{margin-top:12px;color:var(--navy);font-size:13px;font-weight:bold;overflow-wrap:anywhere}
+.preview-label{color:var(--muted);font-size:11px;margin-top:14px}
+.preview-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
 .status{font-size:12px;line-height:1.8}
-.section-note{
- color:var(--muted);
- font-size:12px;
- line-height:1.9;
-}
-footer{
- background:var(--navy);
- color:#c9d5e3;
- text-align:center;
- padding:27px 15px;
- font-size:12px;
- line-height:2;
-}
+.section-note{color:var(--muted);font-size:12px;line-height:1.9}
+footer{background:var(--navy);color:#c9d5e3;text-align:center;padding:27px 15px;font-size:12px;line-height:2}
 footer strong{color:var(--gold);letter-spacing:2px}
 footer a{color:#f1cf81;text-decoration:none}
 .hidden{display:none!important}
-@media(max-width:800px){
- .layout{grid-template-columns:1fr}
- .preview-card{position:static}
-}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.preview-card{position:static}}
 @media(max-width:550px){
- .topbar{padding:12px 15px}
+ .topbar{padding:12px 15px;flex-wrap:wrap}
  .hero{padding:28px 15px 35px}
  .hero h1{font-size:24px}
  .stats{grid-template-columns:1fr 1fr;gap:8px}
@@ -402,35 +103,39 @@ footer a{color:#f1cf81;text-decoration:none}
  .card{padding:16px}
  .grid2{grid-template-columns:1fr}
  .preview-area{min-height:260px}
+ .account-area{justify-content:flex-start}
 }
 </style>
 </head>
 
-<body>
+<body class="auth-check">
+
+<div class="auth-gate" id="authGate">
+ <div class="auth-gate-card">
+  <h2>সদস্য যাচাই প্রয়োজন</h2>
+  <p id="authMessage">আপনার লগইন যাচাই করা হচ্ছে...</p>
+  <button id="loginAgainBtn" type="button">লগইন পেজে যান</button>
+ </div>
+</div>
 
 <div class="topbar">
  <div class="logo">
   <div class="logo-icon">R</div>
-  <div>
-   RIFORA STUDIO
-   <small>CREATE • DESIGN • SHARE</small>
-  </div>
+  <div>RIFORA STUDIO<small>CREATE • DESIGN • SHARE</small></div>
  </div>
- <a class="home-link" href="index.html">← QR Studio Home</a>
+ <div class="account-area" id="accountArea">
+  <a class="home-link" href="index.html">← QR Studio Home</a>
+ </div>
 </div>
 
 <section class="hero">
  <div class="hero-tag">PROFESSIONAL IMAGE TOOL</div>
  <h1>Image QR Studio</h1>
- <p>
-  আপনার ছবি থেকে QR Code তৈরি করুন।
-  Customize, Preview, Download এবং Share করুন সহজেই।
- </p>
+ <p>আপনার ছবি থেকে QR Code তৈরি করুন। Customize, Preview, Download এবং Share করুন সহজেই।</p>
  <div class="hero-line"></div>
 </section>
 
 <main class="container">
-
  <div class="stats">
   <div class="stat"><strong>JPG / PNG</strong><span>Image Formats</span></div>
   <div class="stat"><strong>WEBP</strong><span>Modern Image Support</span></div>
@@ -440,24 +145,15 @@ footer a{color:#f1cf81;text-decoration:none}
 
  <div class="layout">
   <div>
-
    <section class="card">
     <h2 class="card-title"><span class="card-icon">🖼️</span> Image Source</h2>
-
     <div class="mode-tabs">
-     <button class="mode-tab active" id="localTab" onclick="switchMode('local')">
-      💻 Computer Mode
-      <small>কম্পিউটার থেকে ছবি</small>
-     </button>
-     <button class="mode-tab" id="onlineTab" onclick="switchMode('online')">
-      🌐 Online Mode
-      <small>অনলাইন ছবির লিংক</small>
-     </button>
+     <button class="mode-tab active" id="localTab" onclick="switchMode('local')">💻 Computer Mode<small>কম্পিউটার থেকে ছবি</small></button>
+     <button class="mode-tab" id="onlineTab" onclick="switchMode('online')">🌐 Online Mode<small>অনলাইন ছবির লিংক</small></button>
     </div>
 
     <div id="localMode">
      <label>আপনার ছবি নির্বাচন করুন</label>
-
      <div class="upload-zone">
       <div class="upload-icon">📷</div>
       <strong>Upload Your Image</strong>
@@ -465,19 +161,12 @@ footer a{color:#f1cf81;text-decoration:none}
       <label for="imageFile" class="upload-btn">Choose Image</label>
       <input type="file" id="imageFile" accept="image/jpeg,image/png,image/webp">
      </div>
-
      <div class="image-info" id="imageInfo"></div>
-
      <div class="image-preview" id="imagePreview">
       <strong style="display:block;margin-bottom:10px;color:#174d7e">Selected Image Preview</strong>
       <img id="selectedImage" alt="Selected image preview">
      </div>
-
-     <div class="notice">
-      <strong>Computer Mode:</strong> আপনার কম্পিউটারের ছবি থেকে একটি
-      অস্থায়ী QR তৈরি হবে। এটি অন্য ডিভাইসে কাজ করবে না।
-      স্থায়ীভাবে ছবি শেয়ার করতে Online Mode ব্যবহার করুন।
-     </div>
+     <div class="notice"><strong>Computer Mode:</strong> আপনার কম্পিউটারের ছবি থেকে একটি অস্থায়ী QR তৈরি হবে। এটি অন্য ডিভাইসে কাজ করবে না। স্থায়ীভাবে ছবি শেয়ার করতে Online Mode ব্যবহার করুন।</div>
     </div>
 
     <div id="onlineMode" class="hidden">
@@ -486,18 +175,12 @@ footer a{color:#f1cf81;text-decoration:none}
       <input type="url" id="imageUrl" placeholder="https://example.com/my-photo.jpg">
       <span class="hint">অনলাইনে থাকা ছবির সরাসরি HTTP বা HTTPS লিংক দিন।</span>
      </div>
-
-     <div class="notice">
-      <strong>Online Mode:</strong> আগে থেকেই কোনো ওয়েবসাইট বা
-      ইমেজ হোস্টিং সেবায় আপলোড করা ছবির URL ব্যবহার করুন।
-      এই পেজ নিজে ছবি অনলাইনে আপলোড করে না।
-     </div>
+     <div class="notice"><strong>Online Mode:</strong> আগে থেকেই কোনো ওয়েবসাইট বা ইমেজ হোস্টিং সেবায় আপলোড করা ছবির URL ব্যবহার করুন। এই পেজ নিজে ছবি অনলাইনে আপলোড করে না।</div>
     </div>
    </section>
 
    <section class="card">
     <h2 class="card-title"><span class="card-icon">🎨</span> QR Design Studio</h2>
-
     <div class="grid2">
      <div class="field">
       <label for="size">QR Code Size</label>
@@ -508,7 +191,6 @@ footer a{color:#f1cf81;text-decoration:none}
        <option value="360">Extra Large - 360 px</option>
       </select>
      </div>
-
      <div class="field">
       <label for="level">Error Correction</label>
       <select id="level">
@@ -518,43 +200,32 @@ footer a{color:#f1cf81;text-decoration:none}
        <option value="H">High</option>
       </select>
      </div>
-
      <div class="field">
       <label for="dark">QR Color</label>
       <input type="color" id="dark" value="#071a30">
      </div>
-
      <div class="field">
       <label for="light">Background Color</label>
       <input type="color" id="light" value="#ffffff">
      </div>
     </div>
-
     <div class="field">
      <label for="caption">QR Caption / Description</label>
      <input type="text" id="caption" maxlength="60" placeholder="Scan to view image">
      <span class="hint">QR Code-এর নিচে আপনার পছন্দের লেখা দিন।</span>
     </div>
-
     <div class="btn-row">
      <button class="btn btn-primary" onclick="generateQR()">✦ Generate Image QR</button>
      <button class="btn btn-light" onclick="clearAll()">↻ Reset All</button>
     </div>
    </section>
-
   </div>
 
   <aside>
    <section class="card preview-card">
     <h2 class="card-title"><span class="card-icon">📱</span> Live QR Preview</h2>
-
     <div class="preview-area">
-     <div id="placeholder">
-      <span class="big">▦</span>
-      আপনার QR Code এখানে দেখা যাবে।<br>
-      প্রথমে ছবি অথবা URL নির্বাচন করুন।
-     </div>
-
+     <div id="placeholder"><span class="big">▦</span>আপনার QR Code এখানে দেখা যাবে।<br>প্রথমে ছবি অথবা URL নির্বাচন করুন।</div>
      <div id="qrResult" class="hidden">
       <div class="qr-paper">
        <div id="qrcode"></div>
@@ -563,35 +234,22 @@ footer a{color:#f1cf81;text-decoration:none}
       <div class="preview-label">RIFORA IMAGE QR</div>
      </div>
     </div>
-
     <div class="preview-actions">
      <button class="btn btn-gold" id="downloadBtn" onclick="downloadQR()" disabled>⬇ Download PNG</button>
      <button class="btn btn-light" id="copyBtn" onclick="copyLink()" disabled>Copy Link</button>
     </div>
-
     <div id="status" class="status"></div>
    </section>
 
    <section class="card">
     <h3 class="card-title"><span class="card-icon">💡</span> How to Use</h3>
-    <p class="section-note">
-     ১. Computer Mode অথবা Online Mode নির্বাচন করুন।<br>
-     ২. ছবি নির্বাচন অথবা ছবির URL দিন।<br>
-     ৩. QR Code-এর ডিজাইন পরিবর্তন করুন।<br>
-     ৪. Generate Image QR চাপুন।<br>
-     ৫. PNG ডাউনলোড করুন।
-    </p>
+    <p class="section-note">১. Computer Mode অথবা Online Mode নির্বাচন করুন।<br>২. ছবি নির্বাচন অথবা ছবির URL দিন।<br>৩. QR Code-এর ডিজাইন পরিবর্তন করুন।<br>৪. Generate Image QR চাপুন।<br>৫. PNG ডাউনলোড করুন।</p>
    </section>
 
    <section class="card">
     <h3 class="card-title"><span class="card-icon">🔒</span> Privacy & Security</h3>
-    <p class="section-note">
-     Computer Mode-এ ছবিটি ব্রাউজারে স্থানীয়ভাবে ব্যবহার করা হয়।
-     Online Mode-এ QR-এর মধ্যে আপনার দেওয়া URL সংরক্ষিত হয়।
-     অজানা বা ব্যক্তিগত ছবি শেয়ার করার আগে সতর্ক থাকুন।
-    </p>
+    <p class="section-note">Computer Mode-এ ছবিটি ব্রাউজারে স্থানীয়ভাবে ব্যবহার করা হয়। Online Mode-এ QR-এর মধ্যে আপনার দেওয়া URL সংরক্ষিত হয়। অজানা বা ব্যক্তিগত ছবি শেয়ার করার আগে সতর্ক থাকুন।</p>
    </section>
-
   </aside>
  </div>
 </main>
@@ -604,80 +262,71 @@ footer a{color:#f1cf81;text-decoration:none}
 </footer>
 
 <script>
-var mode = "local";
-var selectedFile = null;
-var currentLink = "";
-var qrGenerated = false;
-var localImageURL = "";
+var mode="local";
+var selectedFile=null;
+var currentLink="";
+var qrGenerated=false;
+var localImageURL="";
 
 function switchMode(next){
- mode = next;
-
- document.getElementById("localMode").classList.toggle("hidden",mode !== "local");
- document.getElementById("onlineMode").classList.toggle("hidden",mode !== "online");
-
- document.getElementById("localTab").classList.toggle("active",mode === "local");
- document.getElementById("onlineTab").classList.toggle("active",mode === "online");
-
+ mode=next;
+ document.getElementById("localMode").classList.toggle("hidden",mode!=="local");
+ document.getElementById("onlineMode").classList.toggle("hidden",mode!=="online");
+ document.getElementById("localTab").classList.toggle("active",mode==="local");
+ document.getElementById("onlineTab").classList.toggle("active",mode==="online");
  resetPreview();
 }
 
 document.getElementById("imageFile").addEventListener("change",function(){
- var file = this.files && this.files[0];
-
- selectedFile = null;
+ var file=this.files&&this.files[0];
+ selectedFile=null;
  resetPreview();
 
  if(localImageURL){
   URL.revokeObjectURL(localImageURL);
-  localImageURL = "";
+  localImageURL="";
  }
+ document.getElementById("imageInfo").style.display="none";
+ document.getElementById("imagePreview").style.display="none";
+ if(!file)return;
 
- document.getElementById("imageInfo").style.display = "none";
- document.getElementById("imagePreview").style.display = "none";
-
- if(!file) return;
-
- var allowed = ["image/jpeg","image/png","image/webp"];
-
- if(allowed.indexOf(file.type) === -1){
+ var allowed=["image/jpeg","image/png","image/webp"];
+ if(allowed.indexOf(file.type)===-1){
   alert("শুধুমাত্র JPG, PNG অথবা WEBP ছবি নির্বাচন করুন।");
-  this.value = "";
+  this.value="";
   return;
  }
-
- if(file.size > 20 * 1024 * 1024){
+ if(file.size>20*1024*1024){
   alert("ছবির সাইজ 20 MB-এর বেশি। ছোট ছবি নির্বাচন করুন।");
-  this.value = "";
+  this.value="";
   return;
  }
-
- if(file.size === 0){
+ if(file.size===0){
   alert("ছবির ফাইলটি খালি। অন্য ছবি নির্বাচন করুন।");
-  this.value = "";
+  this.value="";
   return;
  }
 
- selectedFile = file;
- localImageURL = URL.createObjectURL(file);
+ selectedFile=file;
+ localImageURL=URL.createObjectURL(file);
+ var sizeMB=(file.size/(1024*1024)).toFixed(2);
 
- var sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+ document.getElementById("imageInfo").innerHTML=
+  "<strong>Image Selected Successfully</strong><br>"+
+  "File Name: "+escapeHTML(file.name)+"<br>"+
+  "File Size: "+sizeMB+" MB<br>"+
+  "Image Type: "+escapeHTML(file.type);
+ document.getElementById("imageInfo").style.display="block";
 
- document.getElementById("imageInfo").innerHTML =
-  "<strong>Image Selected Successfully</strong><br>" +
-  "File Name: " + escapeHTML(file.name) + "<br>" +
-  "File Size: " + sizeMB + " MB<br>" +
-  "Image Type: " + escapeHTML(file.type);
-
- document.getElementById("imageInfo").style.display = "block";
-
- var preview = document.getElementById("selectedImage");
- preview.onload = function(){
-  document.getElementById("imageInfo").innerHTML +=
-   "<br>Dimensions: " + preview.naturalWidth + " × " + preview.naturalHeight + " px";
+ var preview=document.getElementById("selectedImage");
+ preview.onload=function(){
+  document.getElementById("imageInfo").innerHTML+="<br>Dimensions: "+preview.naturalWidth+" × "+preview.naturalHeight+" px";
  };
- preview.src = localImageURL;
- document.getElementById("imagePreview").style.display = "block";
+ preview.onerror=function(){
+  document.getElementById("imageInfo").innerHTML+="<br>ছবির প্রিভিউ দেখানো যায়নি।";
+ };
+ preview.src=localImageURL;
+ document.getElementById("imagePreview").style.display="block";
 });
 
 function escapeHTML(str){
@@ -687,81 +336,68 @@ function escapeHTML(str){
 }
 
 function getLevel(){
- var v = document.getElementById("level").value;
- if(v === "L") return QRCode.CorrectLevel.L;
- if(v === "Q") return QRCode.CorrectLevel.Q;
- if(v === "H") return QRCode.CorrectLevel.H;
+ var v=document.getElementById("level").value;
+ if(v==="L")return QRCode.CorrectLevel.L;
+ if(v==="Q")return QRCode.CorrectLevel.Q;
+ if(v==="H")return QRCode.CorrectLevel.H;
  return QRCode.CorrectLevel.M;
 }
 
 function generateQR(){
- if(typeof QRCode === "undefined"){
+ if(typeof QRCode==="undefined"){
   alert("QR Library লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।");
   return;
  }
 
- var content = "";
-
- if(mode === "local"){
-  if(!selectedFile || !localImageURL){
+ var content="";
+ if(mode==="local"){
+  if(!selectedFile||!localImageURL){
    alert("প্রথমে একটি ছবি নির্বাচন করুন।");
    return;
   }
-
-  currentLink = localImageURL;
-  content = localImageURL;
+  currentLink=localImageURL;
+  content=localImageURL;
  }else{
-  var url = document.getElementById("imageUrl").value.trim();
-
+  var url=document.getElementById("imageUrl").value.trim();
   if(!url){
    alert("প্রথমে অনলাইন ছবির URL দিন।");
    return;
   }
-
-  if(!/^https?:\/\//i.test(url)){
+  try{
+   var parsed=new URL(url);
+   if(parsed.protocol!=="http:"&&parsed.protocol!=="https:")throw new Error();
+  }catch(e){
    alert("সঠিক http:// অথবা https:// URL দিন।");
    return;
   }
-
-  currentLink = url;
-  content = url;
+  currentLink=url;
+  content=url;
  }
 
- var size = parseInt(document.getElementById("size").value,10);
- var dark = document.getElementById("dark").value;
- var light = document.getElementById("light").value;
-
- var box = document.getElementById("qrcode");
- box.innerHTML = "";
-
+ var size=parseInt(document.getElementById("size").value,10);
+ var dark=document.getElementById("dark").value;
+ var light=document.getElementById("light").value;
+ var box=document.getElementById("qrcode");
+ box.innerHTML="";
  document.getElementById("placeholder").classList.add("hidden");
  document.getElementById("qrResult").classList.remove("hidden");
-
- document.getElementById("captionPreview").textContent =
-  document.getElementById("caption").value.trim();
+ document.getElementById("captionPreview").textContent=document.getElementById("caption").value.trim();
 
  try{
   new QRCode(box,{
-   text:content,
-   width:size,
-   height:size,
-   colorDark:dark,
-   colorLight:light,
+   text:content,width:size,height:size,
+   colorDark:dark,colorLight:light,
    correctLevel:getLevel()
   });
+  qrGenerated=true;
+  document.getElementById("downloadBtn").disabled=false;
+  document.getElementById("copyBtn").disabled=false;
 
-  qrGenerated = true;
-  document.getElementById("downloadBtn").disabled = false;
-  document.getElementById("copyBtn").disabled = false;
-
-  if(mode === "local"){
-   document.getElementById("status").innerHTML =
-    '<div class="notice">Local Image QR তৈরি হয়েছে। এটি শুধু বর্তমান ব্রাউজারের অস্থায়ী ফাইল ঠিকানায় কাজ করবে। অন্য ডিভাইসে কাজ করবে না।</div>';
+  if(mode==="local"){
+   document.getElementById("status").innerHTML='<div class="notice">Local Image QR তৈরি হয়েছে। এটি শুধু বর্তমান ব্রাউজারের অস্থায়ী ফাইল ঠিকানায় কাজ করবে। অন্য ডিভাইসে কাজ করবে না।</div>';
   }else{
-   document.getElementById("status").innerHTML =
-    '<div class="success">Online Image QR তৈরি হয়েছে। স্ক্যান করলে আপনার দেওয়া ছবির URL খোলার চেষ্টা করবে।</div>';
+   document.getElementById("status").innerHTML='<div class="success">Online Image QR তৈরি হয়েছে। স্ক্যান করলে আপনার দেওয়া ছবির URL খোলার চেষ্টা করবে।</div>';
   }
-
  }catch(e){
   resetPreview();
   alert("QR Code তৈরি করা যায়নি। আবার চেষ্টা করুন।");
@@ -773,26 +409,19 @@ function downloadQR(){
   alert("প্রথমে QR Code তৈরি করুন।");
   return;
  }
-
- var box = document.getElementById("qrcode");
- var canvas = box.querySelector("canvas");
- var img = box.querySelector("img");
- var data = "";
-
- if(canvas){
-  data = canvas.toDataURL("image/png");
- }else if(img && img.src){
-  data = img.src;
- }
-
+ var box=document.getElementById("qrcode");
+ var canvas=box.querySelector("canvas");
+ var img=box.querySelector("img");
+ var data="";
+ if(canvas)data=canvas.toDataURL("image/png");
+ else if(img&&img.src)data=img.src;
  if(!data){
   alert("QR Image পাওয়া যায়নি। আবার Generate করুন।");
   return;
  }
-
- var a = document.createElement("a");
- a.href = data;
- a.download = "rifora-image-qr.png";
+ var a=document.createElement("a");
+ a.href=data;
+ a.download="rifora-image-qr.png";
  document.body.appendChild(a);
  a.click();
  document.body.removeChild(a);
@@ -803,65 +432,137 @@ function copyLink(){
   alert("কোনো লিংক পাওয়া যায়নি।");
   return;
  }
-
- if(navigator.clipboard && window.isSecureContext){
+ if(navigator.clipboard&&window.isSecureContext){
   navigator.clipboard.writeText(currentLink).then(function(){
    alert("লিংক কপি হয়েছে!");
-  }).catch(function(){
-   fallbackCopy(currentLink);
-  });
+  }).catch(function(){fallbackCopy(currentLink);});
  }else{
   fallbackCopy(currentLink);
  }
 }
 
 function fallbackCopy(text){
- var t = document.createElement("textarea");
- t.value = text;
- t.style.position = "fixed";
- t.style.left = "-9999px";
+ var t=document.createElement("textarea");
+ t.value=text;
+ t.style.position="fixed";
+ t.style.left="-9999px";
  document.body.appendChild(t);
  t.select();
-
  try{
   document.execCommand("copy");
   alert("লিংক কপি হয়েছে!");
  }catch(e){
-  alert("কপি করা যায়নি। লিংকটি হাতে কপি করুন:\n" + text);
+  alert("কপি করা যায়নি। লিংকটি হাতে কপি করুন:\n"+text);
  }
-
  document.body.removeChild(t);
 }
 
 function resetPreview(){
- qrGenerated = false;
- currentLink = "";
-
- document.getElementById("qrcode").innerHTML = "";
+ qrGenerated=false;
+ currentLink="";
+ document.getElementById("qrcode").innerHTML="";
  document.getElementById("qrResult").classList.add("hidden");
  document.getElementById("placeholder").classList.remove("hidden");
- document.getElementById("captionPreview").textContent = "";
- document.getElementById("status").innerHTML = "";
- document.getElementById("downloadBtn").disabled = true;
- document.getElementById("copyBtn").disabled = true;
+ document.getElementById("captionPreview").textContent="";
+ document.getElementById("status").innerHTML="";
+ document.getElementById("downloadBtn").disabled=true;
+ document.getElementById("copyBtn").disabled=true;
 }
 
 function clearAll(){
- selectedFile = null;
-
+ selectedFile=null;
  if(localImageURL){
   URL.revokeObjectURL(localImageURL);
-  localImageURL = "";
+  localImageURL="";
  }
-
- document.getElementById("imageFile").value = "";
- document.getElementById("imageUrl").value = "";
- document.getElementById("caption").value = "";
- document.getElementById("imageInfo").style.display = "none";
- document.getElementById("imagePreview").style.display = "none";
-
+ document.getElementById("imageFile").value="";
+ document.getElementById("imageUrl").value="";
+ document.getElementById("caption").value="";
+ document.getElementById("imageInfo").style.display="none";
+ document.getElementById("imagePreview").style.display="none";
+ document.getElementById("selectedImage").removeAttribute("src");
  resetPreview();
 }
+
+window.addEventListener("beforeunload",function(){
+ if(localImageURL)URL.revokeObjectURL(localImageURL);
+});
 </script>
+
+<script>
+(function(){
+ "use strict";
+
+ var API_BASE="https://rifat-ai-photo-editor.rifatahmedbogra.workers.dev";
+ var token=localStorage.getItem("rifat_ai_token");
+ var accountArea=document.getElementById("accountArea");
+ var authGate=document.getElementById("authGate");
+ var authMessage=document.getElementById("authMessage");
+ var loginAgainBtn=document.getElementById("loginAgainBtn");
+
+ function showGate(message){
+  document.body.classList.remove("auth-check");
+  authMessage.textContent=message;
+  authGate.style.display="flex";
+ }
+
+ function clearSession(){
+  localStorage.removeItem("rifat_ai_token");
+  localStorage.removeItem("rifat_ai_user");
+ }
+
+ function logout(){
+  var currentToken=localStorage.getItem("rifat_ai_token");
+  fetch(API_BASE+"/api/logout",{
+   method:"POST",
+   headers:{Authorization:"Bearer "+currentToken}
+  }).catch(function(){}).finally(function(){
+   clearSession();
+   location.replace("login.html");
+  });
+ }
+
+ if(!token){
+  location.replace("login.html");
+  return;
+ }
+
+ fetch(API_BASE+"/api/me",{
+  method:"GET",
+  headers:{Authorization:"Bearer "+token}
+ })
+ .then(async function(response){
+  var data=await response.json().catch(function(){return {};});
+
+  if(response.status===401||response.status===403){
+   clearSession();
+   location.replace("login.html");
+   return;
+  }
+
+  if(!response.ok||!data.success||!data.user){
+   throw new Error(data.message||"সদস্য যাচাই করা যায়নি।");
+  }
+
+  var safeName=escapeHTML(data.user.name||"সদস্য");
+
+  accountArea.innerHTML=
+   '<a class="home-link" href="index.html">← QR Studio Home</a>'+
+   '<span class="account-name">স্বাগতম, '+safeName+'</span>'+
+   '<button class="logout-btn" id="logoutBtn" type="button">লগ আউট</button>';
+
+  document.body.classList.remove("auth-check");
+  document.getElementById("logoutBtn").addEventListener("click",logout);
+ })
+ .catch(function(){
+  showGate("সার্ভারের সঙ্গে সংযোগ করা যায়নি। ইন্টারনেট পরীক্ষা করে আবার লগইন করুন।");
+ });
+
+ loginAgainBtn.addEventListener("click",function(){
+  location.replace("login.html");
+ });
+})();
+</script>
+
 </body>
 </html>
