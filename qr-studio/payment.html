@@ -4,132 +4,403 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071a30">
+<meta name="description" content="Rifora Studio Secure Payment Center. Choose digital services and pay securely through bKash or Rocket.">
 <title>Payment Center | Rifora Studio</title>
+
 <style>
 :root{
   --navy:#071a30;
   --navy2:#102b49;
   --blue:#1769aa;
+  --blue2:#2585cf;
   --gold:#e7b84b;
-  --bg:#f2f6fb;
+  --bg:#f3f6fb;
   --white:#fff;
   --text:#18314b;
   --muted:#718096;
   --border:#dce5ef;
   --green:#16865b;
   --red:#c43d49;
+  --shadow:0 12px 35px rgba(10,35,60,.08);
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
   margin:0;
   font-family:Arial,"Noto Sans Bengali",sans-serif;
   background:var(--bg);
   color:var(--text);
 }
-button,input,select{font:inherit}
+button,input{font:inherit}
+button{cursor:pointer}
 .topbar{
   background:linear-gradient(120deg,var(--navy),var(--navy2));
-  color:white;
-  padding:18px 5%;
+  color:#fff;
+  padding:15px 5%;
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  justify-content:space-between;
   gap:15px;
   flex-wrap:wrap;
   border-bottom:3px solid var(--gold);
 }
-.brand{font-size:21px;font-weight:bold}
-.brand span{color:var(--gold)}
-.topbar small{display:block;color:#c4d3e4;margin-top:5px}
-.nav-actions{display:flex;gap:9px;flex-wrap:wrap}
-.nav-actions a{
-  color:white;text-decoration:none;
-  border:1px solid #60758d;
-  padding:9px 14px;border-radius:8px;
-  font-size:13px;
+.brand{
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:1px;
 }
-.container{max-width:1120px;margin:28px auto;padding:0 16px}
+.brand span{color:var(--gold)}
+.brand small{
+  display:block;
+  font-size:11px;
+  font-weight:400;
+  letter-spacing:1.5px;
+  color:#b9c9dc;
+  margin-top:4px;
+}
+.nav-actions{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.nav-actions a{
+  color:white;
+  text-decoration:none;
+  border:1px solid #526b86;
+  padding:9px 14px;
+  border-radius:8px;
+  font-size:13px;
+  transition:.2s;
+}
+.nav-actions a:hover{
+  background:#ffffff16;
+  border-color:var(--gold);
+}
+.container{
+  max-width:1120px;
+  margin:28px auto;
+  padding:0 17px;
+}
 .hero{
-  background:linear-gradient(120deg,#0b2440,#174b78);
-  border-radius:17px;padding:30px;color:white;
-  position:relative;overflow:hidden;
-  box-shadow:0 8px 25px #142e4b18;
+  position:relative;
+  overflow:hidden;
+  padding:38px;
+  border-radius:20px;
+  color:white;
+  background:
+    radial-gradient(circle at 90% 10%,#3988c044,transparent 30%),
+    linear-gradient(120deg,#071a30,#174b78);
+  box-shadow:var(--shadow);
 }
 .hero:after{
-  content:"৳";position:absolute;right:35px;top:-35px;
-  font-size:170px;color:#ffffff0c;font-weight:bold;
+  content:"৳";
+  position:absolute;
+  right:45px;
+  top:-45px;
+  font-size:220px;
+  font-weight:bold;
+  color:#ffffff0b;
+  pointer-events:none;
 }
-.hero h1{margin:0 0 10px;font-size:27px}
-.hero p{margin:0;color:#d5e3f2;line-height:1.8;max-width:650px}
-.hero-tag{
-  display:inline-block;margin-top:16px;
-  background:#e7b84b20;color:#ffda7e;
-  padding:7px 13px;border-radius:30px;font-size:12px;
+.hero-content{position:relative;z-index:1}
+.eyebrow{
+  display:inline-block;
+  color:#ffdc83;
+  background:#e7b84b20;
+  border:1px solid #e7b84b55;
+  border-radius:30px;
+  padding:7px 13px;
+  font-size:11px;
+  letter-spacing:1px;
+  font-weight:bold;
 }
-.account{
-  margin-top:18px;background:white;border:1px solid var(--border);
-  border-radius:13px;padding:17px;
-  display:flex;justify-content:space-between;align-items:center;
-  gap:12px;flex-wrap:wrap;
+.hero h1{
+  font-size:32px;
+  margin:16px 0 10px;
 }
-.account strong{color:var(--navy)}
-.account small{display:block;color:var(--muted);margin-top:5px}
-.section-title{font-size:20px;margin:28px 0 14px;color:var(--navy)}
-.grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:18px;
+.hero p{
+  color:#d6e4f2;
+  line-height:1.9;
+  max-width:650px;
+  margin:0;
+  font-size:15px;
+}
+.hero-points{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:20px;
+}
+.hero-points span{
+  background:#ffffff12;
+  border:1px solid #ffffff25;
+  padding:8px 12px;
+  border-radius:8px;
+  font-size:12px;
+  color:#e7eff8;
+}
+.account-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:17px 20px;
+  margin-top:17px;
+  box-shadow:0 4px 15px #102b4908;
+}
+.account-bar strong{color:var(--navy)}
+.account-bar small{
+  display:block;
+  color:var(--muted);
+  margin-top:5px;
+}
+.connected{
+  color:var(--green);
+  font-size:13px;
+  font-weight:bold;
+}
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:30px 0 14px;
+}
+.section-heading h2{
+  margin:0;
+  font-size:20px;
+  color:var(--navy);
+}
+.section-heading p{
+  color:var(--muted);
+  font-size:12px;
+  margin:5px 0 0;
 }
 .panel{
-  background:white;border:1px solid var(--border);
-  border-radius:14px;padding:21px;
-  box-shadow:0 5px 20px #1b36500a;
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:22px;
+  box-shadow:0 5px 20px #102b4908;
 }
-.panel h2{font-size:18px;margin:0 0 17px;color:var(--navy)}
-.field{margin-bottom:15px}
-label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px}
-input,select{
-  width:100%;padding:12px 13px;border:1px solid #ccd8e5;
-  border-radius:8px;background:#fff;color:var(--text);
-  outline:none;
+.panel-title{
+  margin:0 0 17px;
+  color:var(--navy);
+  font-size:17px;
 }
-input:focus,select:focus{
-  border-color:var(--blue);box-shadow:0 0 0 3px #1769aa18;
+.service-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:13px;
 }
-.help{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.6}
 .service-card{
-  border:1px solid var(--border);padding:13px;
-  border-radius:10px;margin-bottom:10px;
-  cursor:pointer;transition:.2s;
+  position:relative;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:17px;
+  cursor:pointer;
+  transition:.2s;
+  background:#fff;
 }
-.service-card:hover{border-color:var(--blue)}
+.service-card:hover{
+  border-color:var(--blue);
+  transform:translateY(-2px);
+  box-shadow:0 8px 20px #1769aa12;
+}
 .service-card.selected{
-  border:2px solid var(--blue);background:#f1f7ff;
+  border:2px solid var(--blue);
+  background:#f1f7ff;
 }
-.service-row{display:flex;justify-content:space-between;gap:10px}
-.service-name{font-weight:bold}
-.price{font-weight:bold;color:#146b4d;white-space:nowrap}
-.method-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.method{
-  border:1px solid var(--border);padding:13px;
-  border-radius:10px;cursor:pointer;text-align:center;
+.service-card.selected:after{
+  content:"✓ Selected";
+  position:absolute;
+  right:10px;
+  top:10px;
+  color:var(--blue);
+  font-size:10px;
+  font-weight:bold;
 }
-.method.selected{border:2px solid var(--blue);background:#f1f7ff}
-.method strong{display:block;margin-bottom:5px}
-.method small{color:var(--muted)}
-.account-info{
-  margin-top:13px;padding:14px;background:#f4f7fb;
-  border-radius:9px;line-height:1.8;font-size:13px;
+.service-name{
+  display:block;
+  font-weight:bold;
+  color:var(--navy);
+  padding-right:65px;
+  line-height:1.5;
+}
+.service-price{
+  display:block;
+  color:var(--green);
+  font-size:21px;
+  font-weight:bold;
+  margin-top:12px;
+}
+.service-hint{
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+.payment-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:start;
+}
+.method-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.method-card{
+  text-align:left;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:14px;
+  background:#fff;
+  color:var(--text);
+  transition:.2s;
+}
+.method-card:hover{border-color:var(--blue)}
+.method-card.selected{
+  border:2px solid var(--blue);
+  background:#f1f7ff;
+}
+.method-card strong{
+  display:block;
+  font-size:16px;
+  color:var(--navy);
+}
+.method-card small{
+  display:block;
+  color:var(--muted);
+  margin-top:5px;
+  font-size:11px;
+}
+.payment-account{
+  margin-top:15px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+}
+.payment-account-head{
+  background:#f3f7fc;
+  padding:12px 14px;
+  font-size:13px;
+  font-weight:bold;
+  color:var(--navy);
+  border-bottom:1px solid var(--border);
+}
+.payment-account-body{padding:15px}
+.account-number-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.account-number{
+  font-size:21px;
+  font-weight:900;
+  color:var(--navy);
   overflow-wrap:anywhere;
 }
-.account-number{font-size:19px;font-weight:bold;color:var(--navy)}
-.btn{
-  border:0;background:linear-gradient(120deg,#1769aa,#0b477b);
-  color:white;padding:13px 18px;border-radius:9px;
-  font-weight:bold;cursor:pointer;width:100%;
+.copy-btn{
+  border:1px solid #b8cce0;
+  color:var(--blue);
+  background:#f1f7ff;
+  padding:8px 12px;
+  border-radius:8px;
+  font-size:12px;
+  font-weight:bold;
 }
-.btn:disabled{opacity:.55;cursor:not-allowed}
+.copy-btn:hover{background:#e2efff}
+.instructions{
+  background:#fff9e9;
+  border:1px solid #f1dfad;
+  border-radius:9px;
+  padding:12px;
+  margin-top:13px;
+  color:#76550a;
+  font-size:12px;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+}
+.steps{
+  margin-top:14px;
+  display:grid;
+  gap:9px;
+}
+.step{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  font-size:12px;
+  line-height:1.7;
+  color:var(--muted);
+}
+.step-number{
+  flex:0 0 23px;
+  height:23px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  color:white;
+  background:var(--blue);
+  font-weight:bold;
+  font-size:11px;
+}
+.field{margin-bottom:15px}
+label{
+  display:block;
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:7px;
+  color:var(--navy);
+}
+input{
+  width:100%;
+  padding:13px;
+  border:1px solid #ccd8e5;
+  border-radius:9px;
+  outline:none;
+  background:#fff;
+  color:var(--text);
+}
+input:focus{
+  border-color:var(--blue);
+  box-shadow:0 0 0 3px #1769aa18;
+}
+input[readonly]{background:#f5f7fa;color:#52657a}
+.help{
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+  margin-top:6px;
+}
+.btn{
+  border:0;
+  border-radius:9px;
+  padding:14px 18px;
+  color:white;
+  background:linear-gradient(120deg,#1769aa,#0b477b);
+  font-weight:bold;
+  width:100%;
+  box-shadow:0 5px 13px #1769aa25;
+  transition:.2s;
+}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
 .notice{
-  padding:13px;border-radius:9px;font-size:13px;
-  line-height:1.7;margin:12px 0;
+  padding:13px 15px;
+  border-radius:10px;
+  font-size:12px;
+  line-height:1.8;
+  margin:13px 0;
 }
 .info{background:#eaf3ff;color:#174a79}
 .warning{background:#fff5df;color:#805700}
@@ -137,60 +408,105 @@ input:focus,select:focus{
 .error{background:#fff0f0;color:#a22d38}
 .hidden{display:none!important}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:600px}
-th,td{padding:12px;text-align:left;border-bottom:1px solid var(--border);font-size:13px}
-th{background:#f4f7fb;color:var(--navy)}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{
+  padding:13px 11px;
+  border-bottom:1px solid var(--border);
+  text-align:left;
+  font-size:12px;
+}
+th{background:#f3f7fc;color:var(--navy)}
 .status{
-  display:inline-block;padding:5px 9px;border-radius:20px;
-  font-size:11px;font-weight:bold;
+  display:inline-block;
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:10px;
+  font-weight:bold;
 }
 .pending{background:#fff2d7;color:#956400}
 .approved{background:#e1f5e9;color:#147448}
 .rejected{background:#ffe7e7;color:#b52e39}
-.empty{text-align:center;color:var(--muted);padding:25px}
-.footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 10px}
+.empty{
+  text-align:center;
+  color:var(--muted);
+  padding:24px 12px;
+  font-size:13px;
+  line-height:1.8;
+}
+.entitlement-card{
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:13px;
+  margin-bottom:9px;
+}
+.footer{
+  background:var(--navy);
+  color:#b9c9dc;
+  text-align:center;
+  padding:27px 12px;
+  margin-top:40px;
+  font-size:12px;
+  line-height:2;
+}
+.footer strong{color:var(--gold)}
 @media(max-width:720px){
-  .grid{grid-template-columns:1fr}
-  .hero h1{font-size:22px}
-  .hero:after{right:5px;font-size:110px}
-  .container{margin-top:17px}
+  .container{margin:17px auto}
+  .hero{padding:26px 21px}
+  .hero h1{font-size:25px}
+  .hero:after{right:5px;font-size:125px}
+  .payment-grid,.service-grid{grid-template-columns:1fr}
+  .panel{padding:17px}
+  .section-heading h2{font-size:18px}
+}
+@media(max-width:420px){
+  .method-grid{grid-template-columns:1fr}
+  .brand{font-size:20px}
+  .account-number{font-size:18px}
 }
 </style>
 </head>
+
 <body>
 
 <header class="topbar">
-  <div>
-    <div class="brand">RIFORA <span>STUDIO</span></div>
-    <small>Payment Center | পেমেন্ট সেন্টার</small>
+  <div class="brand">
+    RIFORA <span>STUDIO</span>
+    <small>LEARN • CREATE • DESIGN • GROW</small>
   </div>
-  <div class="nav-actions">
-    <a href="index.html">Home</a>
+
+  <nav class="nav-actions">
+    <a href="index.html">⌂ Home</a>
     <a href="login.html">Login</a>
     <a href="#" id="logoutBtn">Logout</a>
-  </div>
+  </nav>
 </header>
 
 <main class="container">
 
   <section class="hero">
-    <h1>Secure Payment Center</h1>
-    <p>
-      আপনার প্রয়োজনীয় ডিজিটাল সার্ভিস নির্বাচন করুন।
-      bKash অথবা Rocket-এর মাধ্যমে পেমেন্ট করে
-      Transaction ID জমা দিন।
-    </p>
-    <div class="hero-tag">Simple • Convenient • Manual Verification</div>
+    <div class="hero-content">
+      <span class="eyebrow">SECURE • SIMPLE • CONVENIENT</span>
+      <h1>Payment Center</h1>
+      <p>
+        আপনার প্রয়োজনীয় ডিজিটাল সার্ভিস নির্বাচন করুন।
+        bKash অথবা Rocket-এর মাধ্যমে পেমেন্ট সম্পন্ন করে
+        Transaction ID জমা দিন। Admin যাচাই করার পর
+        আপনার সার্ভিস অনুমোদন করা হবে।
+      </p>
+      <div class="hero-points">
+        <span>✓ সহজ পেমেন্ট</span>
+        <span>✓ নিরাপদ যাচাই</span>
+        <span>✓ দ্রুত আবেদন</span>
+      </div>
+    </div>
   </section>
 
-  <section class="account">
+  <section class="account-bar">
     <div>
       <strong id="memberName">Member Account</strong>
       <small id="memberEmail">আপনার অ্যাকাউন্ট যাচাই করা হচ্ছে...</small>
     </div>
-    <div>
-      <span style="color:#16865b;font-weight:bold">● Account Connected</span>
-    </div>
+    <div class="connected">● Account Connected</div>
   </section>
 
   <div id="message" class="notice hidden"></div>
@@ -203,68 +519,93 @@ th{background:#f4f7fb;color:var(--navy)}
 
   <section id="memberPayment">
 
-    <h2 class="section-title">১. সার্ভিস নির্বাচন করুন</h2>
+    <div class="section-heading">
+      <div>
+        <h2>01. সার্ভিস নির্বাচন করুন</h2>
+        <p>আপনার প্রয়োজনীয় ডিজিটাল টুল বেছে নিন</p>
+      </div>
+    </div>
+
     <div class="panel">
-      <h2>Available Services | উপলব্ধ সার্ভিস</h2>
-      <div id="servicesList">
+      <h3 class="panel-title">Available Services | উপলব্ধ সার্ভিস</h3>
+      <div id="servicesList" class="service-grid">
         <div class="empty">সার্ভিস লোড হচ্ছে...</div>
       </div>
     </div>
 
-    <h2 class="section-title">২. পেমেন্ট সম্পন্ন করুন</h2>
+    <div class="section-heading">
+      <div>
+        <h2>02. পেমেন্ট পদ্ধতি নির্বাচন করুন</h2>
+        <p>আপনার সুবিধামতো bKash অথবা Rocket ব্যবহার করুন</p>
+      </div>
+    </div>
 
-    <div class="grid">
+    <div class="payment-grid">
 
       <section class="panel">
-        <h2>Payment Method | পেমেন্ট পদ্ধতি</h2>
+        <h3 class="panel-title">Payment Method</h3>
 
-        <div id="methodsList" class="method-list">
+        <div id="methodsList" class="method-grid">
           <div class="empty">পেমেন্ট পদ্ধতি লোড হচ্ছে...</div>
         </div>
 
-        <div id="paymentAccount" class="account-info">
-          পেমেন্ট পদ্ধতি নির্বাচন করুন।
+        <div id="paymentAccount" class="payment-account">
+          <div class="empty">পেমেন্ট পদ্ধতি নির্বাচন করুন।</div>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <span class="step-number">1</span>
+            <span>উপরের অ্যাকাউন্ট নম্বর কপি করুন।</span>
+          </div>
+          <div class="step">
+            <span class="step-number">2</span>
+            <span>নিজের bKash অথবা Rocket থেকে নির্ধারিত টাকা পাঠান।</span>
+          </div>
+          <div class="step">
+            <span class="step-number">3</span>
+            <span>পেমেন্টের Transaction ID সংগ্রহ করে পাশের ফর্মে জমা দিন।</span>
+          </div>
         </div>
 
         <div class="notice warning">
-          <strong>সতর্কতা:</strong> টাকা পাঠানোর আগে অ্যাকাউন্ট নম্বর
-          ভালোভাবে যাচাই করুন। শুধুমাত্র Admin-এর দেওয়া নম্বরে টাকা পাঠাবেন।
+          <strong>সতর্কতা:</strong> টাকা পাঠানোর আগে নম্বর ও টাকার পরিমাণ
+          ভালোভাবে যাচাই করুন। ভুল নম্বরে টাকা পাঠালে তার দায়
+          Rifora Studio গ্রহণ করতে পারবে না।
         </div>
       </section>
 
       <section class="panel">
-        <h2>Submit Payment | পেমেন্ট জমা দিন</h2>
+        <h3 class="panel-title">Submit Payment | পেমেন্ট জমা দিন</h3>
 
         <div class="field">
-          <label>Selected Service</label>
-          <input id="selectedService" readonly placeholder="প্রথমে সার্ভিস নির্বাচন করুন">
+          <label for="selectedService">Selected Service</label>
+          <input id="selectedService" readonly
+                 placeholder="প্রথমে একটি সার্ভিস নির্বাচন করুন">
         </div>
 
         <div class="field">
-          <label>Payment Amount (BDT)</label>
+          <label for="selectedAmount">Payment Amount (BDT)</label>
           <input id="selectedAmount" readonly placeholder="৳ 0">
         </div>
 
         <div class="field">
           <label for="senderNumber">আপনার পেমেন্ট পাঠানো মোবাইল নম্বর</label>
           <input id="senderNumber" type="tel" maxlength="20"
+                 autocomplete="tel"
                  placeholder="যেমন: 01XXXXXXXXX">
+          <div class="help">যে নম্বর থেকে টাকা পাঠিয়েছেন সেই নম্বর লিখুন।</div>
         </div>
 
         <div class="field">
           <label for="transactionId">Transaction ID (TrxID)</label>
           <input id="transactionId" type="text" maxlength="100"
                  placeholder="আপনার Transaction ID লিখুন">
+          <div class="help">পেমেন্ট সম্পন্ন হওয়ার পর পাওয়া সঠিক TrxID লিখুন।</div>
         </div>
 
-        <div class="help">
-          পেমেন্ট করার পর পাওয়া সঠিক Transaction ID লিখুন।
-          ভুল তথ্য দিলে আপনার আবেদন বাতিল হতে পারে।
-        </div>
-
-        <br>
         <button class="btn" id="submitBtn" type="button">
-          Submit Payment Request
+          Submit Payment Request →
         </button>
 
         <div class="notice info">
@@ -277,16 +618,28 @@ th{background:#f4f7fb;color:var(--navy)}
   </section>
 
   <section id="entitlementSection">
-    <h2 class="section-title">My Purchased Services</h2>
-    <div class="panel">
-      <div id="entitlementsList" class="empty">
-        আপনার কেনা সার্ভিস লোড হচ্ছে...
+    <div class="section-heading">
+      <div>
+        <h2>03. My Purchased Services</h2>
+        <p>আপনার অনুমোদিত সার্ভিসগুলো</p>
       </div>
+    </div>
+    <div class="panel">
+      <div id="entitlementsList" class="empty">লোড হচ্ছে...</div>
     </div>
   </section>
 
   <section id="historySection">
-    <h2 class="section-title">Payment History | পেমেন্ট ইতিহাস</h2>
+    <div class="section-heading">
+      <div>
+        <h2>04. Payment History</h2>
+        <p>আপনার পেমেন্ট আবেদনের সর্বশেষ অবস্থা</p>
+      </div>
+      <button class="copy-btn" id="refreshHistory" type="button">
+        ↻ Refresh
+      </button>
+    </div>
+
     <div class="panel">
       <div class="table-wrap">
         <table>
@@ -311,8 +664,9 @@ th{background:#f4f7fb;color:var(--navy)}
 </main>
 
 <footer class="footer">
-  © <span id="year"></span> Rifora Studio. All Rights Reserved.
-  <br>Learn • Create • Design • Grow
+  <strong>RIFORA STUDIO</strong><br>
+  © <span id="year"></span> All Rights Reserved.<br>
+  Learn • Create • Design • Grow
 </footer>
 
 <script>
@@ -321,7 +675,6 @@ th{background:#f4f7fb;color:var(--navy)}
 const API = "https://rifat-ai-photo-editor.rifatahmedbogra.workers.dev";
 
 const token = localStorage.getItem("rifat_ai_token");
-const savedUser = localStorage.getItem("rifat_ai_user");
 
 let currentUser = null;
 let services = [];
@@ -333,63 +686,60 @@ const $ = id => document.getElementById(id);
 
 $("year").textContent = new Date().getFullYear();
 
-function showMessage(message, type = "info") {
-  const box = $("message");
-  box.className = "notice " + type;
-  box.textContent = message;
+function showMessage(message,type="info"){
+  const box=$("message");
+  box.className="notice "+type;
+  box.textContent=message;
   box.classList.remove("hidden");
-  box.scrollIntoView({behavior:"smooth", block:"center"});
+  box.scrollIntoView({behavior:"smooth",block:"center"});
 }
 
-function hideMessage() {
+function hideMessage(){
   $("message").classList.add("hidden");
 }
 
-async function api(path, options = {}) {
-  const headers = {
-    "Authorization": "Bearer " + token,
-    ...(options.headers || {})
+async function api(path,options={}){
+  const headers={
+    "Authorization":"Bearer "+token,
+    ...(options.headers||{})
   };
 
-  if (options.body) {
-    headers["Content-Type"] = "application/json";
-  }
+  if(options.body) headers["Content-Type"]="application/json";
 
-  const response = await fetch(API + path, {
+  const response=await fetch(API+path,{
     ...options,
     headers
   });
 
-  let data = {};
-  try {
-    data = await response.json();
-  } catch (e) {
-    data = {};
-  }
+  let data={};
 
-  if (!response.ok || data.success === false) {
-    throw new Error(data.message || "Request failed (" + response.status + ")");
+  try{
+    data=await response.json();
+  }catch(e){}
+
+  if(!response.ok || data.success===false){
+    throw new Error(data.message||"Request failed ("+response.status+")");
   }
 
   return data;
 }
 
-function getList(data, keys) {
-  if (Array.isArray(data)) return data;
+function getList(data,keys){
+  if(Array.isArray(data)) return data;
 
-  for (const key of keys) {
-    if (Array.isArray(data?.[key])) return data[key];
+  for(const key of keys){
+    if(Array.isArray(data?.[key])) return data[key];
   }
 
   return [];
 }
 
-function money(value) {
-  return "৳ " + Number(value || 0).toLocaleString("en-US");
+function money(value){
+  return "৳ "+Number(value||0).toLocaleString("en-US");
 }
 
-function cleanText(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
+function cleanText(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
     "&":"&amp;",
     "<":"&lt;",
     ">":"&gt;",
@@ -398,71 +748,68 @@ function cleanText(value) {
   })[char]);
 }
 
-function serviceKey(item) {
-  return item.service_key || item.key || item.id || "";
+function serviceKey(item){
+  return item.service_key||item.key||item.id||"";
 }
 
-function serviceName(item) {
-  return item.service_name || item.name || item.title || serviceKey(item);
+function serviceName(item){
+  return item.service_name||item.name||item.title||serviceKey(item);
 }
 
-function servicePrice(item) {
-  return item.price_bdt ?? item.price ?? 0;
+function servicePrice(item){
+  return item.price_bdt??item.price??0;
 }
 
-function statusLabel(status) {
-  const value = String(status || "").toLowerCase();
+function statusLabel(status){
+  const value=String(status||"").toLowerCase();
 
-  if (value === "approved") return "Approved";
-  if (value === "rejected") return "Rejected";
+  if(value==="approved") return "Approved";
+  if(value==="rejected") return "Rejected";
   return "Pending";
 }
 
-function statusClass(status) {
-  const value = String(status || "").toLowerCase();
+function statusClass(status){
+  const value=String(status||"").toLowerCase();
 
-  if (value === "approved") return "approved";
-  if (value === "rejected") return "rejected";
+  if(value==="approved") return "approved";
+  if(value==="rejected") return "rejected";
   return "pending";
 }
 
-async function checkLogin() {
-  if (!token) {
-    location.href = "login.html";
+async function checkLogin(){
+  if(!token){
+    location.href="login.html";
     return false;
   }
 
   let data;
 
-  try {
-    data = await api("/api/me");
-  } catch (error) {
+  try{
+    data=await api("/api/me");
+  }catch(error){
     localStorage.removeItem("rifat_ai_token");
     localStorage.removeItem("rifat_ai_user");
     alert("আপনার লগইন সেশন শেষ হয়েছে। আবার লগইন করুন।");
-    location.href = "login.html";
+    location.href="login.html";
     return false;
   }
 
-  currentUser = data.user || data;
+  currentUser=data.user||data;
 
-  if (currentUser.status && currentUser.status !== "active") {
-    showMessage("আপনার অ্যাকাউন্ট বর্তমানে সক্রিয় নয়।", "error");
+  if(currentUser.status && currentUser.status!=="active"){
+    showMessage("আপনার অ্যাকাউন্ট বর্তমানে সক্রিয় নয়।","error");
     return false;
   }
 
-  $("memberName").textContent =
-    currentUser.name || "Rifora Member";
+  $("memberName").textContent=currentUser.name||"Rifora Member";
+  $("memberEmail").textContent=currentUser.email||"";
 
-  $("memberEmail").textContent =
-    currentUser.email || "";
+  const role=String(currentUser.role||"").toLowerCase();
+  const isAdmin=role==="admin" ||
+    currentUser.isAdmin===true ||
+    currentUser.is_admin===true;
 
-  const role = String(currentUser.role || "").toLowerCase();
-  const isAdmin = role === "admin" ||
-                  currentUser.isAdmin === true ||
-                  currentUser.is_admin === true;
-
-  if (isAdmin) {
+  if(isAdmin){
     $("adminNotice").classList.remove("hidden");
     $("memberPayment").classList.add("hidden");
     $("historySection").classList.add("hidden");
@@ -473,223 +820,279 @@ async function checkLogin() {
   return true;
 }
 
-function renderServices() {
-  const container = $("servicesList");
+function renderServices(){
+  const container=$("servicesList");
 
-  if (!services.length) {
-    container.innerHTML =
-      '<div class="empty">এখনো কোনো পেইড সার্ভিস যুক্ত করা হয়নি। Admin Dashboard থেকে সার্ভিস যোগ করতে হবে।</div>';
+  if(!services.length){
+    container.innerHTML=
+      '<div class="empty">এখনো কোনো পেইড সার্ভিস যুক্ত করা হয়নি। Admin Dashboard থেকে সার্ভিস যোগ করুন।</div>';
     return;
   }
 
-  container.innerHTML = services.map((item, index) => {
-    const key = serviceKey(item);
-    const name = serviceName(item);
-    const price = servicePrice(item);
+  container.innerHTML=services.map((item,index)=>{
+    const key=serviceKey(item);
 
     return `
-      <div class="service-card ${selectedService === key ? "selected" : ""}"
+      <div class="service-card ${selectedService===key?"selected":""}"
            data-index="${index}">
-        <div class="service-row">
-          <span class="service-name">${cleanText(name)}</span>
-          <span class="price">${money(price)}</span>
-        </div>
-        <div class="help">সার্ভিস নির্বাচন করতে এখানে ক্লিক করুন</div>
+        <span class="service-name">${cleanText(serviceName(item))}</span>
+        <span class="service-price">${money(servicePrice(item))}</span>
+        <div class="service-hint">সার্ভিসটি নির্বাচন করতে ক্লিক করুন</div>
       </div>
     `;
   }).join("");
 
-  container.querySelectorAll(".service-card").forEach(card => {
-    card.addEventListener("click", () => {
-      const item = services[Number(card.dataset.index)];
-      selectedService = serviceKey(item);
+  container.querySelectorAll(".service-card").forEach(card=>{
+    card.addEventListener("click",()=>{
+      const item=services[Number(card.dataset.index)];
 
-      $("selectedService").value = serviceName(item);
-      $("selectedAmount").value = money(servicePrice(item));
+      selectedService=serviceKey(item);
+
+      $("selectedService").value=serviceName(item);
+      $("selectedAmount").value=money(servicePrice(item));
 
       renderServices();
     });
   });
 }
 
-function renderMethods() {
-  const container = $("methodsList");
+function methodName(method){
+  return method==="bkash"?"bKash":
+         method==="rocket"?"Rocket":method;
+}
 
-  if (!methods.length) {
-    container.innerHTML =
+function renderMethods(){
+  const container=$("methodsList");
+
+  if(!methods.length){
+    container.innerHTML=
       '<div class="empty">Admin এখনো কোনো পেমেন্ট পদ্ধতি চালু করেননি।</div>';
-    $("paymentAccount").textContent =
-      "Payment method is not configured yet.";
+
+    $("paymentAccount").innerHTML=
+      '<div class="empty">পেমেন্ট পদ্ধতি এখনো চালু হয়নি।</div>';
+
     return;
   }
 
-  container.innerHTML = methods.map(item => {
-    const method = String(item.method || item.key || "").toLowerCase();
-    const name = method === "bkash" ? "bKash" :
-                 method === "rocket" ? "Rocket" : method;
+  container.innerHTML=methods.map(item=>{
+    const method=String(item.method||item.key||"").toLowerCase();
 
     return `
-      <div class="method ${selectedMethod === method ? "selected" : ""}"
-           data-method="${cleanText(method)}">
-        <strong>${cleanText(name)}</strong>
+      <button type="button"
+        class="method-card ${selectedMethod===method?"selected":""}"
+        data-method="${cleanText(method)}">
+        <strong>${cleanText(methodName(method))}</strong>
         <small>Personal Payment</small>
-      </div>
+      </button>
     `;
   }).join("");
 
-  container.querySelectorAll(".method").forEach(card => {
-    card.addEventListener("click", () => {
-      selectedMethod = card.dataset.method;
+  container.querySelectorAll(".method-card").forEach(card=>{
+    card.addEventListener("click",()=>{
+      selectedMethod=card.dataset.method;
       renderMethods();
       renderPaymentAccount();
     });
   });
 
-  if (!selectedMethod && methods.length) {
-    selectedMethod = String(methods[0].method || methods[0].key || "").toLowerCase();
+  if(!selectedMethod){
+    selectedMethod=String(methods[0].method||methods[0].key||"").toLowerCase();
     renderMethods();
     renderPaymentAccount();
   }
 }
 
-function renderPaymentAccount() {
-  const item = methods.find(m =>
-    String(m.method || m.key || "").toLowerCase() === selectedMethod
-  );
-
-  if (!item) {
-    $("paymentAccount").textContent = "পেমেন্ট পদ্ধতি নির্বাচন করুন।";
+async function copyNumber(number){
+  if(!number || number==="Admin has not configured the number"){
+    showMessage("এই পেমেন্ট পদ্ধতির নম্বর পাওয়া যায়নি।","error");
     return;
   }
 
-  const name = selectedMethod === "bkash" ? "bKash" : "Rocket";
+  try{
+    await navigator.clipboard.writeText(number);
+    showMessage("অ্যাকাউন্ট নম্বর কপি হয়েছে।","success");
+  }catch(error){
+    const input=document.createElement("textarea");
+    input.value=number;
+    document.body.appendChild(input);
+    input.select();
 
-  $("paymentAccount").innerHTML = `
-    <strong>${cleanText(name)} Payment Account</strong><br>
-    <span class="account-number">${cleanText(item.account_number || "Admin has not configured the number")}</span>
-    <br>
-    <strong>Instructions:</strong><br>
-    ${cleanText(item.instructions || "Admin-এর নির্দেশনা অনুসরণ করুন।")}
-  `;
+    try{
+      document.execCommand("copy");
+      showMessage("অ্যাকাউন্ট নম্বর কপি হয়েছে।","success");
+    }catch(e){
+      showMessage("নম্বর কপি করা যায়নি। নিজে কপি করুন।","error");
+    }
+
+    input.remove();
+  }
 }
 
-async function loadServices() {
-  const data = await api("/api/payment/services");
-  services = getList(data, ["services", "data"]);
+function renderPaymentAccount(){
+  const item=methods.find(m=>
+    String(m.method||m.key||"").toLowerCase()===selectedMethod
+  );
+
+  if(!item){
+    $("paymentAccount").innerHTML=
+      '<div class="empty">পেমেন্ট পদ্ধতি নির্বাচন করুন।</div>';
+    return;
+  }
+
+  const name=methodName(selectedMethod);
+  const number=String(item.account_number||"");
+  const instructions=String(
+    item.instructions||"Admin-এর নির্দেশনা অনুসরণ করুন।"
+  );
+
+  $("paymentAccount").innerHTML=`
+    <div class="payment-account-head">
+      ${cleanText(name)} Personal Account
+    </div>
+    <div class="payment-account-body">
+      <div class="account-number-row">
+        <span class="account-number">${cleanText(number||"নম্বর পাওয়া যায়নি")}</span>
+        <button type="button" class="copy-btn" id="copyAccountBtn">
+          Copy Number
+        </button>
+      </div>
+      <div class="instructions">
+        <strong>Payment Instructions</strong><br>
+        ${cleanText(instructions)}
+      </div>
+    </div>
+  `;
+
+  const copyBtn=$("copyAccountBtn");
+
+  if(copyBtn){
+    copyBtn.addEventListener("click",()=>copyNumber(number));
+  }
+}
+
+async function loadServices(){
+  const data=await api("/api/payment/services");
+  services=getList(data,["services","data"]);
   renderServices();
 }
 
-async function loadMethods() {
-  const data = await api("/api/payment/methods");
-  methods = getList(data, ["methods", "data"]);
+async function loadMethods(){
+  const data=await api("/api/payment/methods");
+  methods=getList(data,["methods","data"]);
   renderMethods();
 }
 
-async function loadEntitlements() {
-  const container = $("entitlementsList");
+async function loadEntitlements(){
+  const container=$("entitlementsList");
 
-  try {
-    const data = await api("/api/my/entitlements");
-    const list = getList(data, ["entitlements", "items", "data"]);
+  try{
+    const data=await api("/api/my/entitlements");
+    const list=getList(data,["entitlements","items","data"]);
 
-    if (data.all_tools_free === true) {
-      container.innerHTML =
+    if(data.all_tools_free===true){
+      container.innerHTML=
         '<div class="notice success">Admin Access: সব টুল বিনামূল্যে ব্যবহারের সুবিধা চালু আছে।</div>';
       return;
     }
 
-    if (!list.length) {
-      container.innerHTML =
+    if(!list.length){
+      container.innerHTML=
         '<div class="empty">এখনো কোনো সার্ভিস কেনা হয়নি।</div>';
       return;
     }
 
-    container.innerHTML = list.map(item => `
-      <div class="service-card">
-        <strong>${cleanText(item.service_name || item.name || item.service_key || "Purchased Service")}</strong>
-        <div class="help">Access granted: ${cleanText(item.granted_at || item.created_at || "")}</div>
+    container.innerHTML=list.map(item=>`
+      <div class="entitlement-card">
+        <strong>${cleanText(item.service_name||item.name||item.service_key||"Purchased Service")}</strong>
+        <div class="help">
+          Access granted: ${cleanText(item.granted_at||item.created_at||"")}
+        </div>
       </div>
     `).join("");
 
-  } catch (error) {
-    container.innerHTML =
-      '<div class="empty">সার্ভিসের তথ্য পাওয়া যায়নি: ' + cleanText(error.message) + '</div>';
+  }catch(error){
+    container.innerHTML=
+      '<div class="empty">সার্ভিসের তথ্য পাওয়া যায়নি: '+cleanText(error.message)+'</div>';
   }
 }
 
-async function loadHistory() {
-  const body = $("historyBody");
+async function loadHistory(){
+  const body=$("historyBody");
 
-  try {
-    const data = await api("/api/payment/history");
-    const list = getList(data, ["payments", "history", "requests", "data"]);
+  try{
+    const data=await api("/api/payment/history");
+    const list=getList(data,["payments","history","requests","data"]);
 
-    if (!list.length) {
-      body.innerHTML =
+    if(!list.length){
+      body.innerHTML=
         '<tr><td colspan="6" class="empty">এখনো কোনো পেমেন্ট আবেদন নেই।</td></tr>';
       return;
     }
 
-    body.innerHTML = list.map(item => `
+    body.innerHTML=list.map(item=>`
       <tr>
-        <td>${cleanText(item.service_name || item.service_key || "Service")}</td>
+        <td>${cleanText(item.service_name||item.service_key||"Service")}</td>
         <td>${money(item.amount_bdt)}</td>
-        <td>${cleanText(item.method || "")}</td>
-        <td>${cleanText(item.transaction_id || "")}</td>
-        <td><span class="status ${statusClass(item.status)}">${statusLabel(item.status)}</span></td>
-        <td>${cleanText(item.created_at || "")}</td>
+        <td>${cleanText(methodName(String(item.method||"").toLowerCase()))}</td>
+        <td>${cleanText(item.transaction_id||"")}</td>
+        <td>
+          <span class="status ${statusClass(item.status)}">
+            ${statusLabel(item.status)}
+          </span>
+        </td>
+        <td>${cleanText(item.created_at||"")}</td>
       </tr>
     `).join("");
 
-  } catch (error) {
-    body.innerHTML =
-      '<tr><td colspan="6" class="empty">' + cleanText(error.message) + '</td></tr>';
+  }catch(error){
+    body.innerHTML=
+      '<tr><td colspan="6" class="empty">'+cleanText(error.message)+'</td></tr>';
   }
 }
 
-async function submitPayment() {
+async function submitPayment(){
   hideMessage();
 
-  if (!selectedService) {
-    showMessage("প্রথমে একটি সার্ভিস নির্বাচন করুন।", "error");
+  if(!selectedService){
+    showMessage("প্রথমে একটি সার্ভিস নির্বাচন করুন।","error");
     return;
   }
 
-  if (!selectedMethod) {
-    showMessage("একটি পেমেন্ট পদ্ধতি নির্বাচন করুন।", "error");
+  if(!selectedMethod){
+    showMessage("একটি পেমেন্ট পদ্ধতি নির্বাচন করুন।","error");
     return;
   }
 
-  const sender = $("senderNumber").value.trim();
-  const trx = $("transactionId").value.trim();
+  const sender=$("senderNumber").value.trim();
+  const trx=$("transactionId").value.trim();
 
-  if (!sender || !trx) {
-    showMessage("Sender Number এবং Transaction ID পূরণ করুন।", "error");
+  if(!sender||!trx){
+    showMessage("Sender Number এবং Transaction ID পূরণ করুন।","error");
     return;
   }
 
-  if (sender.length < 8) {
-    showMessage("সঠিক Sender Mobile Number লিখুন।", "error");
+  if(sender.length<8){
+    showMessage("সঠিক Sender Mobile Number লিখুন।","error");
     return;
   }
 
-  if (trx.length < 4) {
-    showMessage("সঠিক Transaction ID লিখুন।", "error");
+  if(trx.length<4){
+    showMessage("সঠিক Transaction ID লিখুন।","error");
     return;
   }
 
-  const btn = $("submitBtn");
-  btn.disabled = true;
-  btn.textContent = "Submitting...";
+  const btn=$("submitBtn");
+  btn.disabled=true;
+  btn.textContent="Submitting...";
 
-  try {
-    await api("/api/payment/submit", {
-      method: "POST",
-      body: JSON.stringify({
-        service_key: selectedService,
-        method: selectedMethod,
-        sender_number: sender,
-        transaction_id: trx
+  try{
+    await api("/api/payment/submit",{
+      method:"POST",
+      body:JSON.stringify({
+        service_key:selectedService,
+        method:selectedMethod,
+        sender_number:sender,
+        transaction_id:trx
       })
     });
 
@@ -698,41 +1101,51 @@ async function submitPayment() {
       "success"
     );
 
-    $("senderNumber").value = "";
-    $("transactionId").value = "";
+    $("senderNumber").value="";
+    $("transactionId").value="";
 
     await loadHistory();
     await loadEntitlements();
 
-  } catch (error) {
-    showMessage(error.message || "পেমেন্ট আবেদন জমা দেওয়া যায়নি।", "error");
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "Submit Payment Request";
+  }catch(error){
+    showMessage(error.message||"পেমেন্ট আবেদন জমা দেওয়া যায়নি।","error");
+  }finally{
+    btn.disabled=false;
+    btn.textContent="Submit Payment Request →";
   }
 }
 
-$("submitBtn").addEventListener("click", submitPayment);
+$("submitBtn").addEventListener("click",submitPayment);
 
-$("logoutBtn").addEventListener("click", async event => {
+$("refreshHistory").addEventListener("click",async()=>{
+  const btn=$("refreshHistory");
+  btn.disabled=true;
+  btn.textContent="Loading...";
+
+  await loadHistory();
+
+  btn.disabled=false;
+  btn.textContent="↻ Refresh";
+});
+
+$("logoutBtn").addEventListener("click",async event=>{
   event.preventDefault();
 
-  try {
-    await api("/api/logout", {method:"POST"});
-  } catch (error) {
-    // স্থানীয় সেশনও পরিষ্কার করা হবে।
-  }
+  try{
+    await api("/api/logout",{method:"POST"});
+  }catch(error){}
 
   localStorage.removeItem("rifat_ai_token");
   localStorage.removeItem("rifat_ai_user");
-  location.href = "login.html";
+
+  location.href="login.html";
 });
 
-async function init() {
-  try {
-    const login = await checkLogin();
+async function init(){
+  try{
+    const login=await checkLogin();
 
-    if (!login || login === "admin") return;
+    if(!login||login==="admin") return;
 
     await Promise.all([
       loadServices(),
@@ -741,11 +1154,8 @@ async function init() {
       loadEntitlements()
     ]);
 
-  } catch (error) {
-    showMessage(
-      "তথ্য লোড করা যায়নি: " + error.message,
-      "error"
-    );
+  }catch(error){
+    showMessage("তথ্য লোড করা যায়নি: "+error.message,"error");
   }
 }
 
