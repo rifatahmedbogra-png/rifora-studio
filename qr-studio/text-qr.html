@@ -32,6 +32,43 @@ body{
 }
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
+
+/* Login protection */
+body.auth-check{visibility:hidden}
+.auth-gate{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:99999;
+ background:#071426;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+.auth-gate.show{display:flex}
+.auth-gate-card{
+ width:100%;
+ max-width:430px;
+ padding:30px;
+ text-align:center;
+ border:1px solid rgba(255,255,255,.12);
+ border-radius:18px;
+ background:#10243d;
+ box-shadow:0 20px 60px rgba(0,0,0,.35);
+}
+.auth-gate-card h2{color:#efc45b;margin:0 0 12px}
+.auth-gate-card p{color:#9eb1ca;line-height:1.8;font-size:14px}
+.auth-gate-card button{
+ border:0;
+ border-radius:9px;
+ padding:12px 20px;
+ margin:7px;
+ font-weight:bold;
+ color:white;
+ background:#2878e8;
+}
+.auth-gate-card button.secondary{background:#203b5a}
+
 .topbar{
  position:sticky;
  top:0;
@@ -70,16 +107,19 @@ button{cursor:pointer}
 .brand-name span{color:var(--gold)}
 .brand-sub{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:3px}
 .nav-right{display:flex;align-items:center;gap:12px}
-.home-link{
+.account-box{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.account-name{color:var(--gold);font-size:12px;font-weight:bold}
+.logout-btn{
  color:#dceaff;
- text-decoration:none;
  border:1px solid var(--border);
- padding:10px 15px;
+ background:#203b5a;
+ padding:10px 14px;
  border-radius:9px;
- font-size:13px;
- transition:.2s;
+ font-size:12px;
 }
-.home-link:hover{background:var(--panel2);border-color:var(--blue)}
+.logout-btn:hover{background:var(--blue)}
+.logout-btn:disabled{opacity:.5;cursor:not-allowed}
+
 .page{
  max-width:1200px;
  margin:0 auto;
@@ -260,10 +300,7 @@ input[type=color]{
  background:#203b5a;
  border:1px solid var(--border);
 }
-.preview-card{
- position:sticky;
- top:95px;
-}
+.preview-card{position:sticky;top:95px}
 .preview-top{
  display:flex;
  justify-content:space-between;
@@ -352,6 +389,7 @@ input[type=color]{
  line-height:1.8;
 }
 .footer strong{color:var(--gold)}
+
 @media(max-width:850px){
  .workspace{grid-template-columns:1fr}
  .preview-card{position:static}
@@ -361,7 +399,6 @@ input[type=color]{
  .page{padding:25px 14px 40px}
  .nav{padding:12px 14px}
  .brand-name{font-size:16px}
- .home-link{padding:9px 10px;font-size:11px}
  .hero{align-items:flex-start}
  .hero-mark{width:65px;height:65px;font-size:32px;border-radius:17px}
  .hero p{font-size:13px}
@@ -369,11 +406,27 @@ input[type=color]{
  .settings-grid{grid-template-columns:1fr}
  .features{grid-template-columns:1fr}
  .qr-stage{min-height:270px}
+ .account-box{gap:6px}
+ .account-name{font-size:10px}
+ .logout-btn{padding:8px;font-size:10px}
 }
 </style>
 </head>
 
-<body>
+<body class="auth-check">
+
+<!-- Login verification error screen -->
+<div class="auth-gate" id="authGate">
+ <div class="auth-gate-card">
+  <div style="font-size:42px">🔐</div>
+  <h2>Login Verification</h2>
+  <p id="authMessage">
+   আপনার লগইন যাচাই করা হচ্ছে। অনুগ্রহ করে অপেক্ষা করুন।
+  </p>
+  <button type="button" id="retryAuth">আবার চেষ্টা করুন</button>
+  <button type="button" class="secondary" id="loginAgain">Login Page</button>
+ </div>
+</div>
 
 <header class="topbar">
  <nav class="nav">
@@ -384,8 +437,9 @@ input[type=color]{
     <div class="brand-sub">CREATE • DESIGN • TOOLS</div>
    </div>
   </a>
+
   <div class="nav-right">
-   <a class="home-link" href="index.html">← QR Studio Home</a>
+   <div class="account-box" id="accountArea"></div>
   </div>
  </nav>
 </header>
@@ -547,6 +601,8 @@ input[type=color]{
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <script>
+"use strict";
+
 var currentQR = false;
 
 var qrText = document.getElementById("qrText");
@@ -561,38 +617,40 @@ var downloadBtn = document.getElementById("downloadBtn");
 var emptyState = document.getElementById("emptyState");
 
 function updateCounter(){
- document.getElementById("charCount").innerHTML = qrText.value.length;
+ document.getElementById("charCount").textContent = qrText.value.length;
 }
 
 function updateColors(){
- document.getElementById("qrColorValue").innerHTML = qrColor.value;
- document.getElementById("bgColorValue").innerHTML = bgColor.value;
+ document.getElementById("qrColorValue").textContent = qrColor.value;
+ document.getElementById("bgColorValue").textContent = bgColor.value;
 }
 
 function updateSize(){
- document.getElementById("sizeInfo").innerHTML =
+ document.getElementById("sizeInfo").textContent =
   qrSize.value + " × " + qrSize.value + " px";
 }
 
 function generateQR(){
+
  var text = qrText.value;
  var size = parseInt(qrSize.value,10);
 
- statusBox.innerHTML = "";
- downloadStatus.innerHTML = "";
+ statusBox.textContent = "";
+ downloadStatus.textContent = "";
 
  if(!text || !text.replace(/\s/g,"")){
-  statusBox.innerHTML = "⚠ অনুগ্রহ করে প্রথমে কিছু লেখা লিখুন।";
+  statusBox.textContent = "⚠ অনুগ্রহ করে প্রথমে কিছু লেখা লিখুন।";
   qrText.focus();
   return;
  }
 
  if(typeof QRCode === "undefined"){
-  statusBox.innerHTML = "QR Library লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।";
+  statusBox.textContent = "QR Library লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।";
   return;
  }
 
  try{
+
   qrArea.innerHTML = "";
   qrArea.style.display = "block";
   qrArea.style.background = bgColor.value;
@@ -602,6 +660,7 @@ function generateQR(){
   emptyState.style.display = "none";
 
   var correction = QRCode.CorrectLevel.H;
+
   if(qrLevel.value === "L") correction = QRCode.CorrectLevel.L;
   if(qrLevel.value === "M") correction = QRCode.CorrectLevel.M;
   if(qrLevel.value === "Q") correction = QRCode.CorrectLevel.Q;
@@ -617,21 +676,25 @@ function generateQR(){
 
   currentQR = true;
   downloadBtn.disabled = false;
-  statusBox.innerHTML = "✓ আপনার QR Code সফলভাবে তৈরি হয়েছে!";
+  statusBox.textContent = "✓ আপনার QR Code সফলভাবে তৈরি হয়েছে!";
   updateSize();
 
  }catch(error){
+
   currentQR = false;
   downloadBtn.disabled = true;
   qrArea.style.display = "none";
   emptyState.style.display = "block";
-  statusBox.innerHTML = "QR Code তৈরি করা যায়নি। লেখাটি ছোট করে চেষ্টা করুন।";
+  statusBox.textContent = "QR Code তৈরি করা যায়নি। লেখাটি ছোট করে চেষ্টা করুন।";
+
+  console.error(error);
  }
 }
 
 function downloadQR(){
+
  if(!currentQR){
-  downloadStatus.innerHTML = "আগে QR Code তৈরি করুন।";
+  downloadStatus.textContent = "আগে QR Code তৈরি করুন।";
   return;
  }
 
@@ -640,38 +703,48 @@ function downloadQR(){
  var dataURL = "";
 
  if(canvas){
+
   try{
    dataURL = canvas.toDataURL("image/png");
   }catch(error){
-   downloadStatus.innerHTML = "ছবি তৈরি করা যায়নি। আবার চেষ্টা করুন।";
+   downloadStatus.textContent = "ছবি তৈরি করা যায়নি। আবার চেষ্টা করুন।";
    return;
   }
+
  }else if(img && img.src){
+
   dataURL = img.src;
+
  }else{
-  downloadStatus.innerHTML = "QR Code পাওয়া যায়নি। আবার Generate করুন।";
+
+  downloadStatus.textContent = "QR Code পাওয়া যায়নি। আবার Generate করুন।";
   return;
  }
 
  var link = document.createElement("a");
  link.href = dataURL;
  link.download = "Rifora-Text-QR.png";
+
  document.body.appendChild(link);
  link.click();
  document.body.removeChild(link);
 
- downloadStatus.innerHTML = "✓ PNG ডাউনলোডের অনুরোধ পাঠানো হয়েছে।";
+ downloadStatus.textContent = "✓ PNG ডাউনলোডের অনুরোধ পাঠানো হয়েছে।";
 }
 
 function clearAll(){
+
  qrText.value = "";
  qrArea.innerHTML = "";
  qrArea.style.display = "none";
  emptyState.style.display = "block";
+
  currentQR = false;
  downloadBtn.disabled = true;
- statusBox.innerHTML = "";
- downloadStatus.innerHTML = "";
+
+ statusBox.textContent = "";
+ downloadStatus.textContent = "";
+
  updateCounter();
 }
 
@@ -687,6 +760,143 @@ bgColor.onchange = updateColors;
 updateCounter();
 updateColors();
 updateSize();
+
+/* =================================
+   RIFORA STUDIO LOGIN PROTECTION
+================================= */
+
+(function(){
+
+ var API_URL =
+ "https://rifat-ai-photo-editor.rifatahmedbogra.workers.dev";
+
+ var LOGIN_PAGE = "login.html";
+
+ var accountArea = document.getElementById("accountArea");
+ var authGate = document.getElementById("authGate");
+ var authMessage = document.getElementById("authMessage");
+
+ function goToLogin(){
+  window.location.replace(LOGIN_PAGE);
+ }
+
+ function clearSession(){
+  localStorage.removeItem("rifat_ai_token");
+  localStorage.removeItem("rifat_ai_user");
+ }
+
+ function showGate(message){
+  document.body.classList.remove("auth-check");
+  authGate.classList.add("show");
+  authMessage.textContent = message;
+ }
+
+ function showAccount(user){
+
+  document.body.classList.remove("auth-check");
+
+  var userName = user.name || user.email || "Member";
+
+  accountArea.innerHTML = "";
+
+  var name = document.createElement("span");
+  name.className = "account-name";
+  name.textContent = "স্বাগতম, " + userName;
+
+  var logout = document.createElement("button");
+  logout.type = "button";
+  logout.className = "logout-btn";
+  logout.textContent = "Logout";
+
+  logout.onclick = async function(){
+
+   logout.disabled = true;
+   logout.textContent = "Logging out...";
+
+   var token = localStorage.getItem("rifat_ai_token");
+
+   try{
+
+    await fetch(API_URL + "/api/logout",{
+     method:"POST",
+     headers:{
+      "Authorization":"Bearer " + token
+     }
+    });
+
+   }catch(error){
+    console.log("Logout request failed:",error);
+   }
+
+   clearSession();
+   goToLogin();
+  };
+
+  accountArea.appendChild(name);
+  accountArea.appendChild(logout);
+ }
+
+ async function verifyLogin(){
+
+  var token = localStorage.getItem("rifat_ai_token");
+
+  if(!token){
+   goToLogin();
+   return;
+  }
+
+  try{
+
+   var response = await fetch(API_URL + "/api/me",{
+    method:"GET",
+    headers:{
+     "Authorization":"Bearer " + token
+    }
+   });
+
+   if(response.status === 401 || response.status === 403){
+    clearSession();
+    goToLogin();
+    return;
+   }
+
+   if(!response.ok){
+    throw new Error("Authentication verification failed");
+   }
+
+   var data = await response.json();
+
+   if(!data.success || !data.user){
+    clearSession();
+    goToLogin();
+    return;
+   }
+
+   showAccount(data.user);
+
+  }catch(error){
+
+   console.error("Login verification error:",error);
+
+   showGate(
+    "লগইন যাচাই করা যায়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।"
+   );
+  }
+ }
+
+ document.getElementById("retryAuth").onclick = function(){
+  authGate.classList.remove("show");
+  document.body.classList.add("auth-check");
+  verifyLogin();
+ };
+
+ document.getElementById("loginAgain").onclick = function(){
+  goToLogin();
+ };
+
+ verifyLogin();
+
+})();
 </script>
 
 </body>
