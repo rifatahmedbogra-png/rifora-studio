@@ -30,6 +30,7 @@ body{
  color:var(--white);
  font-family:Arial,"Noto Sans Bengali",sans-serif;
 }
+body.auth-check{visibility:hidden}
 button,input,select{font:inherit}
 a{color:var(--gold);text-decoration:none}
 .topbar{
@@ -40,10 +41,39 @@ a{color:var(--gold);text-decoration:none}
  justify-content:space-between;
  align-items:center;
  gap:12px;
+ flex-wrap:wrap;
 }
 .brand{font-size:21px;font-weight:800;color:var(--gold)}
 .brand span{color:white}
-.nav a{margin-left:18px;font-size:13px;color:#d4dfed}
+.nav{
+ display:flex;
+ align-items:center;
+ gap:18px;
+ flex-wrap:wrap;
+}
+.nav a{font-size:13px;color:#d4dfed}
+.account-box{
+ display:flex;
+ align-items:center;
+ gap:12px;
+ flex-wrap:wrap;
+}
+.account-name{
+ color:var(--gold);
+ font-size:13px;
+ font-weight:bold;
+}
+.logout-btn{
+ border:1px solid #a87942;
+ background:#332b20;
+ color:#ffe1a1;
+ padding:9px 14px;
+ border-radius:8px;
+ cursor:pointer;
+ font-weight:bold;
+ font-size:12px;
+}
+.logout-btn:hover{background:#594525}
 .hero{
  padding:42px 15px;
  text-align:center;
@@ -250,6 +280,42 @@ footer{
  line-height:2;
 }
 footer strong{color:var(--gold)}
+
+/* LOGIN VERIFICATION */
+.auth-gate{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:99999;
+ background:#071426;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+.auth-gate-card{
+ max-width:430px;
+ width:100%;
+ background:#10243d;
+ border:1px solid #49617b;
+ border-radius:18px;
+ padding:30px 22px;
+ text-align:center;
+ box-shadow:0 15px 50px #0008;
+}
+.auth-gate-card .auth-icon{font-size:42px}
+.auth-gate-card h2{color:var(--gold);margin:15px 0}
+.auth-gate-card p{color:#c0cede;line-height:1.8;font-size:14px}
+.auth-gate-card button{
+ margin-top:12px;
+ padding:13px 22px;
+ background:linear-gradient(135deg,#f2cf7c,#d6a744);
+ color:#102037;
+ border:0;
+ border-radius:9px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
 @media(max-width:800px){
  .layout{grid-template-columns:1fr}
  .preview-card{position:static}
@@ -261,19 +327,36 @@ footer strong{color:var(--gold)}
  .nav{display:none}
  .preview{min-height:280px}
  .actions button{min-width:100%}
+ .topbar{padding:13px 4%}
+ .account-box{gap:8px}
 }
 </style>
 </head>
 
-<body>
+<body class="auth-check">
 
 <nav class="topbar">
  <div class="brand">RIFORA <span>STUDIO</span></div>
+
  <div class="nav">
   <a href="../index.html">Home</a>
   <a href="index.html">QR Studio</a>
  </div>
+
+ <div class="account-box" id="accountArea"></div>
 </nav>
+
+<!-- LOGIN ERROR SCREEN -->
+<div class="auth-gate" id="authGate">
+ <div class="auth-gate-card">
+  <div class="auth-icon">🔐</div>
+  <h2>সংযোগ যাচাই করা যায়নি</h2>
+  <p id="authErrorMessage">
+   আপনার লগইন যাচাই করা সম্ভব হয়নি। আবার লগইন করুন।
+  </p>
+  <button type="button" id="loginAgainBtn">লগইন পেজে যান</button>
+ </div>
+</div>
 
 <section class="hero">
  <div class="tag">PROFESSIONAL PDF QR TOOL</div>
@@ -304,7 +387,6 @@ footer strong{color:var(--gold)}
 
   <div>
 
-   <!-- COMPUTER MODE -->
    <section class="card" id="localPanel">
     <h2>📂 Select PDF From Your Computer</h2>
 
@@ -338,7 +420,6 @@ footer strong{color:var(--gold)}
     <div id="localStatus" class="status"></div>
    </section>
 
-   <!-- ONLINE MODE -->
    <section class="card hidden" id="onlinePanel">
     <h2>☁️ Online PDF Link</h2>
 
@@ -369,7 +450,6 @@ footer strong{color:var(--gold)}
     </div>
    </section>
 
-   <!-- DESIGN SETTINGS -->
    <section class="card">
     <h2>🎨 QR Design Settings</h2>
 
@@ -433,7 +513,6 @@ footer strong{color:var(--gold)}
 
   </div>
 
-  <!-- PREVIEW -->
   <div>
    <section class="card preview-card">
     <h2>▦ QR Code Preview</h2>
@@ -796,6 +875,119 @@ window.addEventListener("beforeunload",function(){
   URL.revokeObjectURL(localObjectURL);
  }
 });
+</script>
+
+<!-- LOGIN / LOGOUT SYSTEM -->
+<script>
+(function(){
+
+ "use strict";
+
+ var API_BASE="https://rifat-ai-photo-editor.rifatahmedbogra.workers.dev";
+
+ var TOKEN_KEY="rifat_ai_token";
+ var USER_KEY="rifat_ai_user";
+
+ var token=localStorage.getItem(TOKEN_KEY);
+
+ var accountArea=document.getElementById("accountArea");
+ var authGate=document.getElementById("authGate");
+ var authErrorMessage=document.getElementById("authErrorMessage");
+
+ function showGate(message){
+  document.body.classList.remove("auth-check");
+  authErrorMessage.textContent=message;
+  authGate.style.display="flex";
+ }
+
+ function clearLogin(){
+  localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(USER_KEY);
+ }
+
+ function logout(){
+
+  var currentToken=localStorage.getItem(TOKEN_KEY);
+
+  if(!currentToken){
+   clearLogin();
+   location.replace("login.html");
+   return;
+  }
+
+  var logoutButton=document.getElementById("logoutBtn");
+
+  if(logoutButton){
+   logoutButton.disabled=true;
+   logoutButton.textContent="অপেক্ষা করুন...";
+  }
+
+  fetch(API_BASE+"/api/logout",{
+   method:"POST",
+   headers:{
+    "Authorization":"Bearer "+currentToken
+   }
+  })
+  .catch(function(){})
+  .finally(function(){
+   clearLogin();
+   location.replace("login.html");
+  });
+ }
+
+ document.getElementById("loginAgainBtn").addEventListener("click",function(){
+  location.replace("login.html");
+ });
+
+ if(!token){
+  location.replace("login.html");
+  return;
+ }
+
+ fetch(API_BASE+"/api/me",{
+  method:"GET",
+  headers:{
+   "Authorization":"Bearer "+token
+  }
+ })
+ .then(async function(response){
+
+  var data=await response.json().catch(function(){
+   return {};
+  });
+
+  if(response.status===401 || response.status===403){
+   clearLogin();
+   location.replace("login.html");
+   return;
+  }
+
+  if(!response.ok || !data.success || !data.user){
+   throw new Error(data.message || "লগইন যাচাই করা যায়নি।");
+  }
+
+  var name=data.user.name || "সদস্য";
+
+  accountArea.innerHTML=
+   '<span class="account-name">স্বাগতম, '+
+   escapeHTML(name)+
+   '</span>'+
+   '<button type="button" class="logout-btn" id="logoutBtn">লগ আউট</button>';
+
+  document.getElementById("logoutBtn").addEventListener("click",logout);
+
+  document.body.classList.remove("auth-check");
+
+ })
+ .catch(function(error){
+
+  showGate(
+   "সার্ভারের সঙ্গে সংযোগ করা যায়নি অথবা লগইন যাচাই ব্যর্থ হয়েছে। ইন্টারনেট পরীক্ষা করে আবার লগইন করুন।"
+  );
+
+ });
+
+})();
 </script>
 
 </body>
