@@ -452,10 +452,43 @@ footer{
  .feature-list{grid-template-columns:1fr}
  .footer-inner{flex-direction:column;align-items:flex-start}
 }
+
+/* ACCOUNT & LOGIN PROTECTION */
+body.auth-check{visibility:hidden}
+body.auth-ready{visibility:visible}
+.account-box{
+ display:flex;align-items:center;gap:10px;
+ padding:7px 10px;border:1px solid var(--line);
+ border-radius:10px;background:rgba(255,255,255,.035)
+}
+.account-name{font-size:12px;color:#dce8f5;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.logout-btn{
+ border:1px solid rgba(243,199,106,.45);background:transparent;
+ color:var(--gold);padding:7px 10px;border-radius:8px;
+ font-size:12px;cursor:pointer
+}
+.logout-btn:hover{background:rgba(243,199,106,.1)}
+.auth-error{
+ position:fixed;inset:0;z-index:9999;background:#071426;color:#f7f9fd;
+ display:flex;align-items:center;justify-content:center;padding:24px;text-align:center
+}
+.auth-error-card{max-width:420px;border:1px solid #24415f;background:#102640;border-radius:16px;padding:28px}
+.auth-error-card h2{color:#f3c76a;margin-top:0}
+.auth-error-card p{color:#a9bbd0;line-height:1.8}
+.auth-error-card button{border:0;border-radius:9px;background:#3188f5;color:white;padding:11px 18px;font-weight:bold;cursor:pointer}
+@media(max-width:850px){
+ .account-name{max-width:95px}
+}
+@media(max-width:580px){
+ .account-box{gap:6px;padding:6px}
+ .account-name{max-width:85px;font-size:11px}
+ .logout-btn{font-size:11px;padding:6px 8px}
+}
+
 </style>
 </head>
 
-<body>
+<body class="auth-check">
 
 <header>
  <div class="container navbar">
@@ -468,6 +501,7 @@ footer{
   </a>
 
   <nav class="nav-actions">
+    <div class="account-box" id="accountArea" aria-live="polite"></div>
    <a class="nav-link" href="#qr-tools">QR Generator</a>
    <a class="nav-link" href="#barcode-tools">Barcode</a>
    <a class="nav-link" href="#scanner-tools">Scanner</a>
@@ -682,6 +716,101 @@ footer{
   </div>
  </div>
 </footer>
+
+
+<script>
+(function(){
+ "use strict";
+
+ var API="https://rifat-ai-photo-editor.rifatahmedbogra.workers.dev";
+ var token=localStorage.getItem("rifat_ai_token");
+
+ function clearSession(){
+  localStorage.removeItem("rifat_ai_token");
+  localStorage.removeItem("rifat_ai_user");
+ }
+
+ function showAuthError(message){
+  document.body.className="auth-ready";
+  var panel=document.createElement("div");
+  panel.className="auth-error";
+  panel.innerHTML=
+   '<div class="auth-error-card">'+
+   '<h2>Login Verification Failed</h2>'+
+   '<p></p>'+
+   '<button type="button" id="authRetry">Login Again</button>'+
+   '</div>';
+  panel.querySelector("p").textContent=message;
+  document.body.appendChild(panel);
+  panel.querySelector("#authRetry").addEventListener("click",function(){
+   window.location.replace("login.html");
+  });
+ }
+
+ if(!token){
+  window.location.replace("login.html");
+  return;
+ }
+
+ fetch(API+"/api/me",{
+  method:"GET",
+  headers:{"Authorization":"Bearer "+token}
+ })
+ .then(async function(response){
+  var data={};
+  try{data=await response.json()}catch(e){}
+  if(response.status===401||response.status===403){
+   clearSession();
+   window.location.replace("login.html");
+   return null;
+  }
+  if(!response.ok||data.success===false){
+   throw new Error(data.message||"সার্ভার থেকে লগইন যাচাই করা যায়নি।");
+  }
+  return data;
+ })
+ .then(function(data){
+  if(!data)return;
+
+  var savedUser={};
+  try{
+   savedUser=JSON.parse(localStorage.getItem("rifat_ai_user")||"{}");
+  }catch(e){savedUser={};}
+
+  var user=data.user||savedUser||{};
+  var displayName=user.name||user.email||"Member";
+
+  var area=document.getElementById("accountArea");
+  var name=document.createElement("span");
+  name.className="account-name";
+  name.textContent="স্বাগতম, "+displayName;
+
+  var logout=document.createElement("button");
+  logout.type="button";
+  logout.className="logout-btn";
+  logout.textContent="Logout";
+  logout.addEventListener("click",async function(){
+   logout.disabled=true;
+   logout.textContent="...";
+   try{
+    await fetch(API+"/api/logout",{
+     method:"POST",
+     headers:{"Authorization":"Bearer "+token}
+    });
+   }catch(e){}
+   clearSession();
+   window.location.replace("login.html");
+  });
+
+  area.appendChild(name);
+  area.appendChild(logout);
+  document.body.className="auth-ready";
+ })
+ .catch(function(error){
+  showAuthError(error.message||"লগইন যাচাই করা যায়নি। আবার চেষ্টা করুন।");
+ });
+})();
+</script>
 
 </body>
 </html>
