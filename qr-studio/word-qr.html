@@ -6,7 +6,9 @@
 <meta name="theme-color" content="#071a30">
 <title>Rifora Word QR Studio | Professional Document QR Generator</title>
 <meta name="description" content="Rifora Word QR Studio - Create stylish QR codes for DOC and DOCX documents.">
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
 <style>
 :root{
  --navy:#071a30;
@@ -30,6 +32,7 @@ body{
  color:var(--text);
  font-family:Arial,"Noto Sans Bengali",sans-serif;
 }
+body.auth-check{visibility:hidden}
 button,input,select{font:inherit}
 button{cursor:pointer}
 .topbar{
@@ -41,6 +44,7 @@ button{cursor:pointer}
  justify-content:space-between;
  gap:12px;
  border-bottom:3px solid var(--gold);
+ flex-wrap:wrap;
 }
 .logo{
  display:flex;
@@ -64,12 +68,40 @@ button{cursor:pointer}
  letter-spacing:2px;
  margin-top:3px;
 }
+.top-actions{
+ display:flex;
+ align-items:center;
+ gap:14px;
+ flex-wrap:wrap;
+}
 .top-link{
  color:#f5d78d;
  text-decoration:none;
  font-size:13px;
  font-weight:bold;
 }
+.account-box{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+}
+.account-name{
+ color:var(--gold);
+ font-size:12px;
+ font-weight:bold;
+}
+.logout-btn{
+ background:#332b20;
+ border:1px solid #a87942;
+ color:#ffe1a1;
+ padding:9px 13px;
+ border-radius:8px;
+ font-size:12px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.logout-btn:hover{background:#594525}
 .hero{
  background:linear-gradient(120deg,#071a30,#123d68);
  color:white;
@@ -380,6 +412,43 @@ footer{
 footer strong{color:var(--gold);letter-spacing:2px}
 footer a{color:#f1cf81;text-decoration:none}
 .hidden{display:none!important}
+
+/* LOGIN VERIFICATION */
+.auth-gate{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:99999;
+ background:#071a30;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+}
+.auth-gate-card{
+ max-width:430px;
+ width:100%;
+ background:#0c2746;
+ border:1px solid #45617f;
+ border-radius:17px;
+ padding:30px 22px;
+ text-align:center;
+ color:white;
+ box-shadow:0 15px 50px #0008;
+}
+.auth-gate-card .auth-icon{font-size:43px}
+.auth-gate-card h2{color:var(--gold);margin:15px 0}
+.auth-gate-card p{color:#d6e2f0;line-height:1.8;font-size:13px}
+.auth-gate-card button{
+ margin-top:12px;
+ padding:13px 22px;
+ background:linear-gradient(135deg,#f2cf7c,#d6a744);
+ color:#102037;
+ border:0;
+ border-radius:9px;
+ font-weight:bold;
+ cursor:pointer;
+}
+
 @media(max-width:800px){
  .layout{grid-template-columns:1fr}
  .preview-card{position:static}
@@ -395,10 +464,13 @@ footer a{color:#f1cf81;text-decoration:none}
  .card{padding:16px}
  .grid2{grid-template-columns:1fr}
  .preview-area{min-height:260px}
+ .top-actions{gap:8px}
+ .account-box{gap:7px}
 }
 </style>
 </head>
-<body>
+
+<body class="auth-check">
 
 <div class="topbar">
  <div class="logo">
@@ -408,7 +480,23 @@ footer a{color:#f1cf81;text-decoration:none}
    <small>CREATE • DESIGN • SHARE</small>
   </div>
  </div>
- <a class="top-link" href="index.html">← QR Studio Home</a>
+
+ <div class="top-actions">
+  <a class="top-link" href="index.html">← QR Studio Home</a>
+  <div class="account-box" id="accountArea"></div>
+ </div>
+</div>
+
+<!-- LOGIN ERROR SCREEN -->
+<div class="auth-gate" id="authGate">
+ <div class="auth-gate-card">
+  <div class="auth-icon">🔐</div>
+  <h2>লগইন যাচাই করা যায়নি</h2>
+  <p id="authErrorMessage">
+   আপনার লগইন যাচাই করা সম্ভব হয়নি। আবার লগইন করুন।
+  </p>
+  <button type="button" id="loginAgainBtn">লগইন পেজে যান</button>
+ </div>
 </div>
 
 <section class="hero">
@@ -584,6 +672,7 @@ var mode = "local";
 var selectedFile = null;
 var currentLink = "";
 var qrGenerated = false;
+var localObjectURL = null;
 
 function switchMode(next){
  mode = next;
@@ -601,6 +690,13 @@ document.getElementById("wordFile").addEventListener("change",function(){
  var file = this.files && this.files[0];
  selectedFile = null;
  resetPreview();
+
+ if(localObjectURL){
+  URL.revokeObjectURL(localObjectURL);
+  localObjectURL = null;
+ }
+
+ document.getElementById("fileInfo").style.display = "none";
 
  if(!file) return;
 
@@ -669,8 +765,14 @@ function generateQR(){
    return;
   }
 
+  if(localObjectURL){
+   URL.revokeObjectURL(localObjectURL);
+   localObjectURL = null;
+  }
+
   try{
-   currentLink = URL.createObjectURL(selectedFile);
+   localObjectURL = URL.createObjectURL(selectedFile);
+   currentLink = localObjectURL;
   }catch(e){
    alert("এই ব্রাউজারে Local File QR তৈরি করা যাচ্ছে না।");
    return;
@@ -685,12 +787,13 @@ function generateQR(){
    return;
   }
 
-  if(!/^https?:\/\//i.test(url)){
+  if(!/^https?:\/\/\S+$/i.test(url)){
    alert("সঠিক http:// অথবা https:// URL দিন।");
    return;
   }
 
   var path = url.split("?")[0].split("#")[0].toLowerCase();
+
   if(path.slice(-4) !== ".doc" && path.slice(-5) !== ".docx"){
    alert("সরাসরি .doc অথবা .docx ফাইলের URL দিন।");
    return;
@@ -703,6 +806,11 @@ function generateQR(){
  var size = parseInt(document.getElementById("size").value,10);
  var dark = document.getElementById("dark").value;
  var light = document.getElementById("light").value;
+
+ if(dark.toLowerCase() === light.toLowerCase()){
+  alert("QR Color এবং Background Color আলাদা করুন।");
+  return;
+ }
 
  var box = document.getElementById("qrcode");
  box.innerHTML = "";
@@ -820,12 +928,137 @@ function resetPreview(){
 
 function clearAll(){
  selectedFile = null;
+
+ if(localObjectURL){
+  URL.revokeObjectURL(localObjectURL);
+  localObjectURL = null;
+ }
+
  document.getElementById("wordFile").value = "";
  document.getElementById("wordUrl").value = "";
  document.getElementById("caption").value = "";
  document.getElementById("fileInfo").style.display = "none";
+
  resetPreview();
 }
+
+window.addEventListener("beforeunload",function(){
+ if(localObjectURL){
+  URL.revokeObjectURL(localObjectURL);
+ }
+});
 </script>
+
+<!-- LOGIN AND LOGOUT SYSTEM -->
+<script>
+(function(){
+
+ "use strict";
+
+ var API_BASE="https://rifat-ai-photo-editor.rifatahmedbogra.workers.dev";
+ var TOKEN_KEY="rifat_ai_token";
+ var USER_KEY="rifat_ai_user";
+
+ var token=localStorage.getItem(TOKEN_KEY);
+
+ var accountArea=document.getElementById("accountArea");
+ var authGate=document.getElementById("authGate");
+ var authErrorMessage=document.getElementById("authErrorMessage");
+
+ function clearLogin(){
+  localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(USER_KEY);
+ }
+
+ function showGate(message){
+  document.body.classList.remove("auth-check");
+  authErrorMessage.textContent=message;
+  authGate.style.display="flex";
+ }
+
+ function logout(){
+
+  var currentToken=localStorage.getItem(TOKEN_KEY);
+  var button=document.getElementById("logoutBtn");
+
+  if(button){
+   button.disabled=true;
+   button.textContent="অপেক্ষা করুন...";
+  }
+
+  if(!currentToken){
+   clearLogin();
+   location.replace("login.html");
+   return;
+  }
+
+  fetch(API_BASE+"/api/logout",{
+   method:"POST",
+   headers:{
+    "Authorization":"Bearer "+currentToken
+   }
+  })
+  .catch(function(){})
+  .finally(function(){
+   clearLogin();
+   location.replace("login.html");
+  });
+ }
+
+ document.getElementById("loginAgainBtn").addEventListener("click",function(){
+  location.replace("login.html");
+ });
+
+ if(!token){
+  location.replace("login.html");
+  return;
+ }
+
+ fetch(API_BASE+"/api/me",{
+  method:"GET",
+  headers:{
+   "Authorization":"Bearer "+token
+  }
+ })
+ .then(async function(response){
+
+  var data=await response.json().catch(function(){
+   return {};
+  });
+
+  if(response.status===401 || response.status===403){
+   clearLogin();
+   location.replace("login.html");
+   return;
+  }
+
+  if(!response.ok || !data.success || !data.user){
+   throw new Error(data.message || "লগইন যাচাই করা যায়নি।");
+  }
+
+  var name=data.user.name || "সদস্য";
+
+  accountArea.innerHTML=
+   '<span class="account-name">স্বাগতম, '+
+   escapeHTML(name)+
+   '</span>'+
+   '<button type="button" class="logout-btn" id="logoutBtn">লগ আউট</button>';
+
+  document.getElementById("logoutBtn").addEventListener("click",logout);
+
+  document.body.classList.remove("auth-check");
+
+ })
+ .catch(function(){
+
+  showGate(
+   "সার্ভারের সঙ্গে সংযোগ করা যায়নি অথবা লগইন যাচাই ব্যর্থ হয়েছে। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।"
+  );
+
+ });
+
+})();
+</script>
+
 </body>
 </html>
