@@ -1,212 +1,396 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Rifora Studio - Learn, create and grow with creative tools, professional photo editing and QR & Barcode services.">
-<meta name="theme-color" content="#111b3d">
-<title>Rifora Studio | Learn • Create • Grow</title>
+
+<title>Rifora Studio | Creative Tools & Learning Platform</title>
+
+<meta name="description" content="Rifora Studio - একটি স্বাধীন Creative Platform। Photo Editing, QR Code, Barcode এবং ডিজাইন শেখার জন্য আমাদের নিজস্ব ডিজিটাল টুলস ব্যবহার করুন।">
+
+<meta name="theme-color" content="#101b3c">
 
 <style>
+:root {
+    --navy: #101b3c;
+    --blue: #2455a4;
+    --gold: #f2c45c;
+    --light: #f4f6fc;
+    --text: #17243b;
+    --muted: #68758b;
+    --white: #ffffff;
+    --border: #e5eaf3;
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f4f6fb;
-    color: #17243b;
+html {
+    scroll-behavior: smooth;
 }
 
+body {
+    font-family: Arial, sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* HEADER */
+
 header {
-    background: linear-gradient(120deg, #111b3d, #4936a5);
-    color: white;
-    padding: 24px 7%;
+    background: linear-gradient(130deg, #101b3c, #263c78, #4936a5);
+    color: var(--white);
 }
 
 nav {
+    max-width: 1200px;
+    margin: auto;
+    padding: 22px 25px;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 18px;
 }
 
 .logo {
     font-size: 27px;
     font-weight: bold;
+    letter-spacing: .3px;
 }
 
 .logo span {
-    color: #f6c85f;
+    color: var(--gold);
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
 }
 
 .nav-links a {
     color: white;
-    text-decoration: none;
-    margin-left: 20px;
     font-size: 14px;
+    transition: .2s;
 }
 
 .nav-links a:hover {
-    color: #f6c85f;
+    color: var(--gold);
 }
 
+/* HERO */
+
 .hero {
-    max-width: 850px;
-    margin: 75px auto;
+    max-width: 950px;
+    margin: auto;
+    padding: 85px 22px 100px;
     text-align: center;
-    padding: 20px;
+}
+
+.hero-label {
+    display: inline-block;
+    padding: 7px 16px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 30px;
+    color: var(--gold);
+    font-size: 13px;
+    margin-bottom: 22px;
 }
 
 .hero h1 {
-    font-size: 43px;
-    margin-bottom: 18px;
+    font-size: 46px;
+    line-height: 1.3;
+    margin-bottom: 20px;
 }
 
 .hero h1 span {
-    color: #f3b93f;
+    color: var(--gold);
 }
 
 .hero p {
-    font-size: 17px;
-    line-height: 1.8;
-    color: #e1e5ff;
+    max-width: 750px;
+    margin: auto;
+    color: #e2e8ff;
+    font-size: 16px;
+    line-height: 1.9;
 }
 
-.hero-button {
+.hero-actions {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.btn {
     display: inline-block;
-    margin-top: 28px;
-    padding: 14px 28px;
-    background: #f3bd4e;
-    color: #17243b;
-    text-decoration: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-size: 14px;
     font-weight: bold;
-    border-radius: 9px;
+    transition: .2s;
 }
 
-.hero-button:hover {
-    background: #ffcf69;
+.btn-primary {
+    background: var(--gold);
+    color: var(--navy);
 }
+
+.btn-primary:hover {
+    background: #ffda83;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border: 1px solid rgba(255,255,255,.6);
+    color: white;
+}
+
+.btn-outline:hover {
+    background: rgba(255,255,255,.12);
+}
+
+/* MAIN */
 
 main {
-    max-width: 1150px;
-    margin: 45px auto;
-    padding: 0 20px;
+    max-width: 1200px;
+    margin: auto;
+    padding: 65px 22px;
 }
 
 .section-title {
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 35px;
 }
 
 .section-title h2 {
-    font-size: 29px;
-    margin-bottom: 10px;
+    font-size: 30px;
+    margin-bottom: 8px;
+    color: var(--navy);
 }
 
 .section-title p {
-    color: #68758b;
+    color: var(--muted);
+    font-size: 14px;
 }
+
+/* TOOL CARDS */
 
 .tools-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+    gap: 22px;
 }
 
 .tool-card {
     background: white;
+    padding: 28px 23px;
+    border: 1px solid var(--border);
     border-radius: 15px;
-    padding: 27px 22px;
-    box-shadow: 0 5px 20px rgba(20,30,60,0.06);
-    border: 1px solid #e9edf5;
-    transition: 0.2s;
+    box-shadow: 0 5px 20px rgba(20,30,60,.045);
+    transition: .25s;
+    position: relative;
 }
 
 .tool-card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(20,30,60,0.12);
+    box-shadow: 0 12px 28px rgba(20,30,60,.10);
 }
 
 .tool-icon {
-    font-size: 38px;
-    margin-bottom: 17px;
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf2ff;
+    border-radius: 14px;
+    font-size: 29px;
+    margin-bottom: 18px;
 }
 
 .tool-card h3 {
-    margin-bottom: 12px;
-    font-size: 20px;
+    color: var(--navy);
+    font-size: 19px;
+    margin-bottom: 10px;
 }
 
 .tool-card p {
-    color: #68758b;
+    color: var(--muted);
     font-size: 14px;
-    line-height: 1.7;
+    line-height: 1.8;
 }
 
-.tool-card a {
+.tool-link {
     display: inline-block;
-    margin-top: 18px;
-    color: #4936a5;
-    text-decoration: none;
-    font-weight: bold;
+    margin-top: 17px;
+    color: var(--blue);
     font-size: 14px;
+    font-weight: bold;
 }
 
-.tool-card a:hover {
-    color: #1769aa;
+.tool-link:hover {
+    color: #102e69;
 }
+
+.status {
+    display: inline-block;
+    margin-bottom: 13px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.available {
+    background: #e5f7eb;
+    color: #18743a;
+}
+
+.coming {
+    background: #fff4d9;
+    color: #93620b;
+}
+
+/* LEARNING SECTION */
 
 .learning {
     margin-top: 65px;
-    padding: 40px 25px;
+    padding: 48px 25px;
+    background: linear-gradient(120deg, #ffffff, #edf2ff);
+    border: 1px solid var(--border);
+    border-radius: 18px;
     text-align: center;
-    background: white;
-    border-radius: 17px;
 }
 
 .learning h2 {
-    margin-bottom: 15px;
+    font-size: 28px;
+    color: var(--navy);
+    margin-bottom: 14px;
 }
 
 .learning p {
-    color: #68758b;
-    line-height: 1.8;
+    max-width: 760px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
 }
+
+/* VALUES */
+
+.values {
+    margin-top: 55px;
+}
+
+.values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 17px;
+}
+
+.value-item {
+    background: white;
+    padding: 22px;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.value-item h3 {
+    color: var(--navy);
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.value-item p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* FOOTER */
 
 footer {
-    margin-top: 70px;
-    padding: 30px 15px;
-    text-align: center;
-    background: #111b3d;
+    background: var(--navy);
     color: white;
+    padding: 42px 20px 25px;
+    text-align: center;
 }
 
-footer .logo span {
-    color: #f6c85f;
+footer .logo {
+    margin-bottom: 12px;
 }
 
 footer p {
+    color: #cbd4e9;
     font-size: 13px;
-    color: #cbd2e8;
-    line-height: 1.8;
+    line-height: 1.9;
 }
 
-@media(max-width:600px) {
+.footer-links {
+    margin: 18px 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-links a {
+    color: #e3e9fa;
+    font-size: 13px;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.copyright {
+    border-top: 1px solid rgba(255,255,255,.15);
+    margin-top: 22px;
+    padding-top: 18px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 650px) {
+    nav {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 15px;
+    }
+
     .hero {
-        margin: 45px auto;
+        padding: 55px 18px 70px;
     }
 
     .hero h1 {
         font-size: 32px;
     }
 
-    .nav-links a {
-        margin-left: 0;
-        margin-right: 12px;
+    .hero p {
+        font-size: 14px;
+    }
+
+    .section-title h2 {
+        font-size: 25px;
+    }
+
+    main {
+        padding: 45px 16px;
     }
 }
 </style>
@@ -214,161 +398,379 @@ footer p {
 
 <body>
 
-<header>
+<header id="home">
+
     <nav>
-        <div class="logo">Rifora <span>Studio</span></div>
+        <div class="logo">
+            Rifora <span>Studio</span>
+        </div>
 
         <div class="nav-links">
-            <a href="#home">Home</a>
-            <a href="#tools">Creative Tools</a>
-            <a href="#learn">Learn</a>
+            <a href="#home">হোম</a>
+            <a href="#tools">টুলস</a>
+            <a href="#learn">শিখুন</a>
+            <a href="#about">আমাদের সম্পর্কে</a>
         </div>
     </nav>
 
-    <section class="hero" id="home">
-        <h1>Welcome to <span>Rifora Studio</span></h1>
+    <section class="hero">
+
+        <div class="hero-label">
+            Independent Creative Software Platform
+        </div>
+
+        <h1>
+            Welcome to <span>Rifora Studio</span>
+        </h1>
 
         <p>
-            Your Creative Learning & Design Platform.
-            Learn Graphic Design, Edit Photos, Create Logos,
-            Generate QR Codes and Barcodes.
+            আপনার সৃজনশীল কাজ, ডিজিটাল ডিজাইন এবং দক্ষতা
+            উন্নয়নের একটি নিজস্ব প্ল্যাটফর্ম।
+
+            <br>
+
+            A creative platform to learn new skills,
+            edit photos, create QR codes and explore
+            digital design tools.
         </p>
 
-        <a class="hero-button" href="#tools">
-            Explore Creative Tools
-        </a>
+        <div class="hero-actions">
+
+            <a class="btn btn-primary" href="#tools">
+                Explore Creative Tools →
+            </a>
+
+            <a class="btn btn-outline" href="#learn">
+                Start Learning
+            </a>
+
+        </div>
+
     </section>
+
 </header>
 
+
 <main>
+
+    <!-- CREATIVE TOOLS -->
 
     <section id="tools">
 
         <div class="section-title">
-            <h2>Explore Creative Tools</h2>
-            <p>Learn new skills and create your own designs.</p>
+            <h2>Creative Tools & Services</h2>
+
+            <p>
+                প্রয়োজনীয় ডিজিটাল টুলস এক জায়গায়।
+                Explore useful tools for your creative work.
+            </p>
         </div>
+
 
         <div class="tools-grid">
 
             <!-- PHOTO EDITOR -->
-            <div class="tool-card">
+
+            <article class="tool-card">
+
                 <div class="tool-icon">📸</div>
+
+                <span class="status available">
+                    Available Now
+                </span>
+
                 <h3>Professional Photo Editor</h3>
+
                 <p>
-                    Edit photos, crop images, adjust colors,
-                    work with layers and create beautiful designs.
+                    ছবি এডিট, Crop, Color Adjustment এবং
+                    সৃজনশীল ডিজাইনের কাজ করুন।
+                    Edit and improve your images.
                 </p>
-                <a href="photo-editor.html">
+
+                <a class="tool-link" href="photo-editor.html">
                     Open Photo Editor →
                 </a>
-            </div>
 
-            <!-- OLD QR AND BARCODE STUDIO -->
-            <div class="tool-card">
-                <div class="tool-icon">▦</div>
-                <h3>QR & Barcode Studio</h3>
+            </article>
+
+
+            <!-- QR STUDIO -->
+
+            <article class="tool-card">
+
+                <div class="tool-icon">📱</div>
+
+                <span class="status available">
+                    Available Now
+                </span>
+
+                <h3>Rifora QR Studio</h3>
+
                 <p>
-                    Generate QR codes and barcodes.
-                    Scan codes using your camera or image files.
+                    Text, Link, PDF এবং সমর্থিত ডকুমেন্টের
+                    জন্য QR Code তৈরি করুন।
+                    Create customized QR codes.
                 </p>
-                <a href="qr-barcode-studio.html">
+
+                <a class="tool-link"
+                   href="https://rifatahmedbogra-png.github.io/rifora-studio/qr-studio/">
+                    Open QR Studio →
+                </a>
+
+            </article>
+
+
+            <!-- BARCODE -->
+
+            <article class="tool-card">
+
+                <div class="tool-icon">▥</div>
+
+                <span class="status available">
+                    Available Now
+                </span>
+
+                <h3>QR & Barcode Studio</h3>
+
+                <p>
+                    QR Code ও Barcode তৈরি এবং
+                    স্ক্যান করার সুবিধা।
+                    Generate and scan supported codes.
+                </p>
+
+                <a class="tool-link" href="qr-barcode-studio.html">
                     Open QR & Barcode Studio →
                 </a>
-            </div>
 
-            <!-- NEW RIFORA QR STUDIO -->
-            <div class="tool-card">
-                <div class="tool-icon">📱</div>
-                <h3>Rifora QR Studio</h3>
-                <p>
-                    Create professional QR codes for links,
-                    text, PDF, Word documents and images.
-                    Access your QR creation tools in one place.
-                </p>
-                <a href="https://rifatahmedbogra-png.github.io/rifora-studio/qr-studio/">
-                    Open Rifora QR Studio →
-                </a>
-            </div>
+            </article>
+
 
             <!-- VIDEO EDITING -->
-            <div class="tool-card">
+
+            <article class="tool-card">
+
                 <div class="tool-icon">🎬</div>
+
+                <span class="status coming">
+                    Coming Soon
+                </span>
+
                 <h3>Video Editing</h3>
+
                 <p>
-                    Learn video cutting, trimming, text,
-                    audio and transitions.
+                    Video Cutting, Trimming, Text,
+                    Audio এবং Transitions সম্পর্কে শিখুন।
                 </p>
-                <a href="#learn">Explore Video Editing →</a>
-            </div>
+
+                <a class="tool-link" href="#learn">
+                    Explore Learning →
+                </a>
+
+            </article>
+
 
             <!-- LOGO DESIGN -->
-            <div class="tool-card">
+
+            <article class="tool-card">
+
                 <div class="tool-icon">🎨</div>
+
+                <span class="status coming">
+                    Coming Soon
+                </span>
+
                 <h3>Logo Design</h3>
+
                 <p>
-                    Create original logos using text,
-                    shapes, colors and creative ideas.
+                    Text, Shapes এবং Colors ব্যবহার করে
+                    নিজস্ব Logo Design শিখুন।
                 </p>
-                <a href="#learn">Explore Logo Design →</a>
-            </div>
+
+                <a class="tool-link" href="#learn">
+                    Explore Learning →
+                </a>
+
+            </article>
+
 
             <!-- GRAPHIC DESIGN -->
-            <div class="tool-card">
+
+            <article class="tool-card">
+
                 <div class="tool-icon">🖌️</div>
+
+                <span class="status coming">
+                    Coming Soon
+                </span>
+
                 <h3>Graphic Design</h3>
+
                 <p>
-                    Create posters, banners, social media
-                    posts and thumbnails.
+                    Poster, Banner, Social Media Post
+                    এবং Thumbnail তৈরির দক্ষতা অর্জন করুন।
                 </p>
-                <a href="#learn">Explore Graphic Design →</a>
-            </div>
+
+                <a class="tool-link" href="#learn">
+                    Explore Learning →
+                </a>
+
+            </article>
+
 
             <!-- LEARN DESIGN -->
-            <div class="tool-card">
-                <div class="tool-icon">📚</div>
-                <h3>Learn Design</h3>
-                <p>
-                    Start learning from beginner lessons
-                    and practical exercises.
-                </p>
-                <a href="#learn">Start Learning →</a>
-            </div>
 
-            <!-- MY PROJECTS -->
-            <div class="tool-card">
-                <div class="tool-icon">💼</div>
-                <h3>My Projects</h3>
+            <article class="tool-card">
+
+                <div class="tool-icon">📚</div>
+
+                <span class="status available">
+                    Learning Section
+                </span>
+
+                <h3>Learn Creative Design</h3>
+
                 <p>
-                    Your future workspace for saving
-                    and managing your designs.
+                    নতুনদের জন্য ডিজাইন শেখার ধারণা,
+                    অনুশীলন এবং প্রয়োজনীয় নির্দেশনা।
                 </p>
-                <a href="#learn">Explore Projects →</a>
-            </div>
+
+                <a class="tool-link" href="#learn">
+                    Start Learning →
+                </a>
+
+            </article>
+
+
+            <!-- PROJECTS -->
+
+            <article class="tool-card">
+
+                <div class="tool-icon">💼</div>
+
+                <span class="status coming">
+                    Coming Soon
+                </span>
+
+                <h3>My Projects</h3>
+
+                <p>
+                    ভবিষ্যতে নিজের ডিজাইন ও কাজ
+                    সংরক্ষণ এবং পরিচালনার workspace।
+                </p>
+
+                <a class="tool-link" href="#learn">
+                    Learn More →
+                </a>
+
+            </article>
 
         </div>
+
     </section>
 
+
+    <!-- LEARNING -->
+
     <section class="learning" id="learn">
+
         <h2>Learn • Create • Grow</h2>
 
         <p>
-            Start with simple creative projects.
-            Practice every day, improve your skills
-            and build your own design portfolio.
+            ছোট ছোট কাজের মাধ্যমে নতুন দক্ষতা অর্জন করুন।
+            নিয়মিত অনুশীলন করুন এবং নিজের সৃজনশীলতা
+            বিকশিত করুন।
+
+            <br>
+
+            Start with simple projects, practice regularly
+            and build your own creative portfolio.
         </p>
+
+    </section>
+
+
+    <!-- ABOUT -->
+
+    <section class="values" id="about">
+
+        <div class="section-title">
+
+            <h2>Our Vision</h2>
+
+            <p>
+                Rifora Studio-এর লক্ষ্য ও কাজের নীতিমালা।
+            </p>
+
+        </div>
+
+
+        <div class="values-grid">
+
+            <div class="value-item">
+                <h3>Learn</h3>
+                <p>
+                    সহজভাবে নতুন দক্ষতা শেখার সুযোগ তৈরি।
+                </p>
+            </div>
+
+            <div class="value-item">
+                <h3>Create</h3>
+                <p>
+                    নিজস্ব আইডিয়া দিয়ে মৌলিক কাজ তৈরি।
+                </p>
+            </div>
+
+            <div class="value-item">
+                <h3>Improve</h3>
+                <p>
+                    অনুশীলনের মাধ্যমে দক্ষতা বাড়ানো।
+                </p>
+            </div>
+
+            <div class="value-item">
+                <h3>Grow</h3>
+                <p>
+                    সৃজনশীল কাজের মাধ্যমে সামনে এগিয়ে যাওয়া।
+                </p>
+            </div>
+
+        </div>
+
     </section>
 
 </main>
 
+
 <footer>
-    <div class="logo">Rifora <span>Studio</span></div>
+
+    <div class="logo">
+        Rifora <span>Studio</span>
+    </div>
 
     <p>
-        Learn • Create • Grow<br>
-        Independent Creative Software Project<br>
-        © 2026 Rifora Studio. All Rights Reserved.
+        Learn • Create • Grow
+
+        <br>
+
+        একটি স্বাধীন Creative Software Project।
+        An Independent Creative Software Project.
     </p>
+
+    <div class="footer-links">
+
+        <a href="#home">Home</a>
+        <a href="#tools">Creative Tools</a>
+        <a href="#learn">Learning</a>
+        <a href="#about">About</a>
+
+    </div>
+
+    <p class="copyright">
+        © 2026 Rifora Studio. All Rights Reserved.
+        <br>
+        Built for Learning, Creativity and Digital Skills.
+    </p>
+
 </footer>
 
 </body>
