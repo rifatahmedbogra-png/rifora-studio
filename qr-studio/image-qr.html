@@ -3,539 +3,924 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
 
-<title>Image QR Studio | Rifora Studio</title>
-<meta name="description" content="ছবি আপলোড করে স্থায়ী Image QR Code তৈরি করুন - Rifora Studio">
+<title>Image QR Studio Pro | Rifora Studio</title>
+<meta name="description" content="Upload images and create shareable image QR codes with Rifora Studio.">
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <style>
 :root{
-  --navy:#101d35;
-  --blue:#1769aa;
-  --gold:#d6a843;
-  --bg:#f3f6fb;
-  --white:#fff;
-  --text:#243247;
-  --muted:#68778d;
-  --border:#dce4ef;
+ --bg:#071426;--panel:#10243d;--panel2:#172f4c;
+ --gold:#e9bd62;--blue:#3189d5;--white:#f4f7fc;
+ --muted:#a9bad0;--border:#294461;
+ --green:#42c994;--red:#ff7777;
 }
 *{box-sizing:border-box}
 body{
-  margin:0;
-  font-family:Arial,"Noto Sans Bengali",sans-serif;
-  background:var(--bg);
-  color:var(--text);
+ margin:0;background:var(--bg);color:var(--white);
+ font-family:Arial,"Noto Sans Bengali",sans-serif
 }
-header{
-  background:linear-gradient(135deg,#101d35,#174d7c);
-  color:white;
-  text-align:center;
-  padding:24px 15px;
-  border-bottom:4px solid var(--gold);
+body.auth-check{visibility:hidden}
+button,input,select{font:inherit}
+a{color:var(--gold);text-decoration:none}
+
+.topbar{
+ background:#091a30;border-bottom:1px solid var(--border);
+ padding:14px 5%;display:flex;justify-content:space-between;
+ align-items:center;gap:12px;flex-wrap:wrap
 }
-header h1{margin:0 0 8px;font-size:25px}
-header p{margin:0;color:#e1eaf5;font-size:14px}
-.container{width:min(920px,94%);margin:28px auto}
+.brand{font-size:21px;font-weight:800;color:var(--gold)}
+.brand span{color:white}
+.nav,.account-box{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.nav a{font-size:13px;color:#d4dfed}
+.account-name{color:var(--gold);font-size:13px;font-weight:bold}
+.logout-btn{
+ border:1px solid #a87942;background:#332b20;color:#ffe1a1;
+ padding:9px 14px;border-radius:8px;cursor:pointer;
+ font-weight:bold;font-size:12px
+}
+
+.hero{
+ padding:42px 15px;text-align:center;
+ background:radial-gradient(ellipse at top,#1a4165,#071426 72%);
+ border-bottom:1px solid var(--border)
+}
+.tag{
+ display:inline-block;padding:7px 15px;border:1px solid #9c793c;
+ border-radius:30px;color:var(--gold);font-size:12px;letter-spacing:1px
+}
+.hero h1{font-size:clamp(27px,5vw,42px);margin:17px 0 10px}
+.hero h1 span{color:var(--gold)}
+.hero p{
+ color:#c0cede;line-height:1.8;max-width:700px;margin:auto
+}
+
+.container{max-width:1150px;margin:30px auto;padding:0 16px}
+.mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:22px}
+.mode-tab{
+ background:var(--panel);color:#dce8f6;border:1px solid var(--border);
+ border-radius:14px;padding:19px;text-align:left;cursor:pointer
+}
+.mode-tab strong{display:block;font-size:16px;margin-bottom:7px}
+.mode-tab small{color:var(--muted);line-height:1.6}
+.mode-tab.active{
+ border:1px solid var(--gold);
+ background:linear-gradient(145deg,#193c5d,#10243d)
+}
+.mode-tab .symbol{font-size:25px;display:block;margin-bottom:10px}
+
+.layout{
+ display:grid;grid-template-columns:1.1fr .9fr;
+ gap:22px;align-items:start
+}
 .card{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:15px;
-  padding:23px;
-  margin-bottom:20px;
-  box-shadow:0 5px 18px rgba(20,40,70,.06);
+ background:linear-gradient(145deg,#122943,#0e2138);
+ border:1px solid var(--border);border-radius:17px;padding:22px;
+ box-shadow:0 12px 35px #0003;margin-bottom:20px
 }
-h2{margin:0 0 14px;color:var(--navy);font-size:20px}
-.info{
-  background:#edf5ff;
-  border-left:4px solid var(--blue);
-  padding:13px;
-  border-radius:7px;
-  line-height:1.7;
-  font-size:14px;
-  margin-bottom:18px;
+.card h2{color:var(--gold);font-size:20px;margin:0 0 18px}
+label{display:block;font-size:14px;font-weight:bold;margin:17px 0 8px}
+
+input[type="text"],input[type="url"],select{
+ width:100%;padding:13px;border:1px solid #395571;
+ border-radius:10px;background:#07182c;color:white;outline:none
 }
-.upload-area{
-  border:2px dashed #9db5d1;
-  background:#f8fbff;
-  border-radius:12px;
-  padding:25px 15px;
-  text-align:center;
+input:focus,select:focus{border-color:var(--gold)}
+input[type="file"]{
+ width:100%;padding:13px;background:#07182c;
+ border:1px dashed #6685a4;border-radius:10px;color:#dce8f6
 }
-.upload-area input{
-  display:block;
-  width:100%;
-  max-width:360px;
-  margin:15px auto 0;
+input[type="color"]{
+ width:100%;height:46px;padding:4px;background:#07182c;
+ border:1px solid #395571;border-radius:9px
 }
-.preview{
-  display:none;
-  max-width:220px;
-  max-height:220px;
-  object-fit:contain;
-  margin:18px auto 0;
-  border-radius:9px;
-  border:1px solid var(--border);
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.hint{font-size:12px;color:var(--muted);line-height:1.8;margin-top:8px}
+
+.dropzone{
+ border:2px dashed #456783;border-radius:14px;
+ padding:25px 15px;text-align:center;background:#0a1b30
 }
-.file-name{
-  margin-top:13px;
-  color:var(--blue);
-  font-weight:bold;
-  overflow-wrap:anywhere;
+.dropzone .icon{font-size:42px;margin-bottom:10px}
+.dropzone strong{display:block;margin-bottom:7px}
+.dropzone p{color:var(--muted);font-size:13px;line-height:1.7}
+
+.file-info{
+ display:none;margin-top:15px;padding:13px;background:#173651;
+ border-radius:10px;line-height:1.8;font-size:13px;overflow-wrap:anywhere
 }
-label{
-  display:block;
-  margin:17px 0 7px;
-  font-weight:bold;
-  font-size:14px;
+.file-info strong{color:var(--gold)}
+.image-preview{
+ display:none;width:100%;max-width:230px;max-height:230px;
+ object-fit:contain;margin:15px auto 0;border-radius:10px;
+ border:1px solid var(--border);background:#071426
 }
-input[type="text"]{
-  width:100%;
-  padding:12px;
-  border:1px solid var(--border);
-  border-radius:8px;
-  font-size:15px;
+
+.btn{
+ padding:13px 17px;border:0;border-radius:10px;
+ cursor:pointer;font-weight:bold;transition:.2s
 }
-button{
-  border:0;
-  border-radius:8px;
-  padding:12px 18px;
-  font-size:15px;
-  font-weight:bold;
-  cursor:pointer;
-  margin:8px 5px 0 0;
-}
-button:disabled{opacity:.55;cursor:not-allowed}
-.primary{background:var(--blue);color:white}
-.gold{background:var(--gold);color:#172033}
-.secondary{background:#e8eef6;color:var(--navy)}
+.btn:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.primary{background:linear-gradient(135deg,#f2cf7c,#d6a744);color:#102037}
+.secondary{background:#2475b7;color:white}
+.outline{background:transparent;border:1px solid #58718a;color:#e6edf7}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.actions button{flex:1;min-width:130px}
+
 .status{
-  display:none;
-  margin-top:15px;
-  padding:12px;
-  border-radius:8px;
-  line-height:1.6;
-  overflow-wrap:anywhere;
+ display:none;padding:12px 14px;margin-top:15px;border-radius:9px;
+ background:#1b3852;color:#e8d39f;font-size:13px;line-height:1.7;
+ overflow-wrap:anywhere
 }
-.status.success{display:block;background:#e9f8ef;color:#12683b}
-.status.error{display:block;background:#fff0ee;color:#a52b20}
-.status.info-status{display:block;background:#edf5ff;color:#174d7c}
-#qrSection{display:none;text-align:center}
+.status.success{display:block;border-left:4px solid var(--green)}
+.status.error{display:block;border-left:4px solid var(--red)}
+.status.info{display:block;border-left:4px solid var(--gold)}
+
+.notice{
+ background:#342e22;border:1px solid #665431;color:#f1dca9;
+ padding:14px;border-radius:11px;font-size:13px;
+ line-height:1.8;margin-top:16px
+}
+
+.preview-card{position:sticky;top:15px}
+.preview{
+ min-height:330px;background:#f8f9fc;border-radius:14px;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;padding:20px;color:#10243d;overflow:hidden
+}
 #qrcode{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-  min-height:220px;
-  padding:15px;
-  margin:15px auto;
+ display:flex;justify-content:center;align-items:center;max-width:100%
 }
 #qrcode img,#qrcode canvas{max-width:100%;height:auto}
-.file-url{
-  background:#f4f7fb;
-  border:1px solid var(--border);
-  padding:12px;
-  border-radius:8px;
-  font-size:13px;
-  overflow-wrap:anywhere;
-  text-align:left;
+#qrCaption{
+ margin-top:13px;color:#10243d;font-size:15px;
+ font-weight:bold;text-align:center;overflow-wrap:anywhere
 }
-.note{color:var(--muted);font-size:13px;line-height:1.7}
-footer{text-align:center;padding:22px 12px;color:var(--muted);font-size:13px}
-@media(max-width:600px){
-  .card{padding:17px}
-  header h1{font-size:21px}
-  button{width:100%;margin:7px 0}
+.placeholder{text-align:center;color:#74849a;line-height:1.8}
+.placeholder .big{font-size:55px}
+
+.preview-buttons{
+ display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px
+}
+.preview-buttons button{width:100%}
+
+.feature{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #29425b}
+.feature:last-child{border:0}
+.feature-icon{
+ min-width:40px;height:40px;display:flex;align-items:center;
+ justify-content:center;background:#1b3b5b;border-radius:11px;font-size:19px
+}
+.feature p{margin:5px 0 0;color:var(--muted);font-size:13px;line-height:1.7}
+.feature strong{font-size:14px}
+.hidden{display:none!important}
+
+footer{
+ text-align:center;padding:28px 15px;border-top:1px solid var(--border);
+ color:#9dafc5;font-size:13px;line-height:2
+}
+footer strong{color:var(--gold)}
+
+.auth-gate{
+ display:none;position:fixed;inset:0;z-index:99999;
+ background:#071426;align-items:center;justify-content:center;padding:20px
+}
+.auth-gate-card{
+ max-width:430px;width:100%;background:#10243d;
+ border:1px solid #49617b;border-radius:18px;
+ padding:30px 22px;text-align:center;box-shadow:0 15px 50px #0008
+}
+.auth-gate-card .auth-icon{font-size:42px}
+.auth-gate-card h2{color:var(--gold);margin:15px 0}
+.auth-gate-card p{color:#c0cede;line-height:1.8;font-size:14px}
+.auth-gate-card button{
+ margin-top:12px;padding:13px 22px;
+ background:linear-gradient(135deg,#f2cf7c,#d6a744);
+ color:#102037;border:0;border-radius:9px;font-weight:bold;cursor:pointer
+}
+
+@media(max-width:800px){
+ .layout{grid-template-columns:1fr}
+ .preview-card{position:static}
+}
+@media(max-width:540px){
+ .mode-tabs{grid-template-columns:1fr}
+ .grid2{grid-template-columns:1fr}
+ .card{padding:17px}
+ .nav{display:none}
+ .preview{min-height:280px}
+ .actions button{min-width:100%}
+ .topbar{padding:13px 4%}
+ .account-box{gap:8px}
 }
 </style>
 </head>
 
-<body>
+<body class="auth-check">
 
-<header>
-  <h1>Rifora Studio – Image QR Studio</h1>
-  <p>Image QR Code Generator | ছবির QR কোড তৈরি করুন</p>
-</header>
+<nav class="topbar">
+ <div class="brand">RIFORA <span>STUDIO</span></div>
+ <div class="nav">
+  <a href="../index.html">Home</a>
+  <a href="index.html">QR Studio</a>
+ </div>
+ <div class="account-box" id="accountArea"></div>
+</nav>
+
+<div class="auth-gate" id="authGate">
+ <div class="auth-gate-card">
+  <div class="auth-icon">🔐</div>
+  <h2>সংযোগ যাচাই করা যায়নি</h2>
+  <p id="authErrorMessage">আপনার লগইন যাচাই করা সম্ভব হয়নি। আবার লগইন করুন।</p>
+  <button type="button" id="loginAgainBtn">লগইন পেজে যান</button>
+ </div>
+</div>
+
+<section class="hero">
+ <div class="tag">PROFESSIONAL IMAGE QR TOOL</div>
+ <h1>Image <span>QR Studio Pro</span></h1>
+ <p>
+  কম্পিউটার থেকে ছবি নির্বাচন করে অনলাইনে আপলোড করুন অথবা
+  আগে থেকে অনলাইনে থাকা ছবির লিংক দিয়ে QR Code তৈরি করুন।
+ </p>
+</section>
 
 <main class="container">
 
-<section class="card">
-  <h2>১. ছবি নির্বাচন করুন</h2>
+ <div class="mode-tabs">
+  <button class="mode-tab active" id="localTab" type="button" onclick="switchMode('local')">
+   <span class="symbol">💻</span>
+   <strong>Computer Image Mode</strong>
+   <small>কম্পিউটার থেকে JPG, PNG অথবা WEBP ছবি আপলোড করে QR তৈরি করুন।</small>
+  </button>
 
-  <div class="info">
-    আপনার JPG, JPEG, PNG অথবা WEBP ছবি নির্বাচন করুন।
-    ছবিটি সার্ভারে আপলোড হওয়ার পর স্থায়ী লিংক দিয়ে QR Code তৈরি হবে।
-  </div>
+  <button class="mode-tab" id="onlineTab" type="button" onclick="switchMode('online')">
+   <span class="symbol">☁️</span>
+   <strong>Online Image Link Mode</strong>
+   <small>আগে থেকে অনলাইনে থাকা ছবির শেয়ারযোগ্য লিংক দিয়ে QR তৈরি করুন।</small>
+  </button>
+ </div>
 
-  <div class="upload-area">
-    <strong>আপনার ছবি নির্বাচন করুন</strong>
-    <p class="note">Supported formats: JPG, JPEG, PNG, WEBP</p>
+ <div class="layout">
+  <div>
 
-    <input
-      type="file"
-      id="imageFile"
-      accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
-    >
+   <section class="card" id="localPanel">
+    <h2>🖼️ Select Image From Your Computer</h2>
 
-    <div class="file-name" id="fileName">
-      কোনো ছবি নির্বাচন করা হয়নি
+    <div class="dropzone">
+     <div class="icon">📷</div>
+     <strong>আপনার ছবি নির্বাচন করুন</strong>
+     <p>Supported: JPG, JPEG, PNG, WEBP</p>
+     <input type="file" id="imageFile"
+      accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
     </div>
 
-    <img id="imagePreview" class="preview" alt="Selected image preview">
+    <div class="file-info" id="fileInfo">
+     <strong>Selected Image Information</strong>
+     <div id="fileDetails"></div>
+     <img id="imagePreview" class="image-preview" alt="Selected image preview">
+    </div>
+
+    <div class="notice">
+     <strong>Cloud Image Upload:</strong>
+     Generate Image QR চাপলে ছবিটি সার্ভারের আপলোড সিস্টেমে পাঠানো হবে।
+     আপলোড সফল হলে সার্ভার থেকে পাওয়া শেয়ারযোগ্য লিংক দিয়ে QR তৈরি হবে।
+     <br><br>
+     <strong>গোপনীয়তা:</strong> ব্যক্তিগত বা সংবেদনশীল ছবি শেয়ার করার আগে সতর্ক থাকুন।
+    </div>
+
+    <div class="actions">
+     <button class="primary btn" id="uploadQRBtn" type="button" onclick="generateLocalQR()">
+      Upload Image & Generate QR
+     </button>
+     <button class="outline btn" type="button" onclick="clearLocal()">
+      Remove Image
+     </button>
+    </div>
+
+    <div id="localStatus" class="status"></div>
+   </section>
+
+   <section class="card hidden" id="onlinePanel">
+    <h2>☁️ Online Image Link</h2>
+
+    <label for="imageUrl">ছবির অনলাইন লিংক</label>
+    <input type="url" id="imageUrl" placeholder="https://example.com/image.jpg">
+
+    <p class="hint">
+     আগে থেকে অনলাইনে থাকা ছবির সরাসরি শেয়ারযোগ্য লিংক দিন।
+     অন্য ডিভাইস থেকেও লিংকটি খোলা যায় কি না পরীক্ষা করুন।
+     Private বা লগইন-নির্ভর লিংক অন্য ব্যবহারকারীর কাছে কাজ নাও করতে পারে।
+    </p>
+
+    <label for="onlineCaption">ছবির নাম / QR Caption</label>
+    <input type="text" id="onlineCaption" maxlength="70" placeholder="My Image">
+
+    <div class="actions">
+     <button class="primary btn" type="button" onclick="generateOnlineQR()">Generate Online QR</button>
+     <button class="outline btn" type="button" onclick="clearOnline()">Clear Link</button>
+    </div>
+
+    <div id="onlineStatus" class="status"></div>
+
+    <div class="notice">
+     <strong>Online Image Mode:</strong>
+     এখানে আগে থেকে অনলাইনে থাকা ছবির লিংক ব্যবহার করা যাবে।
+     সরাসরি কম্পিউটার থেকে ছবি আপলোড করতে Computer Image Mode ব্যবহার করুন।
+    </div>
+   </section>
+
+   <section class="card">
+    <h2>🎨 QR Design Settings</h2>
+
+    <label for="qrSize">QR Code Size</label>
+    <select id="qrSize">
+     <option value="180">Small - 180 px</option>
+     <option value="240" selected>Medium - 240 px</option>
+     <option value="300">Large - 300 px</option>
+     <option value="360">Extra Large - 360 px</option>
+     <option value="420">Print - 420 px</option>
+    </select>
+
+    <div class="grid2">
+     <div>
+      <label for="qrColor">QR Color</label>
+      <input type="color" id="qrColor" value="#071426">
+     </div>
+     <div>
+      <label for="bgColor">Background Color</label>
+      <input type="color" id="bgColor" value="#ffffff">
+     </div>
+    </div>
+
+    <label for="level">Error Correction</label>
+    <select id="level">
+     <option value="L">Low (L)</option>
+     <option value="M" selected>Medium (M)</option>
+     <option value="Q">Quartile (Q)</option>
+     <option value="H">High (H)</option>
+    </select>
+
+    <label for="caption">QR Caption (ঐচ্ছিক)</label>
+    <input type="text" id="caption" maxlength="70" placeholder="My Image">
+
+    <p class="hint">
+     রং ও সাইজ পরিবর্তন করলে QR স্বয়ংক্রিয়ভাবে নতুন ডিজাইনে তৈরি হবে।
+     ভালো স্ক্যানের জন্য QR গাঢ় এবং ব্যাকগ্রাউন্ড হালকা রাখুন।
+    </p>
+   </section>
+
+   <section class="card">
+    <h2>✨ Studio Features</h2>
+
+    <div class="feature">
+     <div class="feature-icon">💻</div>
+     <div><strong>Computer Image Upload</strong><p>কম্পিউটার থেকে JPG, PNG ও WEBP ছবি আপলোড।</p></div>
+    </div>
+
+    <div class="feature">
+     <div class="feature-icon">☁️</div>
+     <div><strong>Shareable Image QR</strong><p>সার্ভারের শেয়ারযোগ্য ছবির লিংক দিয়ে QR তৈরি।</p></div>
+    </div>
+
+    <div class="feature">
+     <div class="feature-icon">🎨</div>
+     <div><strong>Custom QR Design</strong><p>QR-এর রং, ব্যাকগ্রাউন্ড ও সাইজ পরিবর্তন।</p></div>
+    </div>
+
+    <div class="feature">
+     <div class="feature-icon">⬇️</div>
+     <div><strong>PNG Download</strong><p>QR Code PNG হিসেবে ডাউনলোড।</p></div>
+    </div>
+   </section>
+
   </div>
 
-  <label for="caption">QR কোডের ক্যাপশন (ঐচ্ছিক)</label>
-  <input type="text" id="caption" maxlength="80"
-    placeholder="যেমন: আমার ছবি">
+  <div>
+   <section class="card preview-card">
+    <h2>▦ QR Code Preview</h2>
 
-  <button class="primary" id="uploadBtn" type="button">
-    ছবি আপলোড করে QR তৈরি করুন
-  </button>
+    <div class="preview">
+     <div id="qrcode">
+      <div class="placeholder">
+       <div class="big">▦</div>
+       <strong>Your QR Code Will Appear Here</strong>
+       <br>ছবি নির্বাচন করে Generate চাপুন।
+      </div>
+     </div>
+     <div id="qrCaption"></div>
+    </div>
 
-  <div id="status" class="status"></div>
-</section>
+    <div class="preview-buttons">
+     <button class="primary btn" type="button" onclick="downloadQR()">⬇ Download PNG</button>
+     <button class="secondary btn" type="button" onclick="copyCurrentLink()">Copy Link</button>
+    </div>
 
-<section class="card" id="qrSection">
-  <h2>২. আপনার Image QR Code</h2>
+    <div id="previewStatus" class="status"></div>
 
-  <div id="qrcode"></div>
+    <div class="notice">
+     <strong>গুরুত্বপূর্ণ:</strong>
+     QR স্ক্যান করলে সংশ্লিষ্ট ছবির লিংক খোলা হবে।
+     ছবিটি সার্ভারে সংরক্ষিত এবং শেয়ার করার উপযোগী থাকতে হবে।
+    </div>
+   </section>
 
-  <div id="captionPreview"></div>
+   <section class="card">
+    <h2>📘 How to Use</h2>
 
-  <p class="note">
-    QR Code স্ক্যান করলে আপলোড করা ছবির লিংক খুলবে।
-  </p>
+    <div class="feature">
+     <div class="feature-icon">1</div>
+     <div><strong>Select Mode</strong><p>Computer অথবা Online Mode বেছে নিন।</p></div>
+    </div>
 
-  <h3 style="text-align:left;font-size:15px">ছবির লিংক</h3>
-  <div class="file-url" id="fileUrl"></div>
+    <div class="feature">
+     <div class="feature-icon">2</div>
+     <div><strong>Select Image / Enter Link</strong><p>ছবি নির্বাচন করুন অথবা অনলাইন লিংক দিন।</p></div>
+    </div>
 
-  <button class="gold" id="downloadBtn" type="button">
-    QR Code ডাউনলোড করুন
-  </button>
+    <div class="feature">
+     <div class="feature-icon">3</div>
+     <div><strong>Customize QR</strong><p>নিজের পছন্দমতো QR ডিজাইন করুন।</p></div>
+    </div>
 
-  <button class="secondary" id="copyBtn" type="button">
-    ছবির লিংক কপি করুন
-  </button>
-</section>
+    <div class="feature">
+     <div class="feature-icon">4</div>
+     <div><strong>Download QR</strong><p>PNG ডাউনলোড করে ব্যবহার করুন।</p></div>
+    </div>
+   </section>
+  </div>
+ </div>
 
-<section class="card">
-  <h2>গুরুত্বপূর্ণ নির্দেশনা</h2>
-  <ul class="note">
-    <li>ছবি আপলোডের জন্য ইন্টারনেট সংযোগ প্রয়োজন।</li>
-    <li>QR Code-এ ছবির সার্ভার লিংক সংরক্ষিত থাকবে।</li>
-    <li>ছবির লিংক কাজ করতে হলে সার্ভারে ছবিটি সংরক্ষিত থাকতে হবে।</li>
-    <li>ব্যক্তিগত বা সংবেদনশীল ছবি শেয়ার করার আগে সতর্ক থাকুন।</li>
-  </ul>
-</section>
-
+ <p style="text-align:center;margin:28px 0">
+  <a href="index.html">← Back to Rifora QR Studio</a>
+ </p>
 </main>
 
 <footer>
-  <strong>Rifora Studio</strong><br>
-  Learn • Create • Share • Make Things Easier
+ <strong>RIFORA STUDIO</strong><br>
+ Learn • Create • Design • Improve<br>
+ © 2026 Rifora Studio. All Rights Reserved.
 </footer>
 
 <script>
-(function(){
-
 "use strict";
 
-var API_BASE =
-  "https://rifat-ai-photo-editor.rifatahmedbogra.workers.dev";
+var API_BASE="https://rifat-ai-photo-editor.rifatahmedbogra.workers.dev";
+var TOKEN_KEY="rifat_ai_token";
+var USER_KEY="rifat_ai_user";
 
-var TOKEN_KEY = "rifat_ai_token";
+var currentLink="";
+var currentMode="local";
+var selectedFile=null;
+var previewObjectURL="";
+var uploadInProgress=false;
 
-var fileInput = document.getElementById("imageFile");
-var fileName = document.getElementById("fileName");
-var preview = document.getElementById("imagePreview");
-var uploadBtn = document.getElementById("uploadBtn");
-var statusBox = document.getElementById("status");
-var qrSection = document.getElementById("qrSection");
-var qrBox = document.getElementById("qrcode");
-var fileUrlBox = document.getElementById("fileUrl");
-var captionInput = document.getElementById("caption");
-
-var selectedFile = null;
-var uploadedImageURL = "";
-var previewObjectURL = "";
-
-function showStatus(message,type){
-  statusBox.className = "status " + type;
-  statusBox.textContent = message;
+function showStatus(id,message,type){
+ var el=document.getElementById(id);
+ el.className="status "+type;
+ el.textContent=message;
 }
 
-function getToken(){
-  return localStorage.getItem(TOKEN_KEY);
+function clearStatus(id){
+ var el=document.getElementById(id);
+ el.className="status";
+ el.textContent="";
 }
 
-function goToLogin(){
-  window.location.href = "login.html?next=image-qr.html";
+function resetQR(){
+ currentLink="";
+ document.getElementById("qrcode").innerHTML=
+ '<div class="placeholder"><div class="big">▦</div><strong>Your QR Code Will Appear Here</strong><br>ছবি নির্বাচন করে Generate চাপুন।</div>';
+ document.getElementById("qrCaption").textContent="";
+ clearStatus("previewStatus");
 }
 
-function validateLogin(){
-  if(!getToken()){
-    showStatus("এই সুবিধা ব্যবহার করতে প্রথমে লগইন করুন।","error");
-    setTimeout(goToLogin,1200);
-    return false;
-  }
+function switchMode(mode){
+ currentMode=mode;
+ document.getElementById("localPanel").classList.toggle("hidden",mode!=="local");
+ document.getElementById("onlinePanel").classList.toggle("hidden",mode!=="online");
+ document.getElementById("localTab").classList.toggle("active",mode==="local");
+ document.getElementById("onlineTab").classList.toggle("active",mode==="online");
+ resetQR();
+}
+
+function getLevel(){
+ var value=document.getElementById("level").value;
+ if(value==="L")return QRCode.CorrectLevel.L;
+ if(value==="Q")return QRCode.CorrectLevel.Q;
+ if(value==="H")return QRCode.CorrectLevel.H;
+ return QRCode.CorrectLevel.M;
+}
+
+function buildQR(url,caption){
+ if(typeof QRCode==="undefined"){
+  showStatus("previewStatus","QR লাইব্রেরি লোড হয়নি। ইন্টারনেট পরীক্ষা করুন।","error");
+  return false;
+ }
+
+ var color=document.getElementById("qrColor").value;
+ var background=document.getElementById("bgColor").value;
+ var size=parseInt(document.getElementById("qrSize").value,10);
+
+ if(color.toLowerCase()===background.toLowerCase()){
+  showStatus("previewStatus","QR এবং Background-এর রং আলাদা করুন।","error");
+  return false;
+ }
+
+ var box=document.getElementById("qrcode");
+ box.innerHTML="";
+
+ try{
+  new QRCode(box,{
+   text:url,
+   width:size,
+   height:size,
+   colorDark:color,
+   colorLight:background,
+   correctLevel:getLevel()
+  });
+
+  currentLink=url;
+  document.getElementById("qrCaption").textContent=caption;
+
+  showStatus("previewStatus","QR Code সফলভাবে তৈরি হয়েছে।","success");
   return true;
+ }catch(error){
+  currentLink="";
+  showStatus("previewStatus","QR তৈরি করা যায়নি। আবার চেষ্টা করুন।","error");
+  return false;
+ }
 }
+
+/* QR design settings */
+["qrSize","qrColor","bgColor","level"].forEach(function(id){
+ document.getElementById(id).addEventListener("change",function(){
+  if(currentLink){
+   var caption=currentMode==="online"
+    ?document.getElementById("onlineCaption").value.trim()
+    :document.getElementById("caption").value.trim();
+
+   buildQR(currentLink,caption);
+  }
+ });
+});
+
+document.getElementById("caption").addEventListener("input",function(){
+ if(currentLink && currentMode==="local"){
+  document.getElementById("qrCaption").textContent=this.value.trim();
+ }
+});
+
+document.getElementById("onlineCaption").addEventListener("input",function(){
+ if(currentLink && currentMode==="online"){
+  document.getElementById("qrCaption").textContent=this.value.trim();
+ }
+});
 
 function clearPreviewURL(){
-  if(previewObjectURL){
-    URL.revokeObjectURL(previewObjectURL);
-    previewObjectURL = "";
-  }
+ if(previewObjectURL){
+  URL.revokeObjectURL(previewObjectURL);
+  previewObjectURL="";
+ }
 }
 
-fileInput.addEventListener("change",function(){
+/* Select image */
+document.getElementById("imageFile").addEventListener("change",function(){
+ var file=this.files && this.files[0]?this.files[0]:null;
 
-  selectedFile = this.files && this.files[0]
-    ? this.files[0]
-    : null;
+ selectedFile=null;
+ resetQR();
+ clearStatus("localStatus");
+ clearPreviewURL();
 
-  uploadedImageURL = "";
-  qrSection.style.display = "none";
-  qrBox.innerHTML = "";
-  preview.style.display = "none";
-  clearPreviewURL();
+ var preview=document.getElementById("imagePreview");
+ preview.removeAttribute("src");
+ document.getElementById("fileInfo").style.display="none";
 
-  if(!selectedFile){
-    fileName.textContent = "কোনো ছবি নির্বাচন করা হয়নি";
-    return;
-  }
+ if(!file)return;
 
-  var allowedTypes = [
-    "image/jpeg",
-    "image/png",
-    "image/webp"
-  ];
+ var extension=file.name.split(".").pop().toLowerCase();
+ var allowed=["jpg","jpeg","png","webp"];
 
-  if(allowedTypes.indexOf(selectedFile.type) === -1){
-    selectedFile = null;
-    fileInput.value = "";
-    fileName.textContent = "সঠিক ছবি নির্বাচন করুন";
-    showStatus("শুধু JPG, JPEG, PNG অথবা WEBP ছবি গ্রহণযোগ্য।","error");
-    return;
-  }
+ if(allowed.indexOf(extension)===-1){
+  this.value="";
+  showStatus("localStatus","শুধু JPG, JPEG, PNG অথবা WEBP ছবি গ্রহণযোগ্য।","error");
+  return;
+ }
 
-  if(selectedFile.size > 10 * 1024 * 1024){
-    selectedFile = null;
-    fileInput.value = "";
-    fileName.textContent = "ছবির আকার ১০ MB-এর বেশি";
-    showStatus("ছবির আকার ১০ MB-এর মধ্যে রাখুন।","error");
-    return;
-  }
+ if(file.type && ["image/jpeg","image/png","image/webp"].indexOf(file.type)===-1){
+  this.value="";
+  showStatus("localStatus","ছবির ফাইল ফরম্যাট সঠিক নয়।","error");
+  return;
+ }
 
-  fileName.textContent = "নির্বাচিত ছবি: " + selectedFile.name;
+ if(file.size>10*1024*1024){
+  this.value="";
+  showStatus("localStatus","ছবির আকার ১০ MB-এর বেশি। ছোট ছবি নির্বাচন করুন।","error");
+  return;
+ }
 
-  previewObjectURL = URL.createObjectURL(selectedFile);
-  preview.src = previewObjectURL;
-  preview.style.display = "block";
+ selectedFile=file;
 
-  showStatus("ছবি নির্বাচন সফল হয়েছে। এখন আপলোড করুন।","info-status");
+ var sizeMB=(file.size/(1024*1024)).toFixed(2);
+ document.getElementById("fileDetails").textContent=
+  "File Name: "+file.name+" | File Size: "+sizeMB+" MB | Format: "+extension.toUpperCase();
+
+ document.getElementById("fileInfo").style.display="block";
+
+ previewObjectURL=URL.createObjectURL(file);
+ preview.src=previewObjectURL;
+ preview.style.display="block";
+
+ showStatus("localStatus","ছবি নির্বাচন সফল হয়েছে। এবার Upload Image & Generate QR চাপুন।","success");
 });
 
-function createQR(url){
+/*
+ Worker upload contract:
+ POST /api/files/upload
+ Authorization: Bearer TOKEN
+ FormData field: file
+ Expected: { success:true, file_url:"https://..." }
 
-  if(typeof QRCode === "undefined"){
-    throw new Error("QR Code লাইব্রেরি লোড হয়নি।");
-  }
+ এই ফ্রন্টএন্ড PDF পেজের একই upload endpoint ব্যবহার করে।
+ Worker-এ image MIME type অনুমোদিত থাকা প্রয়োজন।
+*/
+async function generateLocalQR(){
+ if(uploadInProgress)return;
 
-  qrBox.innerHTML = "";
+ if(!selectedFile){
+  showStatus("localStatus","প্রথমে কম্পিউটার থেকে একটি ছবি নির্বাচন করুন।","error");
+  return;
+ }
 
-  new QRCode(qrBox,{
-    text:url,
-    width:240,
-    height:240,
-    colorDark:"#101d35",
-    colorLight:"#ffffff",
-    correctLevel:QRCode.CorrectLevel.H
-  });
+ var token=localStorage.getItem(TOKEN_KEY);
 
-  fileUrlBox.textContent = url;
+ if(!token){
+  location.replace("login.html?next=image-qr.html");
+  return;
+ }
 
-  var caption = captionInput.value.trim();
+ var button=document.getElementById("uploadQRBtn");
+ var caption=document.getElementById("caption").value.trim();
 
-  document.getElementById("captionPreview").textContent =
-    caption ? caption : "";
+ uploadInProgress=true;
+ button.disabled=true;
+ button.textContent="ছবি আপলোড হচ্ছে...";
 
-  qrSection.style.display = "block";
+ showStatus("localStatus","আপনার ছবি সার্ভারে আপলোড হচ্ছে। অনুগ্রহ করে অপেক্ষা করুন...","info");
 
-  qrSection.scrollIntoView({
-    behavior:"smooth",
-    block:"start"
-  });
-}
-
-uploadBtn.addEventListener("click",async function(){
-
-  if(!validateLogin()) return;
-
-  if(!selectedFile){
-    showStatus("প্রথমে একটি ছবি নির্বাচন করুন।","error");
-    return;
-  }
-
-  var token = getToken();
-  var formData = new FormData();
-
+ try{
+  var formData=new FormData();
   formData.append("file",selectedFile,selectedFile.name);
 
-  uploadBtn.disabled = true;
-  uploadBtn.textContent = "ছবি আপলোড হচ্ছে...";
+  var response=await fetch(API_BASE+"/api/files/upload",{
+   method:"POST",
+   headers:{
+    "Authorization":"Bearer "+token
+   },
+   body:formData
+  });
+
+  var data=await response.json().catch(function(){return {};});
+
+  if(response.status===401 || response.status===403){
+   localStorage.removeItem(TOKEN_KEY);
+   localStorage.removeItem(USER_KEY);
+   location.replace("login.html?next=image-qr.html");
+   return;
+  }
+
+  if(!response.ok || !data.success || !data.file_url){
+   throw new Error(data.message || data.error || "ছবি আপলোড সফল হয়নি।");
+  }
+
+  var permanentURL=data.file_url;
+
+  if(!/^https?:\/\/\S+$/i.test(permanentURL)){
+   throw new Error("সার্ভার থেকে সঠিক ছবির লিংক পাওয়া যায়নি।");
+  }
+
+  if(buildQR(permanentURL,caption)){
+   showStatus(
+    "localStatus",
+    "ছবি আপলোড সফল হয়েছে এবং QR Code তৈরি হয়েছে। অন্য ডিভাইস দিয়ে স্ক্যান করে পরীক্ষা করুন।",
+    "success"
+   );
+  }
+
+ }catch(error){
+  console.error("Image QR upload error:",error);
 
   showStatus(
-    "অনুগ্রহ করে অপেক্ষা করুন। আপনার ছবি সার্ভারে আপলোড হচ্ছে।",
-    "info-status"
+   "localStatus",
+   "সমস্যা হয়েছে: "+(error.message || "অজানা ত্রুটি")+
+   " সার্ভার JPG/PNG/WEBP গ্রহণ করছে কি না পরীক্ষা করতে হবে।",
+   "error"
   );
+ }finally{
+  uploadInProgress=false;
+  button.disabled=false;
+  button.textContent="Upload Image & Generate QR";
+ }
+}
 
-  try{
+function generateOnlineQR(){
+ var url=document.getElementById("imageUrl").value.trim();
+ var caption=document.getElementById("onlineCaption").value.trim();
 
-    var response = await fetch(API_BASE + "/api/files/upload",{
-      method:"POST",
-      headers:{
-        "Authorization":"Bearer " + token
-      },
-      body:formData
-    });
+ if(!url){
+  showStatus("onlineStatus","প্রথমে ছবির অনলাইন লিংক দিন।","error");
+  return;
+ }
 
-    var data = {};
+ if(!/^https?:\/\/\S+$/i.test(url)){
+  showStatus("onlineStatus","সঠিক HTTP অথবা HTTPS লিংক দিন।","error");
+  return;
+ }
 
-    try{
-      data = await response.json();
-    }catch(parseError){
-      throw new Error("সার্ভার থেকে সঠিক JSON উত্তর পাওয়া যায়নি।");
-    }
+ if(buildQR(url,caption)){
+  showStatus("onlineStatus","Online Image QR তৈরি হয়েছে। অন্য ডিভাইস দিয়ে স্ক্যান করে পরীক্ষা করুন।","success");
+ }
+}
 
-    if(response.status === 401 || response.status === 403){
+function downloadQR(){
+ var box=document.getElementById("qrcode");
+ var canvas=box.querySelector("canvas");
+ var img=box.querySelector("img");
 
-      localStorage.removeItem(TOKEN_KEY);
-      localStorage.removeItem("rifat_ai_user");
+ if(!currentLink || (!canvas && !img)){
+  showStatus("previewStatus","আগে QR Code তৈরি করুন।","error");
+  return;
+ }
 
-      showStatus("আপনার লগইন সেশন শেষ হয়েছে। আবার লগইন করুন।","error");
+ try{
+  var dataURL=canvas?canvas.toDataURL("image/png"):img.src;
 
-      setTimeout(goToLogin,1500);
-      return;
-    }
+  if(!dataURL)throw new Error("QR image পাওয়া যায়নি");
 
-    if(!response.ok || !data.success || !data.file_url){
-
-      throw new Error(
-        data.message ||
-        data.error ||
-        "ছবি আপলোড সফল হয়নি।"
-      );
-    }
-
-    var permanentURL = data.file_url;
-
-    if(!/^https?:\/\/\S+$/i.test(permanentURL)){
-      throw new Error("সার্ভার থেকে পাওয়া ছবির লিংক সঠিক নয়।");
-    }
-
-    uploadedImageURL = permanentURL;
-
-    createQR(permanentURL);
-
-    showStatus(
-      "সফলভাবে ছবি আপলোড হয়েছে এবং Image QR Code তৈরি হয়েছে।",
-      "success"
-    );
-
-  }catch(error){
-
-    console.error("Image QR upload error:",error);
-
-    showStatus(
-      "সমস্যা হয়েছে: " + (error.message || "অজানা ত্রুটি") +
-      "। সার্ভার PNG/JPG/WEBP ছবি গ্রহণ করছে কি না পরীক্ষা করতে হবে।",
-      "error"
-    );
-
-  }finally{
-
-    uploadBtn.disabled = false;
-    uploadBtn.textContent = "ছবি আপলোড করে QR তৈরি করুন";
-
-  }
-
-});
-
-document.getElementById("downloadBtn").addEventListener("click",function(){
-
-  if(!uploadedImageURL){
-    showStatus("প্রথমে QR Code তৈরি করুন।","error");
-    return;
-  }
-
-  var canvas = qrBox.querySelector("canvas");
-  var img = qrBox.querySelector("img");
-  var dataURL = "";
-
-  if(canvas){
-    dataURL = canvas.toDataURL("image/png");
-  }else if(img){
-    dataURL = img.src;
-  }
-
-  if(!dataURL){
-    showStatus("QR Code ডাউনলোড করা যাচ্ছে না।","error");
-    return;
-  }
-
-  var link = document.createElement("a");
-  link.href = dataURL;
-  link.download = "rifora-image-qr.png";
-
+  var link=document.createElement("a");
+  link.href=dataURL;
+  link.download="rifora-image-qr.png";
   document.body.appendChild(link);
   link.click();
   link.remove();
 
-});
+  showStatus("previewStatus","PNG ডাউনলোড শুরু হয়েছে।","success");
+ }catch(error){
+  showStatus("previewStatus","QR ডাউনলোড করা যায়নি। আবার চেষ্টা করুন।","error");
+ }
+}
 
-document.getElementById("copyBtn").addEventListener("click",async function(){
+async function copyCurrentLink(){
+ if(!currentLink){
+  showStatus("previewStatus","আগে QR Code তৈরি করুন।","error");
+  return;
+ }
 
-  if(!uploadedImageURL){
-    showStatus("কপি করার মতো কোনো ছবির লিংক নেই।","error");
-    return;
+ try{
+  if(navigator.clipboard && window.isSecureContext){
+   await navigator.clipboard.writeText(currentLink);
+  }else{
+   var area=document.createElement("textarea");
+   area.value=currentLink;
+   area.style.position="fixed";
+   area.style.left="-9999px";
+   document.body.appendChild(area);
+   area.select();
+
+   var copied=document.execCommand("copy");
+   area.remove();
+
+   if(!copied)throw new Error("Copy failed");
   }
 
-  try{
+  showStatus("previewStatus","ছবির লিংক কপি হয়েছে।","success");
+ }catch(error){
+  showStatus("previewStatus","লিংক কপি করা যায়নি। নিজে নির্বাচন করে কপি করুন।","error");
+ }
+}
 
-    if(navigator.clipboard && window.isSecureContext){
+function clearLocal(){
+ if(uploadInProgress){
+  showStatus("localStatus","আপলোড শেষ না হওয়া পর্যন্ত অপেক্ষা করুন।","info");
+  return;
+ }
 
-      await navigator.clipboard.writeText(uploadedImageURL);
+ document.getElementById("imageFile").value="";
+ document.getElementById("fileInfo").style.display="none";
+ document.getElementById("fileDetails").textContent="";
 
-    }else{
+ var preview=document.getElementById("imagePreview");
+ preview.removeAttribute("src");
+ preview.style.display="none";
 
-      var temp = document.createElement("textarea");
-      temp.value = uploadedImageURL;
-      document.body.appendChild(temp);
-      temp.select();
+ selectedFile=null;
+ clearPreviewURL();
+ clearStatus("localStatus");
+ resetQR();
+}
 
-      var copied = document.execCommand("copy");
-      temp.remove();
-
-      if(!copied) throw new Error("Copy failed");
-
-    }
-
-    showStatus("ছবির লিংক কপি হয়েছে।","success");
-
-  }catch(error){
-
-    showStatus("লিংক কপি করা যায়নি। লিংকটি নির্বাচন করে কপি করুন।","error");
-
-  }
-
-});
-
-if(!getToken()){
-  showStatus("Image QR Studio ব্যবহার করতে লগইন করুন।","info-status");
+function clearOnline(){
+ document.getElementById("imageUrl").value="";
+ document.getElementById("onlineCaption").value="";
+ clearStatus("onlineStatus");
+ resetQR();
 }
 
 window.addEventListener("beforeunload",clearPreviewURL);
+</script>
 
+<!-- LOGIN / LOGOUT SYSTEM -->
+<script>
+(function(){
+ "use strict";
+
+ var token=localStorage.getItem(TOKEN_KEY);
+ var accountArea=document.getElementById("accountArea");
+ var authGate=document.getElementById("authGate");
+ var authErrorMessage=document.getElementById("authErrorMessage");
+
+ function showGate(message){
+  document.body.classList.remove("auth-check");
+  authErrorMessage.textContent=message;
+  authGate.style.display="flex";
+ }
+
+ function clearLogin(){
+  localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(USER_KEY);
+ }
+
+ function logout(){
+  var currentToken=localStorage.getItem(TOKEN_KEY);
+
+  if(!currentToken){
+   clearLogin();
+   location.replace("login.html");
+   return;
+  }
+
+  var logoutButton=document.getElementById("logoutBtn");
+
+  if(logoutButton){
+   logoutButton.disabled=true;
+   logoutButton.textContent="অপেক্ষা করুন...";
+  }
+
+  fetch(API_BASE+"/api/logout",{
+   method:"POST",
+   headers:{"Authorization":"Bearer "+currentToken}
+  }).catch(function(){}).finally(function(){
+   clearLogin();
+   location.replace("login.html");
+  });
+ }
+
+ document.getElementById("loginAgainBtn").addEventListener("click",function(){
+  location.replace("login.html?next=image-qr.html");
+ });
+
+ if(!token){
+  location.replace("login.html?next=image-qr.html");
+  return;
+ }
+
+ fetch(API_BASE+"/api/me",{
+  method:"GET",
+  headers:{"Authorization":"Bearer "+token}
+ })
+ .then(async function(response){
+  var data=await response.json().catch(function(){return {};});
+
+  if(response.status===401 || response.status===403){
+   clearLogin();
+   location.replace("login.html?next=image-qr.html");
+   return;
+  }
+
+  if(!response.ok || !data.success || !data.user){
+   throw new Error(data.message || "লগইন যাচাই করা যায়নি।");
+  }
+
+  var nameElement=document.createElement("span");
+  nameElement.className="account-name";
+  nameElement.textContent="স্বাগতম, "+(data.user.name || "সদস্য");
+
+  var logoutButton=document.createElement("button");
+  logoutButton.type="button";
+  logoutButton.className="logout-btn";
+  logoutButton.id="logoutBtn";
+  logoutButton.textContent="লগ আউট";
+  logoutButton.addEventListener("click",logout);
+
+  accountArea.replaceChildren(nameElement,logoutButton);
+  document.body.classList.remove("auth-check");
+ })
+ .catch(function(){
+  showGate("সার্ভারের সঙ্গে সংযোগ করা যায়নি অথবা লগইন যাচাই ব্যর্থ হয়েছে। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।");
+ });
 })();
 </script>
 
