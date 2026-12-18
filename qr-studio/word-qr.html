@@ -3,1059 +3,502 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071a30">
-<title>Rifora Word QR Studio | Professional Document QR Generator</title>
-<meta name="description" content="Rifora Word QR Studio - Create stylish QR codes for DOC and DOCX documents.">
+
+<title>Word QR Studio | Rifora Studio</title>
+<meta name="description" content="Word DOC ও DOCX ফাইল আপলোড করে QR Code তৈরি করুন।">
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <style>
 :root{
- --navy:#071a30;
- --navy2:#0c2746;
- --blue:#174d7e;
- --blue2:#236ba7;
- --gold:#e8bd64;
- --bg:#f2f5fa;
- --white:#fff;
- --text:#172b42;
- --muted:#728197;
- --border:#dfe6ef;
- --green:#198754;
- --red:#c43d4c;
- --shadow:0 12px 35px rgba(7,26,48,.08);
+  --navy:#101d35;
+  --blue:#1769aa;
+  --gold:#d6a843;
+  --bg:#f3f6fb;
+  --white:#ffffff;
+  --text:#243247;
+  --muted:#68778d;
+  --border:#dce4ef;
+  --green:#16834a;
+  --red:#c0392b;
 }
 *{box-sizing:border-box}
 body{
- margin:0;
- background:var(--bg);
- color:var(--text);
- font-family:Arial,"Noto Sans Bengali",sans-serif;
+  margin:0;
+  font-family:Arial,"Noto Sans Bengali",sans-serif;
+  background:var(--bg);
+  color:var(--text);
 }
-body.auth-check{visibility:hidden}
-button,input,select{font:inherit}
-button{cursor:pointer}
-.topbar{
- background:var(--navy);
- color:white;
- padding:13px 5%;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:12px;
- border-bottom:3px solid var(--gold);
- flex-wrap:wrap;
+header{
+  background:linear-gradient(135deg,#101d35,#174d7c);
+  color:white;
+  padding:24px 15px;
+  text-align:center;
+  border-bottom:4px solid var(--gold);
 }
-.logo{
- display:flex;
- align-items:center;
- gap:10px;
- font-weight:bold;
- letter-spacing:1px;
-}
-.logo-mark{
- width:39px;height:39px;
- border-radius:10px;
- background:linear-gradient(135deg,var(--gold),#fff0bd);
- color:var(--navy);
- display:grid;place-items:center;
- font-size:20px;
-}
-.logo small{
- display:block;
- color:#b8c8d9;
- font-size:10px;
- letter-spacing:2px;
- margin-top:3px;
-}
-.top-actions{
- display:flex;
- align-items:center;
- gap:14px;
- flex-wrap:wrap;
-}
-.top-link{
- color:#f5d78d;
- text-decoration:none;
- font-size:13px;
- font-weight:bold;
-}
-.account-box{
- display:flex;
- align-items:center;
- gap:10px;
- flex-wrap:wrap;
-}
-.account-name{
- color:var(--gold);
- font-size:12px;
- font-weight:bold;
-}
-.logout-btn{
- background:#332b20;
- border:1px solid #a87942;
- color:#ffe1a1;
- padding:9px 13px;
- border-radius:8px;
- font-size:12px;
- font-weight:bold;
- cursor:pointer;
-}
-.logout-btn:hover{background:#594525}
-.hero{
- background:linear-gradient(120deg,#071a30,#123d68);
- color:white;
- padding:35px 18px 42px;
- text-align:center;
-}
-.hero-tag{
- color:var(--gold);
- font-size:11px;
- letter-spacing:3px;
- font-weight:bold;
-}
-.hero h1{font-size:30px;margin:12px 0 9px}
-.hero p{
- color:#d6e2f0;
- font-size:14px;
- line-height:1.8;
- max-width:650px;
- margin:auto;
-}
-.hero-line{
- width:65px;height:3px;
- background:var(--gold);
- margin:19px auto 0;
- border-radius:5px;
-}
+header h1{margin:0 0 8px;font-size:25px}
+header p{margin:0;color:#e1eaf5;font-size:14px}
 .container{
- max-width:1150px;
- margin:-19px auto 40px;
- padding:0 15px;
-}
-.stats{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:12px;
- margin-bottom:18px;
-}
-.stat{
- background:white;
- border:1px solid var(--border);
- border-radius:13px;
- padding:15px;
- text-align:center;
- box-shadow:var(--shadow);
-}
-.stat strong{
- display:block;
- color:var(--blue);
- font-size:16px;
-}
-.stat span{font-size:11px;color:var(--muted)}
-.layout{
- display:grid;
- grid-template-columns:minmax(0,1.35fr) minmax(280px,.8fr);
- gap:18px;
- align-items:start;
+  width:min(920px,94%);
+  margin:28px auto;
 }
 .card{
- background:white;
- border:1px solid var(--border);
- border-radius:15px;
- padding:21px;
- margin-bottom:17px;
- box-shadow:var(--shadow);
+  background:white;
+  border:1px solid var(--border);
+  border-radius:15px;
+  padding:23px;
+  margin-bottom:20px;
+  box-shadow:0 5px 18px rgba(20,40,70,.06);
 }
-.card-title{
- display:flex;
- align-items:center;
- gap:10px;
- margin:0 0 17px;
- color:var(--navy2);
- font-size:18px;
+h2{
+  margin:0 0 14px;
+  color:var(--navy);
+  font-size:20px;
 }
-.card-icon{
- width:34px;height:34px;
- display:grid;place-items:center;
- border-radius:9px;
- background:#edf4fc;
- font-size:17px;
+.info{
+  background:#edf5ff;
+  border-left:4px solid var(--blue);
+  padding:13px;
+  border-radius:7px;
+  line-height:1.7;
+  font-size:14px;
+  margin-bottom:18px;
 }
-.mode-tabs{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
- margin-bottom:18px;
+.upload-area{
+  border:2px dashed #9db5d1;
+  background:#f8fbff;
+  border-radius:12px;
+  padding:27px 15px;
+  text-align:center;
 }
-.mode-tab{
- border:1px solid var(--border);
- border-radius:10px;
- background:#f8fafd;
- padding:14px 8px;
- color:var(--blue);
- font-weight:bold;
+.upload-area input{
+  display:block;
+  width:100%;
+  max-width:360px;
+  margin:15px auto 0;
 }
-.mode-tab.active{
- background:var(--navy2);
- color:white;
- border-color:var(--navy2);
- box-shadow:0 5px 13px rgba(7,26,48,.15);
+.file-name{
+  margin-top:13px;
+  color:var(--blue);
+  font-weight:bold;
+  overflow-wrap:anywhere;
 }
-.mode-tab small{
- display:block;
- font-size:10px;
- margin-top:5px;
- font-weight:normal;
- opacity:.8;
-}
-.field{margin-bottom:16px}
 label{
- display:block;
- font-size:13px;
- font-weight:bold;
- color:#30445b;
- margin-bottom:7px;
+  display:block;
+  margin:17px 0 7px;
+  font-weight:bold;
+  font-size:14px;
 }
-input[type=text],input[type=url],select{
- width:100%;
- padding:12px 13px;
- border:1px solid #d5deea;
- border-radius:9px;
- background:#fff;
- color:var(--text);
- outline:none;
+input[type="text"]{
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  font-size:15px;
 }
-input:focus,select:focus{
- border-color:#4a83ba;
- box-shadow:0 0 0 3px rgba(35,107,167,.1);
+button{
+  border:0;
+  border-radius:8px;
+  padding:12px 18px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:8px 5px 0 0;
 }
-input[type=color]{
- width:100%;
- height:43px;
- border:1px solid var(--border);
- padding:4px;
- border-radius:8px;
- background:white;
- cursor:pointer;
+button:disabled{
+  opacity:.55;
+  cursor:not-allowed;
 }
-input[type=file]{display:none}
-.upload-zone{
- border:2px dashed #a8bed6;
- border-radius:13px;
- background:#f7faff;
- padding:28px 15px;
- text-align:center;
- transition:.2s;
+.primary{background:var(--blue);color:white}
+.gold{background:var(--gold);color:#172033}
+.secondary{background:#e8eef6;color:var(--navy)}
+.status{
+  display:none;
+  margin-top:15px;
+  padding:12px;
+  border-radius:8px;
+  line-height:1.6;
+  overflow-wrap:anywhere;
 }
-.upload-zone:hover{border-color:var(--blue2);background:#f0f6ff}
-.upload-symbol{
- font-size:35px;
- margin-bottom:8px;
-}
-.upload-zone strong{
- display:block;
- color:var(--blue);
- font-size:15px;
-}
-.upload-zone p{
- color:var(--muted);
- font-size:12px;
- line-height:1.7;
- margin:8px 0 13px;
-}
-.upload-btn{
- display:inline-block;
- background:var(--blue);
- color:white;
- padding:10px 18px;
- border-radius:8px;
- font-weight:bold;
- font-size:13px;
- cursor:pointer;
-}
-.file-info{
- display:none;
- margin-top:13px;
- padding:13px;
- background:#eef8f1;
- border:1px solid #c5e4ce;
- border-radius:10px;
- font-size:12px;
- line-height:1.9;
- overflow-wrap:anywhere;
-}
-.file-info strong{color:#17653a}
-.file-icon{
- float:left;
- margin-right:12px;
- font-size:28px;
-}
-.grid2{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:13px;
-}
-.hint{
- display:block;
- font-size:11px;
- color:var(--muted);
- line-height:1.7;
- margin-top:6px;
-}
-.notice{
- background:#fff8e9;
- border-left:4px solid var(--gold);
- color:#6c562c;
- padding:13px;
- border-radius:8px;
- font-size:12px;
- line-height:1.8;
- margin-top:14px;
-}
-.success{
- background:#edf8f1;
- border-left:4px solid var(--green);
- color:#225d39;
- padding:12px;
- border-radius:8px;
- font-size:12px;
- line-height:1.8;
- margin-top:13px;
-}
-.btn-row{
- display:flex;
- gap:9px;
- flex-wrap:wrap;
- margin-top:16px;
-}
-.btn{
- border:0;
- border-radius:9px;
- padding:12px 17px;
- font-weight:bold;
- font-size:13px;
- transition:.15s;
-}
-.btn:hover{transform:translateY(-1px);filter:brightness(.96)}
-.btn-primary{background:var(--blue);color:white}
-.btn-gold{background:var(--gold);color:#182b40}
-.btn-light{background:#edf2f8;color:#30445b}
-.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
-.preview-card{
- position:sticky;
- top:15px;
-}
-.preview-area{
- background:linear-gradient(145deg,#f2f6fb,#e9eff7);
- border:1px solid var(--border);
- border-radius:13px;
- padding:22px 12px;
- text-align:center;
- min-height:300px;
- display:flex;
- align-items:center;
- justify-content:center;
- flex-direction:column;
-}
-.qr-paper{
- display:inline-block;
- padding:15px;
- border-radius:12px;
- background:white;
- box-shadow:0 7px 22px rgba(7,26,48,.1);
- max-width:100%;
+.status.success{display:block;background:#e9f8ef;color:#12683b}
+.status.error{display:block;background:#fff0ee;color:#a52b20}
+.status.info-status{display:block;background:#edf5ff;color:#174d7c}
+#qrSection{display:none;text-align:center}
+#qrcode{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:220px;
+  padding:15px;
+  margin:15px auto;
+  overflow-wrap:anywhere;
 }
 #qrcode img,#qrcode canvas{
- display:block;
- max-width:100%;
- height:auto;
+  max-width:100%;
+  height:auto;
 }
-#placeholder{
- color:#8a9aae;
- font-size:13px;
- line-height:1.8;
+.file-url{
+  background:#f4f7fb;
+  border:1px solid var(--border);
+  padding:12px;
+  border-radius:8px;
+  font-size:13px;
+  overflow-wrap:anywhere;
+  text-align:left;
 }
-#placeholder .big{font-size:42px;display:block;margin-bottom:10px}
-#captionPreview{
- margin-top:12px;
- color:var(--navy);
- font-size:13px;
- font-weight:bold;
- overflow-wrap:anywhere;
-}
-.preview-label{
- margin-top:14px;
- color:var(--muted);
- font-size:11px;
-}
-.preview-actions{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:9px;
- margin-top:13px;
-}
-.status{font-size:12px;line-height:1.8}
-.section-note{
- color:var(--muted);
- font-size:12px;
- line-height:1.8;
+.note{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
 }
 footer{
- background:var(--navy);
- color:#c9d5e3;
- padding:27px 15px;
- text-align:center;
- font-size:12px;
- line-height:2;
+  text-align:center;
+  padding:22px 12px;
+  color:var(--muted);
+  font-size:13px;
 }
-footer strong{color:var(--gold);letter-spacing:2px}
-footer a{color:#f1cf81;text-decoration:none}
-.hidden{display:none!important}
-
-/* LOGIN VERIFICATION */
-.auth-gate{
- display:none;
- position:fixed;
- inset:0;
- z-index:99999;
- background:#071a30;
- align-items:center;
- justify-content:center;
- padding:20px;
-}
-.auth-gate-card{
- max-width:430px;
- width:100%;
- background:#0c2746;
- border:1px solid #45617f;
- border-radius:17px;
- padding:30px 22px;
- text-align:center;
- color:white;
- box-shadow:0 15px 50px #0008;
-}
-.auth-gate-card .auth-icon{font-size:43px}
-.auth-gate-card h2{color:var(--gold);margin:15px 0}
-.auth-gate-card p{color:#d6e2f0;line-height:1.8;font-size:13px}
-.auth-gate-card button{
- margin-top:12px;
- padding:13px 22px;
- background:linear-gradient(135deg,#f2cf7c,#d6a744);
- color:#102037;
- border:0;
- border-radius:9px;
- font-weight:bold;
- cursor:pointer;
-}
-
-@media(max-width:800px){
- .layout{grid-template-columns:1fr}
- .preview-card{position:static}
-}
-@media(max-width:550px){
- .topbar{padding:12px 15px}
- .hero{padding:28px 15px 35px}
- .hero h1{font-size:24px}
- .stats{gap:7px}
- .stat{padding:12px 5px}
- .stat strong{font-size:13px}
- .stat span{font-size:10px}
- .card{padding:16px}
- .grid2{grid-template-columns:1fr}
- .preview-area{min-height:260px}
- .top-actions{gap:8px}
- .account-box{gap:7px}
+a{color:var(--blue)}
+@media(max-width:600px){
+  .card{padding:17px}
+  header h1{font-size:21px}
+  button{width:100%;margin:7px 0}
 }
 </style>
 </head>
 
-<body class="auth-check">
+<body>
 
-<div class="topbar">
- <div class="logo">
-  <div class="logo-mark">R</div>
-  <div>
-   RIFORA STUDIO
-   <small>CREATE • DESIGN • SHARE</small>
-  </div>
- </div>
-
- <div class="top-actions">
-  <a class="top-link" href="index.html">← QR Studio Home</a>
-  <div class="account-box" id="accountArea"></div>
- </div>
-</div>
-
-<!-- LOGIN ERROR SCREEN -->
-<div class="auth-gate" id="authGate">
- <div class="auth-gate-card">
-  <div class="auth-icon">🔐</div>
-  <h2>লগইন যাচাই করা যায়নি</h2>
-  <p id="authErrorMessage">
-   আপনার লগইন যাচাই করা সম্ভব হয়নি। আবার লগইন করুন।
-  </p>
-  <button type="button" id="loginAgainBtn">লগইন পেজে যান</button>
- </div>
-</div>
-
-<section class="hero">
- <div class="hero-tag">PROFESSIONAL DOCUMENT TOOL</div>
- <h1>Word QR Studio</h1>
- <p>
-  আপনার Word Document-কে QR Code-এ রূপান্তর করুন।
-  Create, Customize, Preview & Download — সবকিছু এক জায়গায়।
- </p>
- <div class="hero-line"></div>
-</section>
+<header>
+  <h1>Rifora Studio – Word QR Studio</h1>
+  <p>Word File QR Code Generator | ওয়ার্ড ফাইলের QR কোড তৈরি করুন</p>
+</header>
 
 <main class="container">
 
- <div class="stats">
-  <div class="stat"><strong>DOC / DOCX</strong><span>Word File Support</span></div>
-  <div class="stat"><strong>4 Sizes</strong><span>Custom QR Size</span></div>
-  <div class="stat"><strong>PNG</strong><span>Download Format</span></div>
- </div>
+  <section class="card">
+    <h2>১. Word ফাইল নির্বাচন করুন</h2>
 
- <div class="layout">
-  <div>
-
-   <section class="card">
-    <h2 class="card-title"><span class="card-icon">📄</span> Document Source</h2>
-
-    <div class="mode-tabs">
-     <button class="mode-tab active" id="localTab" onclick="switchMode('local')">
-      💻 Computer Mode
-      <small>ফাইল নির্বাচন করুন</small>
-     </button>
-     <button class="mode-tab" id="onlineTab" onclick="switchMode('online')">
-      🌐 Online Mode
-      <small>অনলাইন লিংক ব্যবহার করুন</small>
-     </button>
+    <div class="info">
+      আপনার DOC অথবা DOCX ফাইল নির্বাচন করুন। ফাইলটি সার্ভারে আপলোড হওয়ার পর তার লিংক দিয়ে QR Code তৈরি হবে।
+      <br>
+      <strong>নোট:</strong> শুধু আপনার নিজের বা ব্যবহারের অনুমতি আছে এমন ফাইল আপলোড করুন।
     </div>
 
-    <div id="localMode">
-     <label>আপনার Word Document নির্বাচন করুন</label>
-     <div class="upload-zone">
-      <div class="upload-symbol">📁</div>
-      <strong>Upload DOC / DOCX File</strong>
-      <p>কম্পিউটার থেকে আপনার Word ফাইল নির্বাচন করুন।<br>Maximum file size: 30 MB</p>
-      <label class="upload-btn" for="wordFile">Choose Word File</label>
-      <input type="file" id="wordFile" accept=".doc,.docx">
-     </div>
-
-     <div class="file-info" id="fileInfo"></div>
-
-     <div class="notice">
-      <strong>Local File Mode:</strong> এই মোডে তৈরি QR Code শুধু
-      বর্তমান ব্রাউজারের অস্থায়ী ফাইল ঠিকানা ব্যবহার করে।
-      অন্য মোবাইল বা কম্পিউটারে ফাইলটি খুলবে না।
-      স্থায়ীভাবে শেয়ার করতে Online Mode ব্যবহার করুন।
-     </div>
+    <div class="upload-area">
+      <strong>আপনার Word ফাইল এখানে নির্বাচন করুন</strong>
+      <p class="note">Supported formats: .DOC এবং .DOCX</p>
+      <input
+        type="file"
+        id="wordFile"
+        accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+      >
+      <div class="file-name" id="fileName">কোনো ফাইল নির্বাচন করা হয়নি</div>
     </div>
 
-    <div id="onlineMode" class="hidden">
-     <div class="field">
-      <label for="wordUrl">Online Word Document URL</label>
-      <input type="url" id="wordUrl" placeholder="https://example.com/document.docx">
-      <span class="hint">সরাসরি .doc অথবা .docx ফাইলের লিংক দিন।</span>
-     </div>
-     <div class="notice">
-      <strong>Online File Mode:</strong> আপনার Word Document আগে থেকেই
-      কোনো ওয়েবসাইট বা ফাইল হোস্টিং সেবায় আপলোড থাকতে হবে।
-      এই পেজ নিজে ফাইল আপলোড করে না।
-     </div>
-    </div>
-   </section>
+    <label for="caption">QR কোডের ক্যাপশন (ঐচ্ছিক)</label>
+    <input type="text" id="caption" maxlength="80"
+      placeholder="যেমন: আমার Word Document">
 
-   <section class="card">
-    <h2 class="card-title"><span class="card-icon">🎨</span> QR Design Studio</h2>
-
-    <div class="grid2">
-     <div class="field">
-      <label for="size">QR Code Size</label>
-      <select id="size">
-       <option value="180">Small - 180 px</option>
-       <option value="240" selected>Medium - 240 px</option>
-       <option value="300">Large - 300 px</option>
-       <option value="360">Extra Large - 360 px</option>
-      </select>
-     </div>
-
-     <div class="field">
-      <label for="level">Error Correction</label>
-      <select id="level">
-       <option value="L">Low</option>
-       <option value="M" selected>Medium</option>
-       <option value="Q">Quartile</option>
-       <option value="H">High</option>
-      </select>
-     </div>
-
-     <div class="field">
-      <label for="dark">QR Color</label>
-      <input type="color" id="dark" value="#071a30">
-     </div>
-
-     <div class="field">
-      <label for="light">Background Color</label>
-      <input type="color" id="light" value="#ffffff">
-     </div>
-    </div>
-
-    <div class="field">
-     <label for="caption">QR Caption / Text</label>
-     <input type="text" id="caption" maxlength="60" placeholder="Scan to open Word Document">
-     <span class="hint">QR Code-এর নিচে ছোট একটি লেখা দেখাতে পারবেন।</span>
-    </div>
-
-    <div class="btn-row">
-     <button class="btn btn-primary" onclick="generateQR()">✦ Generate QR Code</button>
-     <button class="btn btn-light" onclick="clearAll()">↻ Reset All</button>
-    </div>
-   </section>
-
-  </div>
-
-  <aside>
-   <section class="card preview-card">
-    <h2 class="card-title"><span class="card-icon">📱</span> Live QR Preview</h2>
-
-    <div class="preview-area">
-     <div id="placeholder">
-      <span class="big">▦</span>
-      আপনার QR Code এখানে দেখা যাবে।<br>
-      প্রথমে ফাইল বা লিংক নির্বাচন করুন।
-     </div>
-
-     <div id="qrResult" class="hidden">
-      <div class="qr-paper">
-       <div id="qrcode"></div>
-       <div id="captionPreview"></div>
-      </div>
-      <div class="preview-label">RIFORA WORD QR</div>
-     </div>
-    </div>
-
-    <div class="preview-actions">
-     <button class="btn btn-gold" id="downloadBtn" onclick="downloadQR()" disabled>⬇ Download PNG</button>
-     <button class="btn btn-light" id="copyBtn" onclick="copyLink()" disabled>Copy Link</button>
-    </div>
+    <button class="primary" id="uploadBtn" type="button">
+      Word ফাইল আপলোড করে QR তৈরি করুন
+    </button>
 
     <div id="status" class="status"></div>
-   </section>
+  </section>
 
-   <section class="card">
-    <h3 class="card-title"><span class="card-icon">💡</span> How to Use</h3>
-    <p class="section-note">
-     ১. Computer Mode অথবা Online Mode নির্বাচন করুন।<br>
-     ২. Word ফাইল অথবা অনলাইন লিংক দিন।<br>
-     ৩. QR Code-এর ডিজাইন পরিবর্তন করুন।<br>
-     ৪. Generate QR Code চাপুন।<br>
-     ৫. PNG ডাউনলোড করে ব্যবহার করুন।
+  <section class="card" id="qrSection">
+    <h2>২. আপনার Word QR Code</h2>
+
+    <div id="qrcode"></div>
+
+    <div id="captionPreview"></div>
+
+    <p class="note">
+      QR Code স্ক্যান করলে আপলোড করা Word ফাইলের লিংক খুলবে।
     </p>
-   </section>
 
-  </aside>
- </div>
+    <h3 style="text-align:left;font-size:15px">ফাইলের লিংক</h3>
+    <div class="file-url" id="fileUrl"></div>
+
+    <button class="gold" id="downloadBtn" type="button">
+      QR Code ডাউনলোড করুন
+    </button>
+
+    <button class="secondary" id="copyBtn" type="button">
+      ফাইলের লিংক কপি করুন
+    </button>
+  </section>
+
+  <section class="card">
+    <h2>গুরুত্বপূর্ণ নির্দেশনা</h2>
+    <ul class="note">
+      <li>Word ফাইল আপলোড করার জন্য ইন্টারনেট সংযোগ প্রয়োজন।</li>
+      <li>QR কোডে ফাইলের সার্ভার লিংক সংরক্ষিত থাকবে।</li>
+      <li>ফাইলের লিংক কাজ করার জন্য সার্ভারে ফাইলটি সংরক্ষিত থাকতে হবে।</li>
+      <li>ফাইলের গোপনীয়তা ও শেয়ার করার অনুমতি নিশ্চিত করুন।</li>
+    </ul>
+  </section>
+
 </main>
 
 <footer>
- <strong>RIFORA STUDIO</strong><br>
- Learn • Create • Design • Improve<br>
- Word QR Studio | Original Digital Tool<br>
- <a href="index.html">Back to QR Studio Home</a>
+  <strong>Rifora Studio</strong><br>
+  Learn • Create • Share • Make Things Easier
 </footer>
 
 <script>
-var mode = "local";
+(function(){
+
+"use strict";
+
+var API_BASE = "https://rifat-ai-photo-editor.rifatahmedbogra.workers.dev";
+var TOKEN_KEY = "rifat_ai_token";
+
+var fileInput = document.getElementById("wordFile");
+var fileName = document.getElementById("fileName");
+var uploadBtn = document.getElementById("uploadBtn");
+var statusBox = document.getElementById("status");
+var qrSection = document.getElementById("qrSection");
+var qrBox = document.getElementById("qrcode");
+var fileUrlBox = document.getElementById("fileUrl");
+var captionInput = document.getElementById("caption");
+
 var selectedFile = null;
-var currentLink = "";
-var qrGenerated = false;
-var localObjectURL = null;
+var uploadedFileURL = "";
+var qrInstance = null;
 
-function switchMode(next){
- mode = next;
-
- document.getElementById("localMode").classList.toggle("hidden",mode !== "local");
- document.getElementById("onlineMode").classList.toggle("hidden",mode !== "online");
-
- document.getElementById("localTab").classList.toggle("active",mode === "local");
- document.getElementById("onlineTab").classList.toggle("active",mode === "online");
-
- resetPreview();
+function showStatus(message,type){
+  statusBox.className = "status " + type;
+  statusBox.textContent = message;
 }
 
-document.getElementById("wordFile").addEventListener("change",function(){
- var file = this.files && this.files[0];
- selectedFile = null;
- resetPreview();
-
- if(localObjectURL){
-  URL.revokeObjectURL(localObjectURL);
-  localObjectURL = null;
- }
-
- document.getElementById("fileInfo").style.display = "none";
-
- if(!file) return;
-
- var name = file.name.toLowerCase();
- var isDoc = name.slice(-4) === ".doc";
- var isDocx = name.slice(-5) === ".docx";
-
- if(!isDoc && !isDocx){
-  alert("শুধুমাত্র DOC অথবা DOCX ফাইল নির্বাচন করুন।");
-  this.value = "";
-  return;
- }
-
- if(file.size > 30 * 1024 * 1024){
-  alert("ফাইলটি 30 MB-এর বেশি। ছোট ফাইল নির্বাচন করুন।");
-  this.value = "";
-  return;
- }
-
- if(file.size === 0){
-  alert("ফাইলটি খালি। অন্য ফাইল নির্বাচন করুন।");
-  this.value = "";
-  return;
- }
-
- selectedFile = file;
-
- var sizeMB = (file.size / (1024 * 1024)).toFixed(2);
- var type = isDocx ? "DOCX Document" : "DOC Document";
-
- document.getElementById("fileInfo").innerHTML =
-  '<span class="file-icon">📘</span>' +
-  '<strong>File Selected Successfully</strong><br>' +
-  'File Name: ' + escapeHTML(file.name) + '<br>' +
-  'File Size: ' + sizeMB + ' MB<br>' +
-  'File Type: ' + type;
-
- document.getElementById("fileInfo").style.display = "block";
-});
-
-function escapeHTML(str){
- return String(str).replace(/[&<>"']/g,function(c){
-  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
- });
+function getToken(){
+  return localStorage.getItem(TOKEN_KEY);
 }
 
-function getLevel(){
- var v = document.getElementById("level").value;
- if(v === "L") return QRCode.CorrectLevel.L;
- if(v === "Q") return QRCode.CorrectLevel.Q;
- if(v === "H") return QRCode.CorrectLevel.H;
- return QRCode.CorrectLevel.M;
+function goToLogin(){
+  window.location.href =
+    "login.html?next=word-qr.html";
 }
 
-function generateQR(){
- if(typeof QRCode === "undefined"){
-  alert("QR Library লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।");
-  return;
- }
+function validateLogin(){
+  var token = getToken();
 
- var content = "";
+  if(!token){
+    showStatus("এই সুবিধা ব্যবহার করতে প্রথমে লগইন করুন।","error");
+    setTimeout(goToLogin,1200);
+    return false;
+  }
+  return true;
+}
 
- if(mode === "local"){
+fileInput.addEventListener("change",function(){
+
+  selectedFile = this.files && this.files[0]
+    ? this.files[0]
+    : null;
+
+  qrSection.style.display = "none";
+  qrBox.innerHTML = "";
+  uploadedFileURL = "";
+
   if(!selectedFile){
-   alert("প্রথমে একটি Word File নির্বাচন করুন।");
-   return;
+    fileName.textContent = "কোনো ফাইল নির্বাচন করা হয়নি";
+    return;
   }
 
-  if(localObjectURL){
-   URL.revokeObjectURL(localObjectURL);
-   localObjectURL = null;
+  var extension = selectedFile.name
+    .split(".").pop().toLowerCase();
+
+  if(extension !== "doc" && extension !== "docx"){
+    selectedFile = null;
+    fileInput.value = "";
+    fileName.textContent = "সঠিক Word ফাইল নির্বাচন করুন";
+    showStatus("শুধু DOC অথবা DOCX ফাইল গ্রহণযোগ্য।","error");
+    return;
+  }
+
+  fileName.textContent =
+    "নির্বাচিত ফাইল: " + selectedFile.name;
+
+  showStatus("ফাইল নির্বাচন সফল হয়েছে। এখন আপলোড করুন।","info-status");
+});
+
+function createQR(url){
+
+  if(typeof QRCode === "undefined"){
+    throw new Error("QR Code লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।");
+  }
+
+  qrBox.innerHTML = "";
+
+  qrInstance = new QRCode(qrBox,{
+    text:url,
+    width:240,
+    height:240,
+    colorDark:"#101d35",
+    colorLight:"#ffffff",
+    correctLevel:QRCode.CorrectLevel.H
+  });
+
+  fileUrlBox.textContent = url;
+
+  var caption = captionInput.value.trim();
+  document.getElementById("captionPreview").textContent =
+    caption ? caption : "";
+
+  qrSection.style.display = "block";
+  qrSection.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+uploadBtn.addEventListener("click",async function(){
+
+  if(!validateLogin()) return;
+
+  if(!selectedFile){
+    showStatus("প্রথমে একটি DOC অথবা DOCX ফাইল নির্বাচন করুন।","error");
+    return;
+  }
+
+  var token = getToken();
+
+  var formData = new FormData();
+  formData.append("file",selectedFile,selectedFile.name);
+
+  uploadBtn.disabled = true;
+  uploadBtn.textContent = "ফাইল আপলোড হচ্ছে...";
+  showStatus("অনুগ্রহ করে অপেক্ষা করুন। আপনার Word ফাইল আপলোড হচ্ছে।","info-status");
+
+  try{
+
+    var response = await fetch(API_BASE + "/api/files/upload",{
+      method:"POST",
+      headers:{
+        "Authorization":"Bearer " + token
+      },
+      body:formData
+    });
+
+    var data = {};
+
+    try{
+      data = await response.json();
+    }catch(parseError){
+      throw new Error("সার্ভার থেকে সঠিক JSON উত্তর পাওয়া যায়নি।");
+    }
+
+    if(response.status === 401 || response.status === 403){
+      localStorage.removeItem(TOKEN_KEY);
+      localStorage.removeItem("rifat_ai_user");
+      showStatus("আপনার লগইন সেশন শেষ হয়েছে। আবার লগইন করুন।","error");
+      setTimeout(goToLogin,1500);
+      return;
+    }
+
+    if(!response.ok || !data.success || !data.file_url){
+      throw new Error(
+        data.message ||
+        data.error ||
+        "ফাইল আপলোড সফল হয়নি। সার্ভারের উত্তর পরীক্ষা করতে হবে।"
+      );
+    }
+
+    var permanentURL = data.file_url;
+
+    if(!/^https?:\/\/\S+$/i.test(permanentURL)){
+      throw new Error("সার্ভার থেকে পাওয়া ফাইলের লিংক সঠিক নয়।");
+    }
+
+    uploadedFileURL = permanentURL;
+
+    createQR(permanentURL);
+
+    showStatus("সফলভাবে Word ফাইল আপলোড হয়েছে এবং QR Code তৈরি হয়েছে।","success");
+
+  }catch(error){
+
+    console.error("Word QR upload error:",error);
+
+    showStatus(
+      "সমস্যা হয়েছে: " + (error.message || "অজানা ত্রুটি") +
+      "। সার্ভার DOC/DOCX ফাইল গ্রহণ করছে কি না পরীক্ষা করুন।",
+      "error"
+    );
+
+  }finally{
+
+    uploadBtn.disabled = false;
+    uploadBtn.textContent = "Word ফাইল আপলোড করে QR তৈরি করুন";
+
+  }
+
+});
+
+document.getElementById("downloadBtn").addEventListener("click",function(){
+
+  if(!uploadedFileURL || !qrBox.firstChild){
+    showStatus("প্রথমে QR Code তৈরি করুন।","error");
+    return;
+  }
+
+  var canvas = qrBox.querySelector("canvas");
+  var img = qrBox.querySelector("img");
+  var dataURL = "";
+
+  if(canvas){
+    dataURL = canvas.toDataURL("image/png");
+  }else if(img){
+    dataURL = img.src;
+  }
+
+  if(!dataURL){
+    showStatus("QR Code ডাউনলোড করা যাচ্ছে না।","error");
+    return;
+  }
+
+  var link = document.createElement("a");
+  link.href = dataURL;
+  link.download = "rifora-word-qr.png";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+});
+
+document.getElementById("copyBtn").addEventListener("click",async function(){
+
+  if(!uploadedFileURL){
+    showStatus("কপি করার মতো কোনো ফাইল লিংক নেই।","error");
+    return;
   }
 
   try{
-   localObjectURL = URL.createObjectURL(selectedFile);
-   currentLink = localObjectURL;
-  }catch(e){
-   alert("এই ব্রাউজারে Local File QR তৈরি করা যাচ্ছে না।");
-   return;
+
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(uploadedFileURL);
+    }else{
+      var temp = document.createElement("textarea");
+      temp.value = uploadedFileURL;
+      document.body.appendChild(temp);
+      temp.select();
+
+      var copied = document.execCommand("copy");
+      temp.remove();
+
+      if(!copied) throw new Error("Copy failed");
+    }
+
+    showStatus("ফাইলের লিংক কপি হয়েছে।","success");
+
+  }catch(error){
+    showStatus("লিংক কপি করা যায়নি। লিংকটি নির্বাচন করে কপি করুন।","error");
   }
 
-  content = currentLink;
- }else{
-  var url = document.getElementById("wordUrl").value.trim();
-
-  if(!url){
-   alert("প্রথমে Online Word Document URL দিন।");
-   return;
-  }
-
-  if(!/^https?:\/\/\S+$/i.test(url)){
-   alert("সঠিক http:// অথবা https:// URL দিন।");
-   return;
-  }
-
-  var path = url.split("?")[0].split("#")[0].toLowerCase();
-
-  if(path.slice(-4) !== ".doc" && path.slice(-5) !== ".docx"){
-   alert("সরাসরি .doc অথবা .docx ফাইলের URL দিন।");
-   return;
-  }
-
-  currentLink = url;
-  content = url;
- }
-
- var size = parseInt(document.getElementById("size").value,10);
- var dark = document.getElementById("dark").value;
- var light = document.getElementById("light").value;
-
- if(dark.toLowerCase() === light.toLowerCase()){
-  alert("QR Color এবং Background Color আলাদা করুন।");
-  return;
- }
-
- var box = document.getElementById("qrcode");
- box.innerHTML = "";
-
- document.getElementById("placeholder").classList.add("hidden");
- document.getElementById("qrResult").classList.remove("hidden");
- document.getElementById("captionPreview").textContent =
-  document.getElementById("caption").value.trim();
-
- try{
-  new QRCode(box,{
-   text:content,
-   width:size,
-   height:size,
-   colorDark:dark,
-   colorLight:light,
-   correctLevel:getLevel()
-  });
-
-  qrGenerated = true;
-  document.getElementById("downloadBtn").disabled = false;
-  document.getElementById("copyBtn").disabled = false;
-
-  if(mode === "local"){
-   document.getElementById("status").innerHTML =
-    '<div class="notice">Local QR তৈরি হয়েছে। এটি অন্য ডিভাইসে কাজ করবে না। স্থায়ী শেয়ারিংয়ের জন্য অনলাইন ফাইল লিংক প্রয়োজন।</div>';
-  }else{
-   document.getElementById("status").innerHTML =
-    '<div class="success">Online QR তৈরি হয়েছে। QR স্ক্যান করলে আপনার দেওয়া Word Document লিংক খোলার চেষ্টা করবে।</div>';
-  }
-
- }catch(e){
-  resetPreview();
-  alert("QR তৈরি করা যায়নি। আবার চেষ্টা করুন।");
- }
-}
-
-function downloadQR(){
- if(!qrGenerated){
-  alert("প্রথমে QR Code তৈরি করুন।");
-  return;
- }
-
- var box = document.getElementById("qrcode");
- var canvas = box.querySelector("canvas");
- var img = box.querySelector("img");
- var data = "";
-
- if(canvas){
-  data = canvas.toDataURL("image/png");
- }else if(img && img.src){
-  data = img.src;
- }
-
- if(!data){
-  alert("QR Image পাওয়া যায়নি। আবার Generate করুন।");
-  return;
- }
-
- var a = document.createElement("a");
- a.href = data;
- a.download = "rifora-word-qr.png";
- document.body.appendChild(a);
- a.click();
- document.body.removeChild(a);
-}
-
-function copyLink(){
- if(!currentLink){
-  alert("কোনো লিংক পাওয়া যায়নি।");
-  return;
- }
-
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(currentLink).then(function(){
-   alert("লিংক কপি হয়েছে!");
-  }).catch(function(){
-   fallbackCopy(currentLink);
-  });
- }else{
-  fallbackCopy(currentLink);
- }
-}
-
-function fallbackCopy(text){
- var t = document.createElement("textarea");
- t.value = text;
- t.style.position = "fixed";
- t.style.left = "-9999px";
- document.body.appendChild(t);
- t.select();
-
- try{
-  document.execCommand("copy");
-  alert("লিংক কপি হয়েছে!");
- }catch(e){
-  alert("কপি করা যায়নি। লিংকটি হাতে কপি করুন:\n" + text);
- }
-
- document.body.removeChild(t);
-}
-
-function resetPreview(){
- qrGenerated = false;
- currentLink = "";
-
- document.getElementById("qrcode").innerHTML = "";
- document.getElementById("qrResult").classList.add("hidden");
- document.getElementById("placeholder").classList.remove("hidden");
- document.getElementById("captionPreview").textContent = "";
- document.getElementById("status").innerHTML = "";
- document.getElementById("downloadBtn").disabled = true;
- document.getElementById("copyBtn").disabled = true;
-}
-
-function clearAll(){
- selectedFile = null;
-
- if(localObjectURL){
-  URL.revokeObjectURL(localObjectURL);
-  localObjectURL = null;
- }
-
- document.getElementById("wordFile").value = "";
- document.getElementById("wordUrl").value = "";
- document.getElementById("caption").value = "";
- document.getElementById("fileInfo").style.display = "none";
-
- resetPreview();
-}
-
-window.addEventListener("beforeunload",function(){
- if(localObjectURL){
-  URL.revokeObjectURL(localObjectURL);
- }
 });
-</script>
 
-<!-- LOGIN AND LOGOUT SYSTEM -->
-<script>
-(function(){
-
- "use strict";
-
- var API_BASE="https://rifat-ai-photo-editor.rifatahmedbogra.workers.dev";
- var TOKEN_KEY="rifat_ai_token";
- var USER_KEY="rifat_ai_user";
-
- var token=localStorage.getItem(TOKEN_KEY);
-
- var accountArea=document.getElementById("accountArea");
- var authGate=document.getElementById("authGate");
- var authErrorMessage=document.getElementById("authErrorMessage");
-
- function clearLogin(){
-  localStorage.removeItem(TOKEN_KEY);
-  localStorage.removeItem(USER_KEY);
- }
-
- function showGate(message){
-  document.body.classList.remove("auth-check");
-  authErrorMessage.textContent=message;
-  authGate.style.display="flex";
- }
-
- function logout(){
-
-  var currentToken=localStorage.getItem(TOKEN_KEY);
-  var button=document.getElementById("logoutBtn");
-
-  if(button){
-   button.disabled=true;
-   button.textContent="অপেক্ষা করুন...";
-  }
-
-  if(!currentToken){
-   clearLogin();
-   location.replace("login.html");
-   return;
-  }
-
-  fetch(API_BASE+"/api/logout",{
-   method:"POST",
-   headers:{
-    "Authorization":"Bearer "+currentToken
-   }
-  })
-  .catch(function(){})
-  .finally(function(){
-   clearLogin();
-   location.replace("login.html");
-  });
- }
-
- document.getElementById("loginAgainBtn").addEventListener("click",function(){
-  location.replace("login.html");
- });
-
- if(!token){
-  location.replace("login.html");
-  return;
- }
-
- fetch(API_BASE+"/api/me",{
-  method:"GET",
-  headers:{
-   "Authorization":"Bearer "+token
-  }
- })
- .then(async function(response){
-
-  var data=await response.json().catch(function(){
-   return {};
-  });
-
-  if(response.status===401 || response.status===403){
-   clearLogin();
-   location.replace("login.html");
-   return;
-  }
-
-  if(!response.ok || !data.success || !data.user){
-   throw new Error(data.message || "লগইন যাচাই করা যায়নি।");
-  }
-
-  var name=data.user.name || "সদস্য";
-
-  accountArea.innerHTML=
-   '<span class="account-name">স্বাগতম, '+
-   escapeHTML(name)+
-   '</span>'+
-   '<button type="button" class="logout-btn" id="logoutBtn">লগ আউট</button>';
-
-  document.getElementById("logoutBtn").addEventListener("click",logout);
-
-  document.body.classList.remove("auth-check");
-
- })
- .catch(function(){
-
-  showGate(
-   "সার্ভারের সঙ্গে সংযোগ করা যায়নি অথবা লগইন যাচাই ব্যর্থ হয়েছে। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।"
-  );
-
- });
+if(!getToken()){
+  showStatus("Word QR Studio ব্যবহার করতে লগইন করুন।","info-status");
+}
 
 })();
 </script>
