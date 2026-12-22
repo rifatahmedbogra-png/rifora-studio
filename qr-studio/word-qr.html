@@ -16,7 +16,7 @@
   --navy2:#102747;
   --gold:#e7b957;
   --blue:#1769aa;
-  --white:#ffffff;
+  --white:#fff;
   --muted:#aebed1;
   --border:rgba(255,255,255,.13);
 }
@@ -34,9 +34,10 @@ header{
   border-bottom:1px solid var(--border);
   background:rgba(0,0,0,.15);
 }
-.brand{color:var(--gold);font-size:25px;font-weight:bold}
+.brand{color:var(--gold);font-size:25px;font-weight:bold;letter-spacing:1px}
+header h1{font-size:27px;margin:12px 0}
 header p{color:var(--muted);margin:9px 0 0;font-size:14px}
-.container{max-width:900px;margin:25px auto;padding:0 15px 40px}
+.container{max-width:1000px;margin:25px auto;padding:0 15px 40px}
 .panel{
   background:rgba(255,255,255,.06);
   border:1px solid var(--border);
@@ -62,11 +63,13 @@ button{
 .secondary{background:#1769aa;color:#fff}
 .darkbtn{background:#263b56;color:#fff}
 button:disabled{opacity:.45;cursor:not-allowed}
-.actions{margin-top:18px}
+.actions{margin-top:18px;display:flex;flex-wrap:wrap;gap:7px}
 #qrcode{
   background:#fff;display:inline-block;padding:15px;
   border-radius:12px;min-width:180px;min-height:180px;
 }
+#qrcode canvas{max-width:100%;height:auto}
+#qrcode img{max-width:100%;height:auto}
 .qr-area{text-align:center;margin-top:20px}
 .status{
   padding:12px;border-radius:9px;background:rgba(255,255,255,.07);
@@ -89,6 +92,17 @@ a{color:var(--gold)}
   background:rgba(231,185,87,.08);
   border-radius:12px;padding:16px;margin-bottom:18px;line-height:1.8;
 }
+.two-col{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+@media(max-width:650px){
+  .two-col{grid-template-columns:1fr}
+  header h1{font-size:22px}
+  .panel{padding:17px}
+  .actions button{flex:1 1 100%}
+}
 </style>
 </head>
 
@@ -98,6 +112,7 @@ a{color:var(--gold)}
   <div class="brand">RIFORA STUDIO</div>
   <h1>Word QR Studio Pro</h1>
   <p>Word Document QR Generator & QR Embedder</p>
+  <p>শিখুন • জানুন • দক্ষতা বাড়ান • কাজ সম্পন্ন করুন</p>
 </header>
 
 <div id="authGate" class="auth-screen hidden">
@@ -142,7 +157,8 @@ a{color:var(--gold)}
       </div>
 
       <p class="hint">
-        DOC এবং DOCX ফাইল থেকে QR তৈরি করা যাবে। Word ফাইলে QR যুক্ত করে নতুন ফাইল ডাউনলোডের সুবিধাটি DOCX-এর জন্য।
+        DOC এবং DOCX ফাইল থেকে QR তৈরি করা যাবে।
+        মূল Word ফাইলে QR যুক্ত করে নতুন ফাইল ডাউনলোডের সুবিধাটি শুধু DOCX-এর জন্য।
       </p>
 
       <label for="wordMode">QR তৈরির পদ্ধতি</label>
@@ -163,69 +179,73 @@ a{color:var(--gold)}
       </div>
     </section>
 
-    <section class="panel">
-      <h2>২. QR Code ডিজাইন</h2>
+    <div class="two-col">
+      <section class="panel">
+        <h2>২. QR Code ডিজাইন</h2>
 
-      <label for="qrSize">QR Code-এর আকার</label>
-      <select id="qrSize">
-        <option value="180">180 × 180</option>
-        <option value="240" selected>240 × 240</option>
-        <option value="300">300 × 300</option>
-        <option value="360">360 × 360</option>
-        <option value="420">420 × 420</option>
-      </select>
+        <label for="qrSize">QR Code-এর আকার</label>
+        <select id="qrSize">
+          <option value="180">180 × 180</option>
+          <option value="240" selected>240 × 240</option>
+          <option value="300">300 × 300</option>
+          <option value="360">360 × 360</option>
+          <option value="420">420 × 420</option>
+        </select>
 
-      <label for="qrColor">QR Code-এর রং</label>
-      <input type="color" id="qrColor" value="#071426">
+        <label for="qrColor">QR Code-এর রং</label>
+        <input type="color" id="qrColor" value="#071426">
 
-      <label for="qrBg">QR Code-এর ব্যাকগ্রাউন্ড</label>
-      <input type="color" id="qrBg" value="#ffffff">
+        <label for="qrBg">QR Code-এর ব্যাকগ্রাউন্ড</label>
+        <input type="color" id="qrBg" value="#ffffff">
 
-      <label for="qrLevel">QR Error Correction</label>
-      <select id="qrLevel">
-        <option value="L">Low</option>
-        <option value="M" selected>Medium</option>
-        <option value="Q">Quartile</option>
-        <option value="H">High</option>
-      </select>
+        <label for="qrLevel">QR Error Correction</label>
+        <select id="qrLevel">
+          <option value="L">Low</option>
+          <option value="M" selected>Medium</option>
+          <option value="Q">Quartile</option>
+          <option value="H">High</option>
+        </select>
 
-      <label for="caption">QR Code-এর নিচে ক্যাপশন (ঐচ্ছিক)</label>
-      <input type="text" id="caption" maxlength="80" placeholder="যেমন: Scan to open document">
-    </section>
+        <label for="caption">QR Code-এর নিচে ক্যাপশন (ঐচ্ছিক)</label>
+        <input type="text" id="caption" maxlength="80" placeholder="যেমন: Scan to open document">
+      </section>
 
-    <section class="panel">
-      <h2>৩. DOCX ফাইলে QR যুক্ত করার সেটিংস</h2>
+      <section class="panel">
+        <h2>৩. DOCX ফাইলে QR যুক্ত করার সেটিংস</h2>
 
-      <div class="warning">
-        এই সুবিধার জন্য কম্পিউটারে থাকা DOCX ফাইল ব্যবহার করতে হবে। অনলাইন লিংক দিয়ে মূল Word ফাইল পরিবর্তন করা হবে না।
-      </div>
+        <div class="warning">
+          এই সুবিধার জন্য কম্পিউটারে থাকা DOCX ফাইল ব্যবহার করতে হবে।
+          অনলাইন লিংক দিয়ে মূল Word ফাইল পরিবর্তন করা হবে না।
+        </div>
 
-      <label for="qrPosition">ডকুমেন্টে QR-এর অবস্থান</label>
-      <select id="qrPosition">
-        <option value="end">ডকুমেন্টের শেষে</option>
-        <option value="start">ডকুমেন্টের শুরুতে</option>
-      </select>
+        <label for="qrPosition">ডকুমেন্টে QR-এর অবস্থান</label>
+        <select id="qrPosition">
+          <option value="end">ডকুমেন্টের শেষে</option>
+          <option value="start">ডকুমেন্টের শুরুতে</option>
+        </select>
 
-      <label for="qrAlign">QR-এর অ্যালাইনমেন্ট</label>
-      <select id="qrAlign">
-        <option value="center">মাঝখানে (Center)</option>
-        <option value="left">বাম পাশে (Left)</option>
-        <option value="right">ডান পাশে (Right)</option>
-      </select>
+        <label for="qrAlign">QR-এর অ্যালাইনমেন্ট</label>
+        <select id="qrAlign">
+          <option value="center">মাঝখানে (Center)</option>
+          <option value="left">বাম পাশে (Left)</option>
+          <option value="right">ডান পাশে (Right)</option>
+        </select>
 
-      <label for="embedSize">Word ফাইলে QR-এর আকার</label>
-      <select id="embedSize">
-        <option value="1">ছোট — 1 inch</option>
-        <option value="1.5" selected>মাঝারি — 1.5 inch</option>
-        <option value="2">বড় — 2 inch</option>
-        <option value="2.5">আরও বড় — 2.5 inch</option>
-        <option value="3">3 inch</option>
-      </select>
+        <label for="embedSize">Word ফাইলে QR-এর আকার</label>
+        <select id="embedSize">
+          <option value="1">ছোট — 1 inch</option>
+          <option value="1.5" selected>মাঝারি — 1.5 inch</option>
+          <option value="2">বড় — 2 inch</option>
+          <option value="2.5">আরও বড় — 2.5 inch</option>
+          <option value="3">3 inch</option>
+        </select>
 
-      <p class="hint">
-        QR আলাদা একটি প্যারাগ্রাফ হিসেবে ডকুমেন্টের শুরুতে অথবা শেষে যুক্ত হবে। মূল Word ফাইল অপরিবর্তিত থাকবে; নতুন একটি DOCX তৈরি হবে।
-      </p>
-    </section>
+        <p class="hint">
+          QR আলাদা একটি প্যারাগ্রাফ হিসেবে ডকুমেন্টের শুরুতে অথবা শেষে যুক্ত হবে।
+          মূল Word ফাইল অপরিবর্তিত থাকবে; নতুন একটি DOCX তৈরি হবে।
+        </p>
+      </section>
+    </div>
 
     <section class="panel">
       <h2>৪. QR Code Preview</h2>
@@ -235,7 +255,9 @@ a{color:var(--gold)}
         <p id="qrCaption" class="hint"></p>
       </div>
 
-      <div id="status" class="status">প্রথমে Word ফাইল নির্বাচন করে QR তৈরি করুন।</div>
+      <div id="status" class="status">
+        প্রথমে Word ফাইল নির্বাচন করে QR তৈরি করুন।
+      </div>
 
       <div class="actions">
         <button class="secondary" id="downloadQRBtn" onclick="downloadQR()" disabled>
@@ -307,7 +329,10 @@ function lockTools(){
   currentLink = "";
   hide("mainApp");
   show("permissionGate");
-  document.getElementById("requestPermissionBtn").disabled = false;
+
+  const button = document.getElementById("requestPermissionBtn");
+  if(button) button.disabled = false;
+
   invalidateQR(false);
 }
 
@@ -345,7 +370,8 @@ async function checkAuth(){
     if(!response.ok) throw new Error("লগইন যাচাই করা যায়নি।");
 
     const data = await response.json();
-    const user = data.user || JSON.parse(localStorage.getItem(USER_KEY) || "{}");
+    const savedUser = JSON.parse(localStorage.getItem(USER_KEY) || "{}");
+    const user = data.user || savedUser;
 
     document.getElementById("userInfo").textContent =
       "লগইন করা অ্যাকাউন্ট: " + (user.email || user.name || "আপনার অ্যাকাউন্ট");
@@ -479,7 +505,6 @@ async function requestPermission(){
     }
 
     alert(data.message || "আপনার অনুমতির আবেদন পাঠানো হয়েছে।");
-
     await refreshPermission();
 
   }catch(error){
@@ -518,7 +543,6 @@ async function logout(){
 
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(USER_KEY);
-
   location.href = "login.html";
 }
 
@@ -570,7 +594,7 @@ function invalidateQR(updateMessage=true){
   document.getElementById("qrcode").innerHTML = "";
   document.getElementById("qrCaption").textContent = "";
 
-  if(updateMessage && document.getElementById("status")){
+  if(updateMessage){
     setStatus("সেটিংস পরিবর্তন হয়েছে। নতুন করে QR তৈরি করুন।");
   }
 }
@@ -659,12 +683,11 @@ async function generateQR(){
       correctLevel:getErrorCorrection()
     });
 
-    await new Promise(resolve=>setTimeout(resolve,250));
+    await new Promise(resolve=>setTimeout(resolve,300));
 
     if(!hasQrAccess) throw new Error("QR ব্যবহারের অনুমতি পাওয়া যায়নি।");
 
     generatedQR = true;
-
     document.getElementById("downloadQRBtn").disabled = false;
 
     const isLocal = mode === "local";
@@ -732,7 +755,9 @@ async function downloadQR(){
     const link = document.createElement("a");
     link.download = "Rifora-Word-QR.png";
     link.href = canvas.toDataURL("image/png");
+    document.body.appendChild(link);
     link.click();
+    link.remove();
 
   }catch(error){
     alert(error.message);
@@ -793,42 +818,63 @@ async function downloadDocxWithQR(){
     if(!originalCanvas) throw new Error("QR Image পাওয়া যায়নি।");
 
     const qrCanvas = addCaptionToQRCanvas(originalCanvas);
-    const qrBlob = await new Promise(resolve=>qrCanvas.toBlob(resolve,"image/png"));
+
+    const qrBlob = await new Promise(resolve=>{
+      qrCanvas.toBlob(resolve,"image/png");
+    });
 
     if(!qrBlob) throw new Error("QR PNG তৈরি করা যায়নি।");
 
     const zip = await JSZip.loadAsync(selectedFile);
+
     const documentFile = zip.file("word/document.xml");
     const relsFile = zip.file("word/_rels/document.xml.rels");
+    const contentTypesFile = zip.file("[Content_Types].xml");
 
-    if(!documentFile || !relsFile){
-      throw new Error("এটি সঠিক DOCX ফাইল নয় অথবা প্রয়োজনীয় Word অংশ পাওয়া যায়নি।");
+    if(!documentFile || !relsFile || !contentTypesFile){
+      throw new Error("DOCX ফাইলের প্রয়োজনীয় অংশ পাওয়া যায়নি।");
     }
 
     let documentXML = await documentFile.async("string");
     let relsXML = await relsFile.async("string");
+    let contentTypesXML = await contentTypesFile.async("string");
+
+    if(!documentXML.includes("</w:body>")){
+      throw new Error("Word Document-এর Body অংশ পাওয়া যায়নি।");
+    }
+
+    if(!relsXML.includes("</Relationships>")){
+      throw new Error("Word Relationship ফাইলটি সঠিক নয়।");
+    }
+
+    if(!contentTypesXML.includes("</Types>")){
+      throw new Error("Word Content Types ফাইলটি সঠিক নয়।");
+    }
 
     const imageData = await qrBlob.arrayBuffer();
 
-    const existingIds = [...relsXML.matchAll(/Id="rId(\d+)"/g)]
+    // নতুন Relationship ID নির্ধারণ
+    const existingIds = [...relsXML.matchAll(/\bId="rId(\d+)"/g)]
       .map(match=>Number(match[1]));
 
     const nextId = Math.max(0,...existingIds) + 1;
     const relationshipId = "rId" + nextId;
 
+    // আলাদা নামের ছবি, যাতে পুরোনো ছবি প্রতিস্থাপিত না হয়
+    const imageName = "rifora-qr-" + Date.now() + ".png";
+
     const relationship =
       '<Relationship Id="' + relationshipId +
       '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image"' +
-      ' Target="media/rifora-qr.png"/>';
+      ' Target="media/' + imageName + '"/>';
 
-    relsXML = relsXML.replace("</Relationships>",relationship + "</Relationships>");
+    relsXML = relsXML.replace(
+      "</Relationships>",
+      relationship + "</Relationships>"
+    );
 
-    const contentTypesFile = zip.file("[Content_Types].xml");
-    if(!contentTypesFile) throw new Error("DOCX Content Types পাওয়া যায়নি।");
-
-    let contentTypesXML = await contentTypesFile.async("string");
-
-    if(!/Extension="png"/i.test(contentTypesXML)){
+    // PNG Content Type নিশ্চিত করা
+    if(!/<Default\b[^>]*Extension=["']png["']/i.test(contentTypesXML)){
       contentTypesXML = contentTypesXML.replace(
         "</Types>",
         '<Default Extension="png" ContentType="image/png"/></Types>'
@@ -837,9 +883,16 @@ async function downloadDocxWithQR(){
 
     const inches = Number(document.getElementById("embedSize").value);
     const emu = Math.round(inches * 914400);
+
     const alignment = document.getElementById("qrAlign").value;
     const position = document.getElementById("qrPosition").value;
 
+    const existingDocPrIds = [...documentXML.matchAll(/<wp:docPr\b[^>]*\bid="(\d+)"/g)]
+      .map(match=>Number(match[1]));
+
+    const docPrId = Math.max(0,...existingDocPrIds) + 1;
+
+    // Word DrawingML: QR ছবির XML
     const paragraph =
       '<w:p>' +
         '<w:pPr><w:jc w:val="' + alignment + '"/></w:pPr>' +
@@ -848,45 +901,79 @@ async function downloadDocxWithQR(){
           ' xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"' +
           ' xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"' +
           ' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+
             '<wp:extent cx="' + emu + '" cy="' + emu + '"/>' +
-            '<wp:docPr id="' + (nextId + 100) + '" name="Rifora QR Code"/>' +
+            '<wp:docPr id="' + docPrId + '" name="Rifora QR Code"/>' +
             '<wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr>' +
+
             '<a:graphic>' +
               '<a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture">' +
                 '<pic:pic>' +
+
                   '<pic:nvPicPr>' +
                     '<pic:cNvPr id="0" name="Rifora QR Code"/>' +
                     '<pic:cNvPicPr><a:picLocks noChangeAspect="1"/></pic:cNvPicPr>' +
                   '</pic:nvPicPr>' +
+
                   '<pic:blipFill>' +
                     '<a:blip r:embed="' + relationshipId + '"/>' +
                     '<a:stretch><a:fillRect/></a:stretch>' +
                   '</pic:blipFill>' +
+
                   '<pic:spPr>' +
-                    '<a:xfrm><a:off x="0" y="0"/><a:ext cx="' + emu + ' cy="' + emu + '"/></a:xfrm>' +
+                    '<a:xfrm>' +
+                      '<a:off x="0" y="0"/>' +
+                      '<a:ext cx="' + emu + '" cy="' + emu + '"/>' +
+                    '</a:xfrm>' +
                     '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>' +
                   '</pic:spPr>' +
+
                 '</pic:pic>' +
               '</a:graphicData>' +
             '</a:graphic>' +
+
           '</wp:inline>' +
         '</w:drawing></w:r>' +
       '</w:p>';
 
+    // শুরুতে অথবা শেষে QR প্যারাগ্রাফ যুক্ত করা
     if(position === "start"){
-      documentXML = documentXML.replace(/(<w:body[^>]*>)/,"$1" + paragraph);
+      const bodyOpening = documentXML.match(/<w:body\b[^>]*>/);
+
+      if(!bodyOpening){
+        throw new Error("Word Body শুরু খুঁজে পাওয়া যায়নি।");
+      }
+
+      const insertAt = bodyOpening.index + bodyOpening[0].length;
+
+      documentXML =
+        documentXML.slice(0,insertAt) +
+        paragraph +
+        documentXML.slice(insertAt);
+
     }else{
-      if(documentXML.includes("<w:sectPr")){
-        documentXML = documentXML.replace("<w:sectPr",paragraph + "<w:sectPr");
+      const sectionMatch = documentXML.match(/<w:sectPr\b/);
+
+      if(sectionMatch){
+        documentXML =
+          documentXML.slice(0,sectionMatch.index) +
+          paragraph +
+          documentXML.slice(sectionMatch.index);
       }else{
-        documentXML = documentXML.replace("</w:body>",paragraph + "</w:body>");
+        documentXML = documentXML.replace(
+          "</w:body>",
+          paragraph + "</w:body>"
+        );
       }
     }
 
-    zip.file("word/media/rifora-qr.png",imageData);
+    // নতুন ছবি ও সংশোধিত XML ZIP-এ সংরক্ষণ
+    zip.file("word/media/" + imageName,imageData);
     zip.file("word/document.xml",documentXML);
     zip.file("word/_rels/document.xml.rels",relsXML);
     zip.file("[Content_Types].xml",contentTypesXML);
+
+    setStatus("নতুন Word ফাইল প্রস্তুত হচ্ছে...");
 
     const outputBlob = await zip.generateAsync({
       type:"blob",
@@ -895,24 +982,36 @@ async function downloadDocxWithQR(){
       compressionOptions:{level:6}
     });
 
+    if(!outputBlob || outputBlob.size === 0){
+      throw new Error("নতুন Word ফাইল তৈরি করা যায়নি।");
+    }
+
     const originalName = selectedFile.name.replace(/\.docx$/i,"");
     const downloadURL = URL.createObjectURL(outputBlob);
 
     const link = document.createElement("a");
     link.href = downloadURL;
     link.download = originalName + "-with-QR.docx";
+
     document.body.appendChild(link);
     link.click();
     link.remove();
 
-    setTimeout(()=>URL.revokeObjectURL(downloadURL),3000);
+    setTimeout(()=>{
+      URL.revokeObjectURL(downloadURL);
+    },10000);
 
-    setStatus("সফলভাবে নতুন DOCX তৈরি হয়েছে।");
+    setStatus(
+      "নতুন DOCX ফাইল তৈরি হয়েছে। ডাউনলোড শুরু হওয়ার কথা। " +
+      "ফাইলটি আপনার কম্পিউটারের Downloads ফোল্ডারে দেখুন।"
+    );
 
   }catch(error){
-    console.error(error);
+    console.error("DOCX Download Error:",error);
+
     setStatus("DOCX তৈরি করা যায়নি: " + error.message);
-    alert("সমস্যা: " + error.message);
+    alert("Word ফাইল তৈরি করতে সমস্যা হয়েছে:\n" + error.message);
+
   }finally{
     button.disabled = false;
   }
@@ -924,21 +1023,24 @@ async function copyCurrentLink(){
 
     if(!currentLink) throw new Error("আগে QR তৈরি করুন।");
 
-    await navigator.clipboard.writeText(currentLink);
-    alert("লিংক কপি হয়েছে।");
-
-  }catch(error){
-    if(currentLink && hasQrAccess){
+    if(navigator.clipboard && window.isSecureContext){
+      await navigator.clipboard.writeText(currentLink);
+    }else{
       const temp = document.createElement("textarea");
       temp.value = currentLink;
       document.body.appendChild(temp);
       temp.select();
-      document.execCommand("copy");
+
+      const copied = document.execCommand("copy");
       temp.remove();
-      alert("লিংক কপি হয়েছে।");
-    }else{
-      alert(error.message);
+
+      if(!copied) throw new Error("লিংক কপি করা যায়নি।");
     }
+
+    alert("লিংক কপি হয়েছে।");
+
+  }catch(error){
+    alert(error.message);
   }
 }
 
