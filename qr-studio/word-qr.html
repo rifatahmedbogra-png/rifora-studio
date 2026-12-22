@@ -34,11 +34,7 @@ header{
   border-bottom:1px solid var(--border);
   background:rgba(0,0,0,.15);
 }
-.brand{
-  color:var(--gold);
-  font-size:25px;
-  font-weight:bold;
-}
+.brand{color:var(--gold);font-size:25px;font-weight:bold}
 header p{color:var(--muted);margin:9px 0 0;font-size:14px}
 .container{max-width:900px;margin:25px auto;padding:0 15px 40px}
 .panel{
@@ -52,25 +48,15 @@ header p{color:var(--muted);margin:9px 0 0;font-size:14px}
 h2{font-size:19px;color:var(--gold);margin:0 0 17px}
 label{display:block;font-weight:bold;margin:15px 0 8px}
 input,select,textarea{
-  width:100%;
-  padding:12px;
-  border:1px solid #405878;
-  border-radius:9px;
-  background:#0b1d34;
-  color:#fff;
-  font-size:15px;
+  width:100%;padding:12px;border:1px solid #405878;
+  border-radius:9px;background:#0b1d34;color:#fff;font-size:15px;
 }
 input[type="file"]{padding:10px}
 input[type="color"]{height:48px;padding:5px}
 small,.hint{color:var(--muted);line-height:1.7}
 button{
-  border:0;
-  border-radius:9px;
-  padding:12px 17px;
-  font-size:15px;
-  font-weight:bold;
-  cursor:pointer;
-  margin:7px 5px 0 0;
+  border:0;border-radius:9px;padding:12px 17px;font-size:15px;
+  font-weight:bold;cursor:pointer;margin:7px 5px 0 0;
 }
 .primary{background:var(--gold);color:#172338}
 .secondary{background:#1769aa;color:#fff}
@@ -78,43 +64,30 @@ button{
 button:disabled{opacity:.45;cursor:not-allowed}
 .actions{margin-top:18px}
 #qrcode{
-  background:#fff;
-  display:inline-block;
-  padding:15px;
-  border-radius:12px;
-  min-width:180px;
-  min-height:180px;
+  background:#fff;display:inline-block;padding:15px;
+  border-radius:12px;min-width:180px;min-height:180px;
 }
 .qr-area{text-align:center;margin-top:20px}
 .status{
-  padding:12px;
-  border-radius:9px;
-  background:rgba(255,255,255,.07);
-  margin-top:14px;
-  line-height:1.6;
-  color:#dce8f6;
-  overflow-wrap:anywhere;
+  padding:12px;border-radius:9px;background:rgba(255,255,255,.07);
+  margin-top:14px;line-height:1.6;color:#dce8f6;overflow-wrap:anywhere;
 }
 .warning{
-  border-left:4px solid var(--gold);
-  background:rgba(231,185,87,.09);
-  padding:13px;
-  border-radius:7px;
-  color:#f5e5bd;
-  line-height:1.7;
-  margin-top:15px;
+  border-left:4px solid var(--gold);background:rgba(231,185,87,.09);
+  padding:13px;border-radius:7px;color:#f5e5bd;
+  line-height:1.7;margin-top:15px;
 }
 .hidden{display:none!important}
 footer{text-align:center;color:var(--muted);padding:20px;font-size:13px}
 a{color:var(--gold)}
 .auth-screen{
-  max-width:500px;
-  margin:60px auto;
-  padding:25px;
-  text-align:center;
-  background:#102747;
-  border:1px solid var(--border);
-  border-radius:15px;
+  max-width:500px;margin:45px auto;padding:25px;text-align:center;
+  background:#102747;border:1px solid var(--border);border-radius:15px;
+}
+.permission-status{
+  border:1px solid rgba(231,185,87,.4);
+  background:rgba(231,185,87,.08);
+  border-radius:12px;padding:16px;margin-bottom:18px;line-height:1.8;
 }
 </style>
 </head>
@@ -134,125 +107,151 @@ a{color:var(--gold)}
   <button class="darkbtn" onclick="checkAuth()">আবার চেষ্টা করুন</button>
 </div>
 
+<div id="permissionGate" class="auth-screen hidden">
+  <h2>QR ব্যবহারের অনুমতি প্রয়োজন</h2>
+  <div id="permissionMessage" class="permission-status">
+    আপনার QR ব্যবহারের অনুমতি যাচাই করা হচ্ছে।
+  </div>
+  <button class="primary" id="requestPermissionBtn" onclick="requestPermission()">
+    Admin-এর কাছে অনুমতি চান
+  </button>
+  <button class="darkbtn" onclick="refreshPermission()">আবার যাচাই করুন</button>
+  <button class="darkbtn" onclick="logout()">লগআউট</button>
+</div>
+
 <main id="mainApp" class="container hidden">
 
   <section class="panel">
-    <h2>১. Word ফাইল নির্বাচন করুন</h2>
-
-    <label for="wordFile">কম্পিউটার থেকে Word ফাইল নির্বাচন করুন</label>
-    <input type="file" id="wordFile" accept=".doc,.docx">
-
-    <div id="fileInfo" class="status">
-      এখনো কোনো Word ফাইল নির্বাচন করা হয়নি।
+    <h2>QR ব্যবহারের অনুমতি</h2>
+    <div id="accessStatus" class="permission-status">
+      অনুমোদন যাচাই করা হচ্ছে...
     </div>
-
-    <p class="hint">
-      DOC এবং DOCX ফাইল থেকে QR তৈরি করা যাবে। তবে Word ফাইলের ভেতরে QR যুক্ত করে নতুন ফাইল ডাউনলোড করার সুবিধাটি DOCX-এর জন্য।
-    </p>
-
-    <label for="wordMode">QR তৈরির পদ্ধতি</label>
-    <select id="wordMode">
-      <option value="local">কম্পিউটার থেকে Word ফাইল</option>
-      <option value="online">অনলাইন Word Link</option>
-    </select>
-
-    <div id="onlineBox" class="hidden">
-      <label for="onlineLink">অনলাইন Word ফাইলের শেয়ার লিংক</label>
-      <input type="url" id="onlineLink" placeholder="https://example.com/document.docx">
-    </div>
-
-    <div class="actions">
-      <button class="primary" id="generateBtn" onclick="generateQR()">QR Code তৈরি করুন</button>
-    </div>
+    <button class="darkbtn" onclick="refreshPermission()">অনুমতি পুনরায় যাচাই</button>
   </section>
 
-  <section class="panel">
-    <h2>২. QR Code ডিজাইন</h2>
+  <div id="toolContent">
 
-    <label for="qrSize">QR Code-এর আকার</label>
-    <select id="qrSize">
-      <option value="180">180 × 180</option>
-      <option value="240" selected>240 × 240</option>
-      <option value="300">300 × 300</option>
-      <option value="360">360 × 360</option>
-      <option value="420">420 × 420</option>
-    </select>
+    <section class="panel">
+      <h2>১. Word ফাইল নির্বাচন করুন</h2>
 
-    <label for="qrColor">QR Code-এর রং</label>
-    <input type="color" id="qrColor" value="#071426">
+      <label for="wordFile">কম্পিউটার থেকে Word ফাইল নির্বাচন করুন</label>
+      <input type="file" id="wordFile" accept=".doc,.docx">
 
-    <label for="qrBg">QR Code-এর ব্যাকগ্রাউন্ড</label>
-    <input type="color" id="qrBg" value="#ffffff">
+      <div id="fileInfo" class="status">
+        এখনো কোনো Word ফাইল নির্বাচন করা হয়নি।
+      </div>
 
-    <label for="qrLevel">QR Error Correction</label>
-    <select id="qrLevel">
-      <option value="L">Low</option>
-      <option value="M" selected>Medium</option>
-      <option value="Q">Quartile</option>
-      <option value="H">High</option>
-    </select>
+      <p class="hint">
+        DOC এবং DOCX ফাইল থেকে QR তৈরি করা যাবে। Word ফাইলে QR যুক্ত করে নতুন ফাইল ডাউনলোডের সুবিধাটি DOCX-এর জন্য।
+      </p>
 
-    <label for="caption">QR Code-এর নিচে ক্যাপশন (ঐচ্ছিক)</label>
-    <input type="text" id="caption" maxlength="80" placeholder="যেমন: Scan to open document">
-  </section>
+      <label for="wordMode">QR তৈরির পদ্ধতি</label>
+      <select id="wordMode">
+        <option value="local">কম্পিউটার থেকে Word ফাইল</option>
+        <option value="online">অনলাইন Word Link</option>
+      </select>
 
-  <section class="panel">
-    <h2>৩. DOCX ফাইলে QR যুক্ত করার সেটিংস</h2>
+      <div id="onlineBox" class="hidden">
+        <label for="onlineLink">অনলাইন Word ফাইলের শেয়ার লিংক</label>
+        <input type="url" id="onlineLink" placeholder="https://example.com/document.docx">
+      </div>
 
-    <div class="warning">
-      এই সুবিধার জন্য আপনার কম্পিউটারে থাকা DOCX ফাইল ব্যবহার করতে হবে। অনলাইন লিংক দিয়ে সরাসরি মূল Word ফাইল পরিবর্তন করা হবে না।
-    </div>
+      <div class="actions">
+        <button class="primary" id="generateBtn" onclick="generateQR()">
+          QR Code তৈরি করুন
+        </button>
+      </div>
+    </section>
 
-    <label for="qrPosition">ডকুমেন্টে QR-এর অবস্থান</label>
-    <select id="qrPosition">
-      <option value="end">ডকুমেন্টের শেষে</option>
-      <option value="start">ডকুমেন্টের শুরুতে</option>
-    </select>
+    <section class="panel">
+      <h2>২. QR Code ডিজাইন</h2>
 
-    <label for="qrAlign">QR-এর অ্যালাইনমেন্ট</label>
-    <select id="qrAlign">
-      <option value="center">মাঝখানে (Center)</option>
-      <option value="left">বাম পাশে (Left)</option>
-      <option value="right">ডান পাশে (Right)</option>
-    </select>
+      <label for="qrSize">QR Code-এর আকার</label>
+      <select id="qrSize">
+        <option value="180">180 × 180</option>
+        <option value="240" selected>240 × 240</option>
+        <option value="300">300 × 300</option>
+        <option value="360">360 × 360</option>
+        <option value="420">420 × 420</option>
+      </select>
 
-    <label for="embedSize">Word ফাইলে QR-এর আকার</label>
-    <select id="embedSize">
-      <option value="1">ছোট — 1 inch</option>
-      <option value="1.5" selected>মাঝারি — 1.5 inch</option>
-      <option value="2">বড় — 2 inch</option>
-      <option value="2.5">আরও বড় — 2.5 inch</option>
-      <option value="3">3 inch</option>
-    </select>
+      <label for="qrColor">QR Code-এর রং</label>
+      <input type="color" id="qrColor" value="#071426">
 
-    <p class="hint">
-      QR-টি আলাদা একটি প্যারাগ্রাফ হিসেবে ডকুমেন্টের শুরুতে অথবা শেষে যুক্ত হবে। মূল Word ফাইল অপরিবর্তিত থাকবে; নতুন একটি DOCX তৈরি হবে।
-    </p>
-  </section>
+      <label for="qrBg">QR Code-এর ব্যাকগ্রাউন্ড</label>
+      <input type="color" id="qrBg" value="#ffffff">
 
-  <section class="panel">
-    <h2>৪. QR Code Preview</h2>
+      <label for="qrLevel">QR Error Correction</label>
+      <select id="qrLevel">
+        <option value="L">Low</option>
+        <option value="M" selected>Medium</option>
+        <option value="Q">Quartile</option>
+        <option value="H">High</option>
+      </select>
 
-    <div class="qr-area">
-      <div id="qrcode"></div>
-      <p id="qrCaption" class="hint"></p>
-    </div>
+      <label for="caption">QR Code-এর নিচে ক্যাপশন (ঐচ্ছিক)</label>
+      <input type="text" id="caption" maxlength="80" placeholder="যেমন: Scan to open document">
+    </section>
 
-    <div id="status" class="status">প্রথমে Word ফাইল নির্বাচন করে QR তৈরি করুন।</div>
+    <section class="panel">
+      <h2>৩. DOCX ফাইলে QR যুক্ত করার সেটিংস</h2>
 
-    <div class="actions">
-      <button class="secondary" id="downloadQRBtn" onclick="downloadQR()" disabled>
-        QR Code PNG ডাউনলোড
-      </button>
+      <div class="warning">
+        এই সুবিধার জন্য কম্পিউটারে থাকা DOCX ফাইল ব্যবহার করতে হবে। অনলাইন লিংক দিয়ে মূল Word ফাইল পরিবর্তন করা হবে না।
+      </div>
 
-      <button class="primary" id="downloadDocxBtn" onclick="downloadDocxWithQR()" disabled>
-        QR যুক্ত DOCX ডাউনলোড
-      </button>
+      <label for="qrPosition">ডকুমেন্টে QR-এর অবস্থান</label>
+      <select id="qrPosition">
+        <option value="end">ডকুমেন্টের শেষে</option>
+        <option value="start">ডকুমেন্টের শুরুতে</option>
+      </select>
 
-      <button class="darkbtn" onclick="copyCurrentLink()">লিংক কপি করুন</button>
-      <button class="darkbtn" onclick="clearAll()">সব মুছুন</button>
-    </div>
-  </section>
+      <label for="qrAlign">QR-এর অ্যালাইনমেন্ট</label>
+      <select id="qrAlign">
+        <option value="center">মাঝখানে (Center)</option>
+        <option value="left">বাম পাশে (Left)</option>
+        <option value="right">ডান পাশে (Right)</option>
+      </select>
+
+      <label for="embedSize">Word ফাইলে QR-এর আকার</label>
+      <select id="embedSize">
+        <option value="1">ছোট — 1 inch</option>
+        <option value="1.5" selected>মাঝারি — 1.5 inch</option>
+        <option value="2">বড় — 2 inch</option>
+        <option value="2.5">আরও বড় — 2.5 inch</option>
+        <option value="3">3 inch</option>
+      </select>
+
+      <p class="hint">
+        QR আলাদা একটি প্যারাগ্রাফ হিসেবে ডকুমেন্টের শুরুতে অথবা শেষে যুক্ত হবে। মূল Word ফাইল অপরিবর্তিত থাকবে; নতুন একটি DOCX তৈরি হবে।
+      </p>
+    </section>
+
+    <section class="panel">
+      <h2>৪. QR Code Preview</h2>
+
+      <div class="qr-area">
+        <div id="qrcode"></div>
+        <p id="qrCaption" class="hint"></p>
+      </div>
+
+      <div id="status" class="status">প্রথমে Word ফাইল নির্বাচন করে QR তৈরি করুন।</div>
+
+      <div class="actions">
+        <button class="secondary" id="downloadQRBtn" onclick="downloadQR()" disabled>
+          QR Code PNG ডাউনলোড
+        </button>
+
+        <button class="primary" id="downloadDocxBtn" onclick="downloadDocxWithQR()" disabled>
+          QR যুক্ত DOCX ডাউনলোড
+        </button>
+
+        <button class="darkbtn" onclick="copyCurrentLink()">লিংক কপি করুন</button>
+        <button class="darkbtn" onclick="clearAll()">সব মুছুন</button>
+      </div>
+    </section>
+
+  </div>
 
   <section class="panel">
     <h2>অ্যাকাউন্ট</h2>
@@ -267,6 +266,8 @@ a{color:var(--gold)}
 </footer>
 
 <script>
+"use strict";
+
 const API_BASE = "https://rifat-ai-photo-editor.rifatahmedbogra.workers.dev";
 const TOKEN_KEY = "rifat_ai_token";
 const USER_KEY = "rifat_ai_user";
@@ -276,45 +277,235 @@ let currentLink = "";
 let generatedQR = false;
 let uploadedFileURL = "";
 let qrInstance = null;
+let hasQrAccess = false;
+let isAdmin = false;
+let permissionStatus = "unknown";
 
 function goLogin(){
   location.href = "login.html?next=word-qr.html";
 }
 
+function getToken(){
+  return localStorage.getItem(TOKEN_KEY);
+}
+
+function show(id){
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function hide(id){
+  document.getElementById(id).classList.add("hidden");
+}
+
+function setStatus(message){
+  document.getElementById("status").textContent = message;
+}
+
+function lockTools(){
+  hasQrAccess = false;
+  generatedQR = false;
+  currentLink = "";
+  hide("mainApp");
+  show("permissionGate");
+  document.getElementById("requestPermissionBtn").disabled = false;
+  invalidateQR(false);
+}
+
+function unlockTools(){
+  hasQrAccess = true;
+  hide("authGate");
+  hide("permissionGate");
+  show("mainApp");
+  show("toolContent");
+
+  document.getElementById("accessStatus").textContent =
+    isAdmin
+      ? "Admin অ্যাকাউন্ট: QR Studio ব্যবহারের পূর্ণ অনুমতি রয়েছে।"
+      : "আপনার QR ব্যবহারের অনুমতি Admin কর্তৃক অনুমোদিত।";
+}
+
 async function checkAuth(){
-  const token = localStorage.getItem(TOKEN_KEY);
+  const token = getToken();
 
   if(!token){
-    document.getElementById("authGate").classList.remove("hidden");
-    document.getElementById("mainApp").classList.add("hidden");
+    hide("mainApp");
+    hide("permissionGate");
+    show("authGate");
     return;
   }
 
+  hide("authGate");
+
   try{
-    const response = await fetch(API_BASE + "/api/me", {
+    const response = await fetch(API_BASE + "/api/me",{
       method:"GET",
       headers:{"Authorization":"Bearer " + token}
     });
 
-    if(!response.ok) throw new Error("Authentication failed");
+    if(!response.ok) throw new Error("লগইন যাচাই করা যায়নি।");
 
     const data = await response.json();
-
-    document.getElementById("authGate").classList.add("hidden");
-    document.getElementById("mainApp").classList.remove("hidden");
-
     const user = data.user || JSON.parse(localStorage.getItem(USER_KEY) || "{}");
+
     document.getElementById("userInfo").textContent =
       "লগইন করা অ্যাকাউন্ট: " + (user.email || user.name || "আপনার অ্যাকাউন্ট");
 
+    isAdmin = user.role === "admin" || user.is_admin === true;
+
+    if(isAdmin){
+      unlockTools();
+      return;
+    }
+
+    await refreshPermission();
+
   }catch(error){
-    document.getElementById("authGate").classList.remove("hidden");
-    document.getElementById("mainApp").classList.add("hidden");
+    localStorage.removeItem(TOKEN_KEY);
+    hide("mainApp");
+    hide("permissionGate");
+    show("authGate");
   }
 }
 
+async function refreshPermission(){
+  const token = getToken();
+
+  if(!token){
+    hide("mainApp");
+    hide("permissionGate");
+    show("authGate");
+    return false;
+  }
+
+  const message = document.getElementById("permissionMessage");
+  const button = document.getElementById("requestPermissionBtn");
+
+  if(message) message.textContent = "আপনার অনুমতি যাচাই করা হচ্ছে...";
+  if(button) button.disabled = true;
+
+  try{
+    const response = await fetch(API_BASE + "/api/qr-access/status",{
+      method:"GET",
+      headers:{"Authorization":"Bearer " + token}
+    });
+
+    if(!response.ok) throw new Error("অনুমতি যাচাই করা যায়নি।");
+
+    const data = await response.json();
+
+    permissionStatus = String(data.status || "none").toLowerCase();
+
+    isAdmin = data.is_admin === true || isAdmin;
+
+    hasQrAccess =
+      isAdmin ||
+      data.approved === true ||
+      permissionStatus === "approved";
+
+    if(hasQrAccess){
+      unlockTools();
+      return true;
+    }
+
+    lockTools();
+
+    if(permissionStatus === "pending"){
+      message.textContent =
+        "আপনার অনুমতির আবেদন Admin-এর কাছে পাঠানো হয়েছে। অনুমোদনের জন্য অপেক্ষা করুন।";
+      button.textContent = "আবেদন অপেক্ষমাণ";
+      button.disabled = true;
+
+    }else if(permissionStatus === "rejected"){
+      message.textContent =
+        "আপনার আগের আবেদনটি অনুমোদিত হয়নি। প্রয়োজন হলে আবার আবেদন করতে পারেন।";
+      button.textContent = "আবার অনুমতির আবেদন করুন";
+      button.disabled = false;
+
+    }else if(permissionStatus === "revoked"){
+      message.textContent =
+        "আপনার QR ব্যবহারের অনুমতি Admin বাতিল করেছেন। নতুন অনুমতির জন্য আবেদন করুন।";
+      button.textContent = "নতুন অনুমতির আবেদন করুন";
+      button.disabled = false;
+
+    }else{
+      message.textContent =
+        "আপনার QR ব্যবহারের অনুমতি এখনো নেই। QR Studio ব্যবহার করতে Admin-এর অনুমতি প্রয়োজন।";
+      button.textContent = "Admin-এর কাছে অনুমতি চান";
+      button.disabled = false;
+    }
+
+    return false;
+
+  }catch(error){
+    hasQrAccess = false;
+    lockTools();
+
+    message.textContent =
+      "অনুমতি যাচাই করা সম্ভব হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।";
+
+    button.textContent = "আবার চেষ্টা করুন";
+    button.disabled = false;
+
+    return false;
+  }
+}
+
+async function requestPermission(){
+  const token = getToken();
+  const button = document.getElementById("requestPermissionBtn");
+
+  if(!token){
+    goLogin();
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "আবেদন পাঠানো হচ্ছে...";
+
+  try{
+    const response = await fetch(API_BASE + "/api/qr-access/request",{
+      method:"POST",
+      headers:{
+        "Authorization":"Bearer " + token,
+        "Content-Type":"application/json"
+      },
+      body:JSON.stringify({})
+    });
+
+    const data = await response.json();
+
+    if(!response.ok){
+      throw new Error(data.message || "আবেদন পাঠানো যায়নি।");
+    }
+
+    alert(data.message || "আপনার অনুমতির আবেদন পাঠানো হয়েছে।");
+
+    await refreshPermission();
+
+  }catch(error){
+    alert("সমস্যা: " + error.message);
+    button.disabled = false;
+    button.textContent = "আবার অনুমতির আবেদন করুন";
+  }
+}
+
+async function ensureAccess(){
+  if(isAdmin) return true;
+
+  const token = getToken();
+  if(!token) throw new Error("আপনার লগইন প্রয়োজন।");
+
+  const allowed = await refreshPermission();
+
+  if(!allowed){
+    throw new Error("QR তৈরির জন্য Admin-এর অনুমতি প্রয়োজন।");
+  }
+
+  return true;
+}
+
 async function logout(){
-  const token = localStorage.getItem(TOKEN_KEY);
+  const token = getToken();
 
   try{
     if(token){
@@ -327,7 +518,8 @@ async function logout(){
 
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(USER_KEY);
-  goLogin();
+
+  location.href = "login.html";
 }
 
 document.getElementById("wordFile").addEventListener("change",function(){
@@ -361,17 +553,15 @@ document.getElementById("wordMode").addEventListener("change",function(){
   invalidateQR();
 });
 
-["qrSize","qrColor","qrBg","qrLevel","caption","qrPosition","qrAlign","embedSize","onlineLink"]
-.forEach(id=>{
+[
+ "qrSize","qrColor","qrBg","qrLevel","caption",
+ "qrPosition","qrAlign","embedSize","onlineLink"
+].forEach(id=>{
   document.getElementById(id).addEventListener("input",invalidateQR);
   document.getElementById(id).addEventListener("change",invalidateQR);
 });
 
-function setStatus(message){
-  document.getElementById("status").textContent = message;
-}
-
-function invalidateQR(){
+function invalidateQR(updateMessage=true){
   generatedQR = false;
   currentLink = "";
 
@@ -380,14 +570,15 @@ function invalidateQR(){
   document.getElementById("qrcode").innerHTML = "";
   document.getElementById("qrCaption").textContent = "";
 
-  if(document.getElementById("status")){
+  if(updateMessage && document.getElementById("status")){
     setStatus("সেটিংস পরিবর্তন হয়েছে। নতুন করে QR তৈরি করুন।");
   }
 }
 
 async function uploadWordFile(file){
-  const token = localStorage.getItem(TOKEN_KEY);
+  await ensureAccess();
 
+  const token = getToken();
   if(!token) throw new Error("আপনার লগইন প্রয়োজন।");
 
   const formData = new FormData();
@@ -402,6 +593,11 @@ async function uploadWordFile(file){
   const data = await response.json();
 
   if(!response.ok || !data.success || !data.file_url){
+    if(response.status === 403){
+      hasQrAccess = false;
+      lockTools();
+      throw new Error("আপনার QR অনুমতি নেই অথবা বাতিল হয়েছে।");
+    }
     throw new Error(data.message || "ফাইল আপলোড করা যায়নি।");
   }
 
@@ -414,13 +610,19 @@ function getErrorCorrection(){
 }
 
 async function generateQR(){
-  const mode = document.getElementById("wordMode").value;
   const button = document.getElementById("generateBtn");
-
   button.disabled = true;
-  setStatus("QR তৈরির প্রস্তুতি চলছে...");
 
   try{
+    await ensureAccess();
+
+    if(typeof QRCode === "undefined"){
+      throw new Error("QR লাইব্রেরি লোড হয়নি।");
+    }
+
+    setStatus("QR তৈরির প্রস্তুতি চলছে...");
+
+    const mode = document.getElementById("wordMode").value;
     let target = "";
 
     if(mode === "local"){
@@ -436,6 +638,8 @@ async function generateQR(){
         throw new Error("সঠিক HTTP অথবা HTTPS লিংক দিন।");
       }
     }
+
+    await ensureAccess();
 
     currentLink = target;
 
@@ -457,6 +661,8 @@ async function generateQR(){
 
     await new Promise(resolve=>setTimeout(resolve,250));
 
+    if(!hasQrAccess) throw new Error("QR ব্যবহারের অনুমতি পাওয়া যায়নি।");
+
     generatedQR = true;
 
     document.getElementById("downloadQRBtn").disabled = false;
@@ -472,7 +678,7 @@ async function generateQR(){
     if(isDocx){
       setStatus("QR তৈরি হয়েছে। এখন PNG অথবা QR যুক্ত নতুন DOCX ডাউনলোড করতে পারবেন।");
     }else if(isLocal){
-      setStatus("QR তৈরি হয়েছে। DOC ফাইলে QR PNG ডাউনলোড করা যাবে। DOCX Embed সুবিধা DOCX ফাইলের জন্য।");
+      setStatus("QR তৈরি হয়েছে। DOC ফাইলে QR PNG ডাউনলোড করা যাবে।");
     }else{
       setStatus("অনলাইন Word Link-এর QR তৈরি হয়েছে। QR PNG ডাউনলোড করতে পারবেন।");
     }
@@ -486,7 +692,7 @@ async function generateQR(){
   }
 }
 
-function getQRCanvas(){
+async function getQRCanvas(){
   const box = document.getElementById("qrcode");
   const canvas = box.querySelector("canvas");
 
@@ -495,6 +701,13 @@ function getQRCanvas(){
   const img = box.querySelector("img");
 
   if(img && img.src){
+    if(!img.complete){
+      await new Promise((resolve,reject)=>{
+        img.onload=resolve;
+        img.onerror=reject;
+      });
+    }
+
     const newCanvas = document.createElement("canvas");
     newCanvas.width = img.naturalWidth || Number(document.getElementById("qrSize").value);
     newCanvas.height = img.naturalHeight || Number(document.getElementById("qrSize").value);
@@ -507,16 +720,23 @@ function getQRCanvas(){
   return null;
 }
 
-function downloadQR(){
-  if(!generatedQR) return alert("আগে QR তৈরি করুন।");
+async function downloadQR(){
+  try{
+    await ensureAccess();
 
-  const canvas = getQRCanvas();
-  if(!canvas) return alert("QR Canvas পাওয়া যায়নি।");
+    if(!generatedQR) throw new Error("আগে QR তৈরি করুন।");
 
-  const link = document.createElement("a");
-  link.download = "Rifora-Word-QR.png";
-  link.href = canvas.toDataURL("image/png");
-  link.click();
+    const canvas = await getQRCanvas();
+    if(!canvas) throw new Error("QR Canvas পাওয়া যায়নি।");
+
+    const link = document.createElement("a");
+    link.download = "Rifora-Word-QR.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+
+  }catch(error){
+    alert(error.message);
+  }
 }
 
 function addCaptionToQRCanvas(sourceCanvas){
@@ -538,42 +758,38 @@ function addCaptionToQRCanvas(sourceCanvas){
   ctx.fillStyle = "#111111";
   ctx.font = "bold 16px Arial";
   ctx.textAlign = "center";
-  ctx.fillText(caption,output.width/2,sourceCanvas.height + padding + 28,output.width - 20);
+  ctx.fillText(
+    caption,
+    output.width/2,
+    sourceCanvas.height + padding + 28,
+    output.width - 20
+  );
 
   return output;
 }
 
-function xmlEscape(value){
-  return String(value).replace(/[<>&'"]/g,function(char){
-    return {
-      "<":"&lt;",
-      ">":"&gt;",
-      "&":"&amp;",
-      "'":"&apos;",
-      '"':"&quot;"
-    }[char];
-  });
-}
-
 async function downloadDocxWithQR(){
-  if(!generatedQR || !selectedFile){
-    return alert("প্রথমে DOCX ফাইল নির্বাচন করে QR তৈরি করুন।");
-  }
-
-  if(!selectedFile.name.toLowerCase().endsWith(".docx")){
-    return alert("এই সুবিধাটি শুধু DOCX ফাইলের জন্য।");
-  }
-
-  if(typeof JSZip === "undefined"){
-    return alert("DOCX প্রসেসিং লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করুন।");
-  }
-
   const button = document.getElementById("downloadDocxBtn");
-  button.disabled = true;
-  setStatus("DOCX ফাইলে QR যুক্ত করা হচ্ছে। অনুগ্রহ করে অপেক্ষা করুন...");
 
   try{
-    const originalCanvas = getQRCanvas();
+    await ensureAccess();
+
+    if(!generatedQR || !selectedFile){
+      throw new Error("প্রথমে DOCX ফাইল নির্বাচন করে QR তৈরি করুন।");
+    }
+
+    if(!selectedFile.name.toLowerCase().endsWith(".docx")){
+      throw new Error("এই সুবিধাটি শুধু DOCX ফাইলের জন্য।");
+    }
+
+    if(typeof JSZip === "undefined"){
+      throw new Error("DOCX প্রসেসিং লাইব্রেরি লোড হয়নি।");
+    }
+
+    button.disabled = true;
+    setStatus("DOCX ফাইলে QR যুক্ত করা হচ্ছে। অপেক্ষা করুন...");
+
+    const originalCanvas = await getQRCanvas();
     if(!originalCanvas) throw new Error("QR Image পাওয়া যায়নি।");
 
     const qrCanvas = addCaptionToQRCanvas(originalCanvas);
@@ -592,7 +808,6 @@ async function downloadDocxWithQR(){
     let documentXML = await documentFile.async("string");
     let relsXML = await relsFile.async("string");
 
-    const imagePath = "word/media/rifora-qr.png";
     const imageData = await qrBlob.arrayBuffer();
 
     const existingIds = [...relsXML.matchAll(/Id="rId(\d+)"/g)]
@@ -648,7 +863,7 @@ async function downloadDocxWithQR(){
                     '<a:stretch><a:fillRect/></a:stretch>' +
                   '</pic:blipFill>' +
                   '<pic:spPr>' +
-                    '<a:xfrm><a:off x="0" y="0"/><a:ext cx="' + emu + '" cy="' + emu + '"/></a:xfrm>' +
+                    '<a:xfrm><a:off x="0" y="0"/><a:ext cx="' + emu + ' cy="' + emu + '"/></a:xfrm>' +
                     '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom>' +
                   '</pic:spPr>' +
                 '</pic:pic>' +
@@ -659,7 +874,7 @@ async function downloadDocxWithQR(){
       '</w:p>';
 
     if(position === "start"){
-      documentXML = documentXML.replace(/(<w:body[^>]*>)/, "$1" + paragraph);
+      documentXML = documentXML.replace(/(<w:body[^>]*>)/,"$1" + paragraph);
     }else{
       if(documentXML.includes("<w:sectPr")){
         documentXML = documentXML.replace("<w:sectPr",paragraph + "<w:sectPr");
@@ -668,11 +883,7 @@ async function downloadDocxWithQR(){
       }
     }
 
-    if(!documentXML.includes(paragraph)){
-      throw new Error("Word ডকুমেন্টে QR যুক্ত করা যায়নি।");
-    }
-
-    zip.file(imagePath,imageData);
+    zip.file("word/media/rifora-qr.png",imageData);
     zip.file("word/document.xml",documentXML);
     zip.file("word/_rels/document.xml.rels",relsXML);
     zip.file("[Content_Types].xml",contentTypesXML);
@@ -696,7 +907,7 @@ async function downloadDocxWithQR(){
 
     setTimeout(()=>URL.revokeObjectURL(downloadURL),3000);
 
-    setStatus("সফলভাবে নতুন DOCX তৈরি হয়েছে। ডাউনলোড ফাইলে QR যুক্ত করা হয়েছে।");
+    setStatus("সফলভাবে নতুন DOCX তৈরি হয়েছে।");
 
   }catch(error){
     console.error(error);
@@ -708,19 +919,26 @@ async function downloadDocxWithQR(){
 }
 
 async function copyCurrentLink(){
-  if(!currentLink) return alert("আগে QR তৈরি করুন।");
-
   try{
+    await ensureAccess();
+
+    if(!currentLink) throw new Error("আগে QR তৈরি করুন।");
+
     await navigator.clipboard.writeText(currentLink);
     alert("লিংক কপি হয়েছে।");
+
   }catch(error){
-    const temp = document.createElement("textarea");
-    temp.value = currentLink;
-    document.body.appendChild(temp);
-    temp.select();
-    document.execCommand("copy");
-    temp.remove();
-    alert("লিংক কপি হয়েছে।");
+    if(currentLink && hasQrAccess){
+      const temp = document.createElement("textarea");
+      temp.value = currentLink;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      temp.remove();
+      alert("লিংক কপি হয়েছে।");
+    }else{
+      alert(error.message);
+    }
   }
 }
 
@@ -732,7 +950,9 @@ function clearAll(){
 
   document.getElementById("wordFile").value = "";
   document.getElementById("onlineLink").value = "";
-  document.getElementById("fileInfo").textContent = "এখনো কোনো Word ফাইল নির্বাচন করা হয়নি।";
+  document.getElementById("fileInfo").textContent =
+    "এখনো কোনো Word ফাইল নির্বাচন করা হয়নি।";
+
   document.getElementById("qrcode").innerHTML = "";
   document.getElementById("qrCaption").textContent = "";
 
