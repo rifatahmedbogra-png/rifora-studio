@@ -86,7 +86,12 @@ td{line-height:1.6}
 #toast{position:fixed;right:18px;bottom:18px;max-width:360px;padding:14px 17px;border-radius:9px;background:#102c4b;color:white;box-shadow:0 8px 25px #0002;z-index:99;font-size:13px;line-height:1.6}
 .footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 @media(max-width:850px){.stats{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.grid2,.method-summary{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;gap:9px}.stat{padding:13px}.stat strong{font-size:20px}.hero h1{font-size:21px}.section{padding:14px}}
+@media(max-width:600px){
+  .grid2,.method-summary{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr;gap:9px}
+  .stat{padding:13px}.stat strong{font-size:20px}
+  .hero h1{font-size:21px}.section{padding:14px}
+}
 </style>
 </head>
 
@@ -99,8 +104,8 @@ td{line-height:1.6}
   </div>
   <div class="nav-actions">
     <a href="index.html">Studio Home</a>
-    <button id="refreshBtn">Refresh Data</button>
-    <button id="logoutBtn">Logout</button>
+    <button id="refreshBtn" type="button">Refresh Data</button>
+    <button id="logoutBtn" type="button">Logout</button>
   </div>
 </header>
 
@@ -161,8 +166,8 @@ td{line-height:1.6}
       <option value="rejected">Rejected</option>
       <option value="revoked">Revoked</option>
     </select>
-    <button class="btn" id="qrShowBtn">Show QR Requests</button>
-    <button class="btn gray" id="qrRefreshBtn">Refresh QR List</button>
+    <button class="btn" id="qrShowBtn" type="button">Show QR Requests</button>
+    <button class="btn gray" id="qrRefreshBtn" type="button">Refresh QR List</button>
   </div>
 
   <div class="table-wrap">
@@ -193,33 +198,33 @@ td{line-height:1.6}
     <div class="payment-box">
       <h3>bKash Personal</h3>
       <div class="field">
-        <label>Account Number</label>
+        <label for="bkashNumber">Account Number</label>
         <input id="bkashNumber" type="tel" maxlength="20" placeholder="আপনার bKash নম্বর">
       </div>
       <div class="field">
-        <label>Payment Instructions</label>
+        <label for="bkashInstructions">Payment Instructions</label>
         <textarea id="bkashInstructions" placeholder="Send Money করুন এবং Transaction ID জমা দিন।"></textarea>
       </div>
       <label class="checkline">
         <input type="checkbox" id="bkashEnabled"> bKash Payment চালু রাখুন
       </label>
-      <button class="btn gold" onclick="saveMethod('bkash')">Save bKash Settings</button>
+      <button class="btn gold" id="saveBkashBtn" type="button">Save bKash Settings</button>
     </div>
 
     <div class="payment-box">
       <h3>Rocket Personal</h3>
       <div class="field">
-        <label>Account Number</label>
+        <label for="rocketNumber">Account Number</label>
         <input id="rocketNumber" type="tel" maxlength="20" placeholder="আপনার Rocket নম্বর">
       </div>
       <div class="field">
-        <label>Payment Instructions</label>
+        <label for="rocketInstructions">Payment Instructions</label>
         <textarea id="rocketInstructions" placeholder="Send Money করুন এবং Transaction ID জমা দিন।"></textarea>
       </div>
       <label class="checkline">
         <input type="checkbox" id="rocketEnabled"> Rocket Payment চালু রাখুন
       </label>
-      <button class="btn gold" onclick="saveMethod('rocket')">Save Rocket Settings</button>
+      <button class="btn gold" id="saveRocketBtn" type="button">Save Rocket Settings</button>
     </div>
   </div>
 
@@ -238,19 +243,19 @@ td{line-height:1.6}
 
     <div class="grid2">
       <div class="field">
-        <label>Service Key (Unique English ID)</label>
+        <label for="serviceKey">Service Key (Unique English ID)</label>
         <input id="serviceKey" placeholder="qr_pro_design">
       </div>
       <div class="field">
-        <label>Service Name</label>
+        <label for="serviceName">Service Name</label>
         <input id="serviceName" placeholder="Professional QR Design">
       </div>
       <div class="field">
-        <label>Price (BDT)</label>
+        <label for="servicePrice">Price (BDT)</label>
         <input id="servicePrice" type="number" min="0" step="1" placeholder="100">
       </div>
       <div class="field">
-        <label>Service Status</label>
+        <label for="serviceEnabled">Service Status</label>
         <select id="serviceEnabled">
           <option value="1">Enabled - চালু</option>
           <option value="0">Disabled - বন্ধ</option>
@@ -259,8 +264,8 @@ td{line-height:1.6}
     </div>
 
     <div class="btn-row">
-      <button class="btn green" id="saveServiceBtn" onclick="saveService()">Add Service</button>
-      <button class="btn gray" onclick="resetServiceForm()">Clear Form</button>
+      <button class="btn green" id="saveServiceBtn" type="button">Add Service</button>
+      <button class="btn gray" id="clearServiceBtn" type="button">Clear Form</button>
     </div>
   </div>
 
@@ -280,8 +285,8 @@ td{line-height:1.6}
       <option value="rejected">Rejected</option>
       <option value="all">All Payments</option>
     </select>
-    <button class="btn" onclick="loadPayments()">Show Applications</button>
-    <button class="btn gray" onclick="loadPayments()">Refresh</button>
+    <button class="btn" id="showPaymentsBtn" type="button">Show Applications</button>
+    <button class="btn gray" id="refreshPaymentsBtn" type="button">Refresh</button>
   </div>
 
   <div class="table-wrap">
@@ -324,167 +329,273 @@ td{line-height:1.6}
   © <span id="year"></span> Rifora Studio | Admin Control Center
 </footer>
 
-<div id="toast" class="hidden"></div>
+<div id="toast" class="hidden" role="status" aria-live="polite"></div>
 
 <script>
 "use strict";
 
-const API="https://rifat-ai-photo-editor.rifatahmedbogra.workers.dev";
-const token=localStorage.getItem("rifat_ai_token");
+/* =========================================
+   CONFIGURATION
+========================================= */
 
-let adminUser=null;
-let paymentSettings=[];
-let paidServices=[];
-let paymentRows=[];
-let qrRequests=[];
+const API = "https://rifat-ai-photo-editor.rifatahmedbogra.workers.dev";
+const token = localStorage.getItem("rifat_ai_token");
 
-const $=id=>document.getElementById(id);
-$("year").textContent=new Date().getFullYear();
+let adminUser = null;
+let paymentSettings = [];
+let paidServices = [];
+let paymentRows = [];
+let qrRequests = [];
+
+const $ = id => document.getElementById(id);
+
+$("year").textContent = new Date().getFullYear();
+
+/* =========================================
+   GENERAL HELPERS
+========================================= */
 
 function money(value){
-  return "৳ "+Number(value||0).toLocaleString("en-US");
+  const amount = Number(value || 0);
+  return "৳ " + (Number.isFinite(amount) ? amount : 0).toLocaleString("en-US");
 }
 
 function safe(value){
-  return String(value??"").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
-  })[c]);
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
 }
 
-function notify(message,type="info"){
-  const toast=$("toast");
-  toast.textContent=message;
-  toast.className="";
-  toast.style.background=
-    type==="error"?"#a72f3c":
-    type==="success"?"#176341":"#102c4b";
-  setTimeout(()=>toast.classList.add("hidden"),4500);
+function notify(message, type = "info"){
+  const toast = $("toast");
+
+  toast.textContent = String(message);
+  toast.className = "";
+  toast.style.background =
+    type === "error" ? "#a72f3c" :
+    type === "success" ? "#176341" :
+    "#102c4b";
+
+  clearTimeout(notify.timer);
+  notify.timer = setTimeout(() => {
+    toast.classList.add("hidden");
+  }, 4500);
 }
 
-function showGlobal(message,type="info"){
-  const box=$("globalMessage");
-  box.textContent=message;
-  box.className="notice "+type;
+function showGlobal(message, type = "info"){
+  const box = $("globalMessage");
+  box.textContent = String(message);
+  box.className = "notice " + type;
   box.classList.remove("hidden");
 }
 
-async function api(path,options={}){
-  if(!token) throw new Error("আপনি লগইন করেননি।");
+function hideGlobal(){
+  $("globalMessage").classList.add("hidden");
+}
 
-  const headers={
-    "Authorization":"Bearer "+token,
-    ...(options.headers||{})
+function listFrom(data, key){
+  if(Array.isArray(data)) return data;
+  return Array.isArray(data && data[key]) ? data[key] : [];
+}
+
+function formatDate(value){
+  if(!value) return "—";
+
+  const date = new Date(value);
+  if(Number.isNaN(date.getTime())) return String(value);
+
+  return date.toLocaleString("en-GB", {
+    timeZone:"Asia/Dhaka",
+    year:"numeric",
+    month:"short",
+    day:"2-digit",
+    hour:"2-digit",
+    minute:"2-digit"
+  });
+}
+
+function setButtonLoading(button, loading, text){
+  if(!button) return;
+
+  if(loading){
+    button.dataset.originalText = button.textContent;
+    button.textContent = text || "Processing...";
+    button.disabled = true;
+  }else{
+    button.textContent = button.dataset.originalText || text || "Submit";
+    button.disabled = false;
+  }
+}
+
+/* =========================================
+   API HELPER
+========================================= */
+
+async function api(path, options = {}){
+  if(!token){
+    throw new Error("আপনি লগইন করেননি।");
+  }
+
+  const headers = {
+    "Authorization":"Bearer " + token,
+    ...(options.headers || {})
   };
 
-  if(options.body) headers["Content-Type"]="application/json";
+  if(options.body && !headers["Content-Type"]){
+    headers["Content-Type"] = "application/json";
+  }
 
-  const response=await fetch(API+path,{...options,headers});
-  let data={};
+  let response;
 
-  try{data=await response.json()}catch(e){}
+  try{
+    response = await fetch(API + path, {
+      ...options,
+      headers
+    });
+  }catch(error){
+    throw new Error("সার্ভারের সঙ্গে সংযোগ করা যাচ্ছে না। ইন্টারনেট পরীক্ষা করুন।");
+  }
 
-  if(!response.ok||data.success===false){
-    throw new Error(data.message||"API Error: "+response.status);
+  let data = {};
+
+  try{
+    data = await response.json();
+  }catch(error){
+    data = {};
+  }
+
+  if(response.status === 401){
+    localStorage.removeItem("rifat_ai_token");
+    localStorage.removeItem("rifat_ai_user");
+    location.href = "login.html";
+    throw new Error("আপনার Login Session শেষ হয়েছে। আবার লগইন করুন।");
+  }
+
+  if(!response.ok || data.success === false){
+    throw new Error(data.message || "API Error: " + response.status);
   }
 
   return data;
 }
 
-function listFrom(data,key){
-  if(Array.isArray(data)) return data;
-  return Array.isArray(data[key])?data[key]:[];
+/* =========================================
+   ADMIN VERIFICATION
+========================================= */
+
+async function checkAdmin(){
+  if(!token){
+    location.href = "login.html";
+    return false;
+  }
+
+  try{
+    const data = await api("/api/admin/me");
+
+    adminUser = data.user || data.admin || data;
+
+    const role = String(adminUser.role || "").toLowerCase();
+
+    if(role !== "admin"){
+      throw new Error("এই পেজ শুধু Admin ব্যবহার করতে পারবেন।");
+    }
+
+    $("adminName").textContent = adminUser.name || "Administrator";
+    $("adminEmail").textContent = adminUser.email || "";
+
+    return true;
+
+  }catch(error){
+    showGlobal("Admin verification failed: " + error.message, "error");
+    return false;
+  }
 }
 
-function paymentStatus(status){
-  const s=String(status||"").toLowerCase();
-  if(s==="approved") return '<span class="status approved">APPROVED</span>';
-  if(s==="rejected") return '<span class="status rejected">REJECTED</span>';
-  return '<span class="status pending">PENDING</span>';
-}
+/* =========================================
+   QR ACCESS MANAGEMENT
+========================================= */
 
 function qrStatus(status){
-  const s=String(status||"").toLowerCase();
-  const labels={
+  const value = String(status || "").toLowerCase();
+
+  const labels = {
     pending:"PENDING",
     approved:"APPROVED",
     rejected:"REJECTED",
     revoked:"REVOKED"
   };
-  return '<span class="status '+safe(s)+'">'+(labels[s]||safe(s.toUpperCase()||"UNKNOWN"))+'</span>';
+
+  const allowed = ["pending","approved","rejected","revoked"];
+  const className = allowed.includes(value) ? value : "pending";
+
+  return '<span class="status ' + className + '">' +
+    safe(labels[value] || value.toUpperCase() || "UNKNOWN") +
+    '</span>';
 }
-
-async function checkAdmin(){
-  if(!token){
-    location.href="login.html";
-    return false;
-  }
-
-  try{
-    const data=await api("/api/admin/me");
-    adminUser=data.user||data.admin||data;
-    const role=String(adminUser.role||"").toLowerCase();
-
-    if(role!=="admin") throw new Error("এই পেজ শুধু Admin ব্যবহার করতে পারবেন।");
-
-    $("adminName").textContent=adminUser.name||"Administrator";
-    $("adminEmail").textContent=adminUser.email||"";
-    return true;
-
-  }catch(error){
-    showGlobal("Admin verification failed: "+error.message,"error");
-    return false;
-  }
-}
-
-// ===============================
-// QR ACCESS MANAGEMENT
-// ===============================
 
 async function loadQrRequests(){
-  const status=$("qrFilter").value;
-  const body=$("qrAccessBody");
+  const status = $("qrFilter").value;
+  const body = $("qrAccessBody");
 
-  body.innerHTML='<tr><td colspan="7" class="empty">Loading QR requests...</td></tr>';
+  body.innerHTML = '<tr><td colspan="7" class="empty">Loading QR requests...</td></tr>';
 
   try{
-    const data=await api(
-      "/api/admin/qr-access?status="+encodeURIComponent(status)+"&limit=200"
+    const data = await api(
+      "/api/admin/qr-access?status=" +
+      encodeURIComponent(status) +
+      "&limit=200"
     );
 
-    qrRequests=
-      listFrom(data,"requests").length ? listFrom(data,"requests") :
-      listFrom(data,"items").length ? listFrom(data,"items") :
-      listFrom(data,"qr_requests");
-
+    qrRequests = listFrom(data, "requests");
     renderQrRequests();
 
   }catch(error){
-    body.innerHTML='<tr><td colspan="7" class="empty">'+safe(error.message)+'</td></tr>';
-    notify("QR আবেদন লোড করা যায়নি: "+error.message,"error");
+    body.innerHTML =
+      '<tr><td colspan="7" class="empty">' +
+      safe(error.message) +
+      '</td></tr>';
+
+    notify("QR আবেদন লোড করা যায়নি: " + error.message, "error");
   }
 }
 
 function renderQrRequests(){
-  const body=$("qrAccessBody");
+  const body = $("qrAccessBody");
 
   if(!qrRequests.length){
-    body.innerHTML='<tr><td colspan="7" class="empty">এই ক্যাটাগরিতে কোনো QR আবেদন পাওয়া যায়নি।</td></tr>';
+    body.innerHTML =
+      '<tr><td colspan="7" class="empty">' +
+      'এই ক্যাটাগরিতে কোনো QR আবেদন পাওয়া যায়নি।' +
+      '</td></tr>';
     return;
   }
 
-  body.innerHTML=qrRequests.map(item=>{
-    const status=String(item.status||"").toLowerCase();
-    let actions='<span style="color:#718096">Reviewed</span>';
+  body.innerHTML = qrRequests.map(item => {
+    const status = String(item.status || "").toLowerCase();
+    let actions = '<span style="color:#718096">Reviewed</span>';
 
-    if(status==="pending"){
-      actions=`
+    if(status === "pending"){
+      actions = `
         <div class="btn-row">
-          <button class="btn green small" data-qr-action="approved" data-qr-id="${safe(item.id)}">Approve</button>
-          <button class="btn red small" data-qr-action="rejected" data-qr-id="${safe(item.id)}">Reject</button>
+          <button class="btn green small"
+            type="button"
+            data-qr-action="approved"
+            data-qr-id="${safe(item.id)}">Approve</button>
+
+          <button class="btn red small"
+            type="button"
+            data-qr-action="rejected"
+            data-qr-id="${safe(item.id)}">Reject</button>
         </div>`;
-    }else if(status==="approved"){
-      actions=`
-        <button class="btn red small" data-qr-action="revoked" data-qr-id="${safe(item.id)}">
+    }else if(status === "approved"){
+      actions = `
+        <button class="btn red small"
+          type="button"
+          data-qr-action="revoked"
+          data-qr-id="${safe(item.id)}">
           Revoke Access
         </button>`;
     }
@@ -492,57 +603,64 @@ function renderQrRequests(){
     return `
       <tr>
         <td>
-          <strong>${safe(item.user_name||item.name||"Member")}</strong>
-          <br>${safe(item.user_email||item.email||"")}
+          <strong>${safe(item.user_name || "Member")}</strong>
+          <br>${safe(item.user_email || "")}
         </td>
-        <td>${safe(item.user_message||"No message provided")}</td>
+        <td>${safe(item.user_message || "No message provided")}</td>
         <td>${qrStatus(status)}</td>
-        <td>${safe(item.requested_at||"")}</td>
-        <td>${safe(item.admin_note||"—")}</td>
-        <td>${safe(item.reviewed_at||"—")}</td>
+        <td>${safe(formatDate(item.requested_at))}</td>
+        <td>${safe(item.admin_note || "—")}</td>
+        <td>${safe(formatDate(item.reviewed_at))}</td>
         <td>${actions}</td>
       </tr>`;
   }).join("");
 }
 
-async function reviewQrAccess(requestId,status){
-  const labels={
+async function reviewQrAccess(requestId, status, button){
+  const labels = {
     approved:"অনুমোদন",
     rejected:"বাতিল",
     revoked:"অনুমতি প্রত্যাহার"
   };
 
-  const action=labels[status];
-  if(!action) return;
+  const action = labels[status];
 
-  if(!confirm("আপনি কি এই QR Access আবেদনটি "+action+" করতে চান?")) return;
+  if(!requestId || !action) return;
 
-  let note=prompt(
-    status==="approved"?"Admin Note (ঐচ্ছিক):":
-    status==="rejected"?"Reject করার কারণ লিখুন:":
-    "Access বাতিলের কারণ লিখুন:"
-  );
-
-  if(note===null) return;
-
-  if((status==="rejected"||status==="revoked")&&!note.trim()){
-    notify("কারণ লিখুন।","error");
+  if(!confirm("আপনি কি এই QR Access আবেদনটি " + action + " করতে চান?")){
     return;
   }
 
+  let note = prompt(
+    status === "approved" ? "Admin Note (ঐচ্ছিক):" :
+    status === "rejected" ? "Reject করার কারণ লিখুন:" :
+    "Access বাতিলের কারণ লিখুন:"
+  );
+
+  if(note === null) return;
+
+  note = note.trim();
+
+  if((status === "rejected" || status === "revoked") && !note){
+    notify("কারণ লিখুন।", "error");
+    return;
+  }
+
+  setButtonLoading(button, true, "Processing...");
+
   try{
-    await api("/api/admin/qr-access/review",{
+    await api("/api/admin/qr-access/review", {
       method:"POST",
       body:JSON.stringify({
         request_id:requestId,
         status:status,
-        admin_note:note.trim()
+        admin_note:note
       })
     });
 
     notify(
-      status==="approved"?"QR Access অনুমোদন করা হয়েছে।":
-      status==="rejected"?"QR Access আবেদন বাতিল করা হয়েছে।":
+      status === "approved" ? "QR Access অনুমোদন করা হয়েছে।" :
+      status === "rejected" ? "QR Access আবেদন বাতিল করা হয়েছে।" :
       "QR Access প্রত্যাহার করা হয়েছে।",
       "success"
     );
@@ -550,102 +668,129 @@ async function reviewQrAccess(requestId,status){
     await loadQrRequests();
 
   }catch(error){
-    notify("QR Access পরিবর্তন করা যায়নি: "+error.message,"error");
+    notify("QR Access পরিবর্তন করা যায়নি: " + error.message, "error");
+    setButtonLoading(button, false);
   }
 }
 
-$("qrAccessBody").addEventListener("click",event=>{
-  const button=event.target.closest("button[data-qr-action]");
-  if(!button) return;
+$("qrAccessBody").addEventListener("click", event => {
+  const button = event.target.closest("button[data-qr-action]");
+  if(!button || button.disabled) return;
 
-  const requestId=button.dataset.qrId;
-  const status=button.dataset.qrAction;
-
-  if(!requestId||!status) return;
-
-  reviewQrAccess(requestId,status);
+  reviewQrAccess(
+    button.dataset.qrId,
+    button.dataset.qrAction,
+    button
+  );
 });
 
-$("qrShowBtn").addEventListener("click",loadQrRequests);
-$("qrRefreshBtn").addEventListener("click",loadQrRequests);
+$("qrShowBtn").addEventListener("click", loadQrRequests);
+$("qrRefreshBtn").addEventListener("click", loadQrRequests);
 
-// ===============================
-// PAYMENT SETTINGS
-// ===============================
+/* =========================================
+   PAYMENT SETTINGS
+========================================= */
 
 async function loadPaymentSettings(){
-  const data=await api("/api/admin/payment-settings");
-  paymentSettings=listFrom(data,"settings");
+  const data = await api("/api/admin/payment-settings");
+
+  paymentSettings = listFrom(data, "settings");
 
   for(const method of ["bkash","rocket"]){
-    const item=paymentSettings.find(x=>String(x.method).toLowerCase()===method)||{};
-    $(method+"Number").value=item.account_number||"";
-    $(method+"Instructions").value=item.instructions||"";
-    $(method+"Enabled").checked=Number(item.enabled)===1;
+    const item = paymentSettings.find(
+      x => String(x.method).toLowerCase() === method
+    ) || {};
+
+    $(method + "Number").value = item.account_number || "";
+    $(method + "Instructions").value = item.instructions || "";
+    $(method + "Enabled").checked = Number(item.enabled) === 1;
   }
 }
 
-async function saveMethod(method){
-  const number=$(method+"Number").value.trim();
-  const instructions=$(method+"Instructions").value.trim();
-  const enabled=$(method+"Enabled").checked;
+async function saveMethod(method, button){
+  const number = $(method + "Number").value.trim();
+  const instructions = $(method + "Instructions").value.trim();
+  const enabled = $(method + "Enabled").checked;
 
-  if(enabled&&!number){
-    notify("চালু করার আগে অ্যাকাউন্ট নম্বর লিখুন।","error");
+  if(enabled && !number){
+    notify("চালু করার আগে অ্যাকাউন্ট নম্বর লিখুন।", "error");
     return;
   }
 
+  setButtonLoading(button, true, "Saving...");
+
   try{
-    await api("/api/admin/payment-settings",{
+    await api("/api/admin/payment-settings", {
       method:"POST",
       body:JSON.stringify({
         method,
         account_number:number,
-        enabled:enabled?1:0,
+        enabled:enabled ? 1 : 0,
         instructions
       })
     });
 
-    notify(method+" settings saved successfully.","success");
+    notify(method + " settings saved successfully.", "success");
     await loadPaymentSettings();
 
   }catch(error){
-    notify(error.message,"error");
+    notify(error.message, "error");
+  }finally{
+    setButtonLoading(button, false);
   }
 }
 
-// ===============================
-// PAID SERVICES
-// ===============================
+$("saveBkashBtn").addEventListener("click", function(){
+  saveMethod("bkash", this);
+});
+
+$("saveRocketBtn").addEventListener("click", function(){
+  saveMethod("rocket", this);
+});
+
+/* =========================================
+   PAID SERVICES
+========================================= */
 
 async function loadServices(){
-  const data=await api("/api/admin/paid-services");
-  paidServices=listFrom(data,"services");
+  const data = await api("/api/admin/paid-services");
+
+  paidServices = listFrom(data, "services");
   renderServices();
 }
 
 function renderServices(){
-  const box=$("serviceList");
+  const box = $("serviceList");
 
   if(!paidServices.length){
-    box.innerHTML='<div class="empty">এখনো কোনো সার্ভিস যুক্ত করা হয়নি।</div>';
+    box.innerHTML = '<div class="empty">এখনো কোনো সার্ভিস যুক্ত করা হয়নি।</div>';
     return;
   }
 
-  box.innerHTML=paidServices.map((item,index)=>`
+  box.innerHTML = paidServices.map((item, index) => `
     <div class="service-item">
       <div>
         <strong>${safe(item.service_name)}</strong>
-        <small>Key: ${safe(item.service_key)} | Price: ${money(item.price_bdt)}</small>
+        <small>
+          Key: ${safe(item.service_key)} |
+          Price: ${money(item.price_bdt)}
+        </small>
         <br>
-        <span class="badge ${Number(item.enabled)===1?"enabled":"disabled"}">
-          ${Number(item.enabled)===1?"ENABLED":"DISABLED"}
+        <span class="badge ${Number(item.enabled) === 1 ? "enabled" : "disabled"}">
+          ${Number(item.enabled) === 1 ? "ENABLED" : "DISABLED"}
         </span>
       </div>
       <div class="btn-row">
-        <button class="btn small" onclick="editService(${index})">Edit</button>
-        <button class="btn small ${Number(item.enabled)===1?"red":"green"}" onclick="toggleService(${index})">
-          ${Number(item.enabled)===1?"Disable":"Enable"}
+        <button class="btn small"
+          type="button"
+          data-service-action="edit"
+          data-service-index="${index}">Edit</button>
+
+        <button class="btn small ${Number(item.enabled) === 1 ? "red" : "green"}"
+          type="button"
+          data-service-action="toggle"
+          data-service-index="${index}">
+          ${Number(item.enabled) === 1 ? "Disable" : "Enable"}
         </button>
       </div>
     </div>
@@ -653,55 +798,63 @@ function renderServices(){
 }
 
 function editService(index){
-  const item=paidServices[index];
+  const item = paidServices[index];
   if(!item) return;
 
-  $("editServiceKey").value=item.service_key;
-  $("serviceKey").value=item.service_key;
-  $("serviceKey").readOnly=true;
-  $("serviceName").value=item.service_name;
-  $("servicePrice").value=item.price_bdt;
-  $("serviceEnabled").value=String(item.enabled);
-  $("serviceFormTitle").textContent="Edit Paid Service";
-  $("saveServiceBtn").textContent="Update Service";
+  $("editServiceKey").value = item.service_key;
+  $("serviceKey").value = item.service_key;
+  $("serviceKey").readOnly = true;
+  $("serviceName").value = item.service_name || "";
+  $("servicePrice").value = item.price_bdt;
+  $("serviceEnabled").value = String(item.enabled);
 
-  $("serviceFormTitle").scrollIntoView({behavior:"smooth",block:"center"});
+  $("serviceFormTitle").textContent = "Edit Paid Service";
+  $("saveServiceBtn").textContent = "Update Service";
+
+  $("serviceFormTitle").scrollIntoView({
+    behavior:"smooth",
+    block:"center"
+  });
 }
 
 function resetServiceForm(){
-  $("editServiceKey").value="";
-  $("serviceKey").value="";
-  $("serviceKey").readOnly=false;
-  $("serviceName").value="";
-  $("servicePrice").value="";
-  $("serviceEnabled").value="1";
-  $("serviceFormTitle").textContent="Add New Paid Service";
-  $("saveServiceBtn").textContent="Add Service";
+  $("editServiceKey").value = "";
+  $("serviceKey").value = "";
+  $("serviceKey").readOnly = false;
+  $("serviceName").value = "";
+  $("servicePrice").value = "";
+  $("serviceEnabled").value = "1";
+
+  $("serviceFormTitle").textContent = "Add New Paid Service";
+  $("saveServiceBtn").textContent = "Add Service";
 }
 
 async function saveService(){
-  const key=$("serviceKey").value.trim();
-  const name=$("serviceName").value.trim();
-  const price=Number($("servicePrice").value);
-  const enabled=Number($("serviceEnabled").value);
+  const key = $("serviceKey").value.trim();
+  const name = $("serviceName").value.trim();
+  const price = Number($("servicePrice").value);
+  const enabled = Number($("serviceEnabled").value);
+  const button = $("saveServiceBtn");
 
   if(!/^[a-zA-Z0-9_-]{2,80}$/.test(key)){
-    notify("Service Key ইংরেজি অক্ষর, সংখ্যা, _ অথবা - দিয়ে লিখুন।","error");
+    notify("Service Key ইংরেজি অক্ষর, সংখ্যা, _ অথবা - দিয়ে লিখুন।", "error");
     return;
   }
 
   if(!name){
-    notify("Service Name লিখুন।","error");
+    notify("Service Name লিখুন।", "error");
     return;
   }
 
-  if(!Number.isInteger(price)||price<0){
-    notify("সঠিক পূর্ণসংখ্যার মূল্য লিখুন।","error");
+  if(!Number.isInteger(price) || price < 0){
+    notify("সঠিক পূর্ণসংখ্যার মূল্য লিখুন।", "error");
     return;
   }
+
+  setButtonLoading(button, true, "Saving...");
 
   try{
-    await api("/api/admin/paid-services",{
+    await api("/api/admin/paid-services", {
       method:"POST",
       body:JSON.stringify({
         service_key:key,
@@ -711,23 +864,35 @@ async function saveService(){
       })
     });
 
-    notify("Service saved successfully.","success");
+    notify("Service saved successfully.", "success");
     resetServiceForm();
     await loadServices();
 
   }catch(error){
-    notify(error.message,"error");
+    notify(error.message, "error");
+  }finally{
+    setButtonLoading(button, false);
   }
 }
 
-async function toggleService(index){
-  const item=paidServices[index];
+async function toggleService(index, button){
+  const item = paidServices[index];
   if(!item) return;
 
-  const next=Number(item.enabled)===1?0:1;
+  const next = Number(item.enabled) === 1 ? 0 : 1;
+
+  if(!confirm(
+    "আপনি কি এই সার্ভিসটি " +
+    (next === 1 ? "চালু" : "বন্ধ") +
+    " করতে চান?"
+  )){
+    return;
+  }
+
+  setButtonLoading(button, true, "Updating...");
 
   try{
-    await api("/api/admin/paid-services",{
+    await api("/api/admin/paid-services", {
       method:"POST",
       body:JSON.stringify({
         service_key:item.service_key,
@@ -737,181 +902,317 @@ async function toggleService(index){
       })
     });
 
-    notify("Service status updated.","success");
+    notify("Service status updated.", "success");
     await loadServices();
 
   }catch(error){
-    notify(error.message,"error");
+    notify(error.message, "error");
+  }finally{
+    setButtonLoading(button, false);
   }
 }
 
-// ===============================
-// PAYMENT APPLICATIONS
-// ===============================
+$("saveServiceBtn").addEventListener("click", saveService);
+$("clearServiceBtn").addEventListener("click", resetServiceForm);
+
+$("serviceList").addEventListener("click", event => {
+  const button = event.target.closest("button[data-service-action]");
+  if(!button || button.disabled) return;
+
+  const index = Number(button.dataset.serviceIndex);
+  if(!Number.isInteger(index)) return;
+
+  if(button.dataset.serviceAction === "edit"){
+    editService(index);
+  }else if(button.dataset.serviceAction === "toggle"){
+    toggleService(index, button);
+  }
+});
+
+/* =========================================
+   PAYMENT APPLICATIONS
+========================================= */
+
+function paymentStatus(status){
+  const value = String(status || "").toLowerCase();
+
+  if(value === "approved"){
+    return '<span class="status approved">APPROVED</span>';
+  }
+
+  if(value === "rejected"){
+    return '<span class="status rejected">REJECTED</span>';
+  }
+
+  return '<span class="status pending">PENDING</span>';
+}
 
 async function loadPayments(){
-  const status=$("paymentFilter").value;
-  const body=$("paymentBody");
+  const status = $("paymentFilter").value;
+  const body = $("paymentBody");
 
-  body.innerHTML='<tr><td colspan="9" class="empty">Loading payments...</td></tr>';
+  body.innerHTML = '<tr><td colspan="9" class="empty">Loading payments...</td></tr>';
 
   try{
-    const data=await api(
-      "/api/admin/payments?status="+encodeURIComponent(status)+"&limit=200"
+    const data = await api(
+      "/api/admin/payments?status=" +
+      encodeURIComponent(status) +
+      "&limit=200"
     );
 
-    paymentRows=listFrom(data,"payments");
+    paymentRows = listFrom(data, "payments");
 
     if(!paymentRows.length){
-      body.innerHTML='<tr><td colspan="9" class="empty">কোনো পেমেন্ট পাওয়া যায়নি।</td></tr>';
+      body.innerHTML =
+        '<tr><td colspan="9" class="empty">কোনো পেমেন্ট পাওয়া যায়নি।</td></tr>';
       return;
     }
 
-    body.innerHTML=paymentRows.map(item=>{
-      const action=String(item.status).toLowerCase()==="pending"
-      ?`<div class="btn-row">
-        <button class="btn green small" onclick="reviewPayment('${safe(item.id)}','approved')">Approve</button>
-        <button class="btn red small" onclick="reviewPayment('${safe(item.id)}','rejected')">Reject</button>
-      </div>`
-      :'<span style="color:#718096">Reviewed</span>';
+    body.innerHTML = paymentRows.map((item, index) => {
+      const pending = String(item.status || "").toLowerCase() === "pending";
+
+      const action = pending ? `
+        <div class="btn-row">
+          <button class="btn green small"
+            type="button"
+            data-payment-action="approved"
+            data-payment-index="${index}">Approve</button>
+
+          <button class="btn red small"
+            type="button"
+            data-payment-action="rejected"
+            data-payment-index="${index}">Reject</button>
+        </div>
+      ` : '<span style="color:#718096">Reviewed</span>';
 
       return `
         <tr>
-          <td><strong>${safe(item.user_name||"Member")}</strong><br>${safe(item.user_email||"")}</td>
-          <td>${safe(item.service_name||item.service_key)}</td>
+          <td>
+            <strong>${safe(item.user_name || "Member")}</strong>
+            <br>${safe(item.user_email || "")}
+          </td>
+          <td>${safe(item.service_name || item.service_key || "")}</td>
           <td><strong>${money(item.amount_bdt)}</strong></td>
-          <td>${safe(item.method)}</td>
-          <td>${safe(item.sender_number)}</td>
-          <td><strong>${safe(item.transaction_id)}</strong></td>
+          <td>${safe(item.method || "")}</td>
+          <td>${safe(item.sender_number || "")}</td>
+          <td><strong>${safe(item.transaction_id || "")}</strong></td>
           <td>${paymentStatus(item.status)}</td>
-          <td>${safe(item.created_at||"")}</td>
+          <td>${safe(formatDate(item.created_at))}</td>
           <td>${action}</td>
         </tr>`;
     }).join("");
 
   }catch(error){
-    body.innerHTML='<tr><td colspan="9" class="empty">'+safe(error.message)+'</td></tr>';
+    body.innerHTML =
+      '<tr><td colspan="9" class="empty">' +
+      safe(error.message) +
+      '</td></tr>';
   }
 }
 
-async function reviewPayment(paymentId,status){
-  const action=status==="approved"?"অনুমোদন":"বাতিল";
+async function reviewPayment(paymentId, status, button){
+  const action = status === "approved" ? "অনুমোদন" : "বাতিল";
 
-  if(!confirm("আপনি কি এই পেমেন্ট আবেদনটি "+action+" করতে চান?")) return;
+  if(!paymentId) return;
 
-  let note=prompt(status==="approved"?"Admin Note (ঐচ্ছিক):":"Reject করার কারণ লিখুন:");
-  if(note===null) return;
-
-  if(status==="rejected"&&!note.trim()){
-    notify("Reject করার কারণ লিখুন।","error");
+  if(!confirm("আপনি কি এই পেমেন্ট আবেদনটি " + action + " করতে চান?")){
     return;
   }
 
-  if(status==="approved"){
-    if(!confirm("আপনার নিজের bKash/Rocket অ্যাকাউন্টে টাকা এসেছে এবং পরিমাণ মিলেছে কি? নিশ্চিত না হলে Approve করবেন না।")) return;
+  let note = prompt(
+    status === "approved" ?
+    "Admin Note (ঐচ্ছিক):" :
+    "Reject করার কারণ লিখুন:"
+  );
+
+  if(note === null) return;
+
+  note = note.trim();
+
+  if(status === "rejected" && !note){
+    notify("Reject করার কারণ লিখুন।", "error");
+    return;
   }
 
+  if(status === "approved"){
+    if(!confirm(
+      "আপনার নিজের bKash/Rocket অ্যাকাউন্টে টাকা এসেছে এবং পরিমাণ মিলেছে কি? নিশ্চিত না হলে Approve করবেন না।"
+    )){
+      return;
+    }
+  }
+
+  setButtonLoading(button, true, "Processing...");
+
   try{
-    await api("/api/admin/payments/review",{
+    await api("/api/admin/payments/review", {
       method:"POST",
       body:JSON.stringify({
         payment_id:paymentId,
-        status,
-        admin_note:note.trim()
+        status:status,
+        admin_note:note
       })
     });
 
-    notify(status==="approved"?"Payment approved.":"Payment rejected.","success");
+    notify(
+      status === "approved" ?
+      "Payment approved." :
+      "Payment rejected.",
+      "success"
+    );
 
-    await Promise.all([loadPayments(),loadStats()]);
+    await Promise.all([
+      loadPayments(),
+      loadStats()
+    ]);
 
   }catch(error){
-    notify(error.message,"error");
+    notify(error.message, "error");
+    setButtonLoading(button, false);
   }
 }
 
-// ===============================
-// INCOME STATISTICS
-// ===============================
+$("paymentBody").addEventListener("click", event => {
+  const button = event.target.closest("button[data-payment-action]");
+  if(!button || button.disabled) return;
+
+  const index = Number(button.dataset.paymentIndex);
+  const item = paymentRows[index];
+
+  if(!item || !item.id) return;
+
+  reviewPayment(
+    item.id,
+    button.dataset.paymentAction,
+    button
+  );
+});
+
+$("showPaymentsBtn").addEventListener("click", loadPayments);
+$("refreshPaymentsBtn").addEventListener("click", loadPayments);
+
+/* =========================================
+   INCOME STATISTICS
+========================================= */
 
 async function loadStats(){
-  const data=await api("/api/admin/payment-stats");
+  const data = await api("/api/admin/payment-stats");
 
-  const daily=data.daily||{};
-  const monthly=data.monthly||{};
-  const total=data.total||{};
-  const pending=data.pending||{};
+  const daily = data.daily || {};
+  const monthly = data.monthly || {};
+  const total = data.total || {};
+  const pending = data.pending || {};
 
-  $("dailyIncome").textContent=money(daily.total_bdt);
-  $("dailyCount").textContent=Number(daily.payment_count||0)+" approved payments";
-  $("monthlyIncome").textContent=money(monthly.total_bdt);
-  $("monthlyCount").textContent=Number(monthly.payment_count||0)+" approved payments";
-  $("totalIncome").textContent=money(total.total_bdt);
-  $("totalCount").textContent=Number(total.payment_count||0)+" approved payments";
-  $("pendingCount").textContent=Number(pending.payment_count||0);
+  $("dailyIncome").textContent = money(daily.total_bdt);
+  $("dailyCount").textContent =
+    Number(daily.payment_count || 0) + " approved payments";
 
-  const methods=Array.isArray(data.methods)?data.methods:[];
+  $("monthlyIncome").textContent = money(monthly.total_bdt);
+  $("monthlyCount").textContent =
+    Number(monthly.payment_count || 0) + " approved payments";
+
+  $("totalIncome").textContent = money(total.total_bdt);
+  $("totalCount").textContent =
+    Number(total.payment_count || 0) + " approved payments";
+
+  $("pendingCount").textContent =
+    Number(pending.payment_count || 0);
+
+  const methods = Array.isArray(data.methods) ? data.methods : [];
 
   if(!methods.length){
-    $("methodSummary").innerHTML='<div class="empty">এখনো কোনো পেমেন্টের হিসাব নেই।</div>';
+    $("methodSummary").innerHTML =
+      '<div class="empty">এখনো কোনো পেমেন্টের হিসাব নেই।</div>';
     return;
   }
 
-  $("methodSummary").innerHTML=methods.map(item=>`
+  $("methodSummary").innerHTML = methods.map(item => `
     <div class="method-card">
-      <strong>${safe(String(item.method||"").toUpperCase())}</strong>
+      <strong>${safe(String(item.method || "").toUpperCase())}</strong>
       <p>Approved Income: ${money(item.total_bdt)}</p>
-      <p>Payments: ${Number(item.payment_count||0)}</p>
+      <p>Payments: ${Number(item.payment_count || 0)}</p>
     </div>
   `).join("");
 }
 
-// ===============================
-// DASHBOARD REFRESH
-// ===============================
+/* =========================================
+   DASHBOARD REFRESH
+========================================= */
 
 async function refreshAll(){
-  $("refreshBtn").disabled=true;
-  $("refreshBtn").textContent="Refreshing...";
+  const button = $("refreshBtn");
 
-  try{
-    await Promise.all([
-      loadPaymentSettings(),
-      loadServices(),
-      loadStats(),
-      loadPayments(),
-      loadQrRequests()
-    ]);
+  setButtonLoading(button, true, "Refreshing...");
+  hideGlobal();
 
-    notify("Dashboard data refreshed.","success");
+  const tasks = [
+    ["Payment Settings", loadPaymentSettings],
+    ["Paid Services", loadServices],
+    ["Income Statistics", loadStats],
+    ["Payment Applications", loadPayments],
+    ["QR Access Requests", loadQrRequests]
+  ];
 
-  }catch(error){
-    showGlobal("Dashboard data loading error: "+error.message,"error");
-  }finally{
-    $("refreshBtn").disabled=false;
-    $("refreshBtn").textContent="Refresh Data";
+  const results = await Promise.allSettled(
+    tasks.map(task => task[1]())
+  );
+
+  const failed = [];
+
+  results.forEach((result, index) => {
+    if(result.status === "rejected"){
+      failed.push(tasks[index][0] + ": " + result.reason.message);
+    }
+  });
+
+  if(failed.length){
+    showGlobal(
+      "কিছু তথ্য লোড করা যায়নি:\n" + failed.join(" | "),
+      "error"
+    );
+    notify("কিছু Dashboard তথ্য লোড হয়নি।", "error");
+  }else{
+    notify("Dashboard data refreshed.", "success");
   }
+
+  setButtonLoading(button, false, "Refresh Data");
 }
 
-$("refreshBtn").addEventListener("click",refreshAll);
+$("refreshBtn").addEventListener("click", refreshAll);
 
-$("logoutBtn").addEventListener("click",async()=>{
+/* =========================================
+   LOGOUT
+========================================= */
+
+$("logoutBtn").addEventListener("click", async () => {
   if(!confirm("আপনি কি Logout করতে চান?")) return;
 
-  try{await api("/api/logout",{method:"POST"})}catch(error){}
+  try{
+    await api("/api/logout", {method:"POST"});
+  }catch(error){
+    // Local session is cleared even if the network request fails.
+  }
 
   localStorage.removeItem("rifat_ai_token");
   localStorage.removeItem("rifat_ai_user");
-  location.href="login.html";
+
+  location.href = "login.html";
 });
 
+/* =========================================
+   START
+========================================= */
+
 async function init(){
-  const allowed=await checkAdmin();
+  const allowed = await checkAdmin();
+
   if(!allowed) return;
+
   await refreshAll();
 }
 
 init();
+
 </script>
 
 </body>
