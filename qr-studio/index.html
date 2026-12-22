@@ -6,7 +6,6 @@
 <meta name="theme-color" content="#071426">
 <meta name="description" content="Rifora QR & Barcode Studio - Create custom QR codes, barcodes and scan codes with professional online tools.">
 <title>Rifora QR & Barcode Studio | Create & Scan</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -36,7 +35,7 @@ button{font:inherit}
 /* HEADER */
 header{
  position:sticky;top:0;z-index:50;
- background:rgba(7,20,38,.93);
+ background:rgba(7,20,38,.95);
  backdrop-filter:blur(14px);
  border-bottom:1px solid rgba(255,255,255,.08);
 }
@@ -50,37 +49,45 @@ header{
  border-radius:13px;color:#071426;
  background:linear-gradient(135deg,#ffe29a,#dca83e);
  font-size:25px;font-weight:800;
- box-shadow:0 5px 20px rgba(243,199,106,.2);
 }
-.brand-name{
- font-family:Inter,sans-serif;font-weight:800;
- letter-spacing:1px;font-size:19px;
-}
+.brand-name{font-family:Inter,sans-serif;font-weight:800;letter-spacing:1px;font-size:19px}
 .brand-name span{color:var(--gold)}
-.brand-sub{
- display:block;color:var(--muted);font-size:11px;font-weight:400;
-}
-.nav-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand-sub{display:block;color:var(--muted);font-size:11px}
+.nav-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .nav-link{
  color:#c8d5e4;font-size:14px;padding:9px 12px;border-radius:9px;
- transition:.2s;
 }
 .nav-link:hover{background:#142e4a;color:white}
 .back-btn{
  display:inline-flex;align-items:center;gap:8px;
  padding:10px 16px;border:1px solid var(--line);
- border-radius:10px;font-size:13px;color:white;transition:.2s;
+ border-radius:10px;font-size:13px;color:white;
 }
 .back-btn:hover{border-color:var(--gold);color:var(--gold)}
 
-/* ADMIN DASHBOARD BUTTON */
+.account-box{
+ display:flex;align-items:center;gap:10px;padding:7px 10px;
+ border:1px solid var(--line);border-radius:10px;
+ background:rgba(255,255,255,.035);flex-wrap:wrap;
+}
+.account-name{
+ font-size:12px;color:#dce8f5;max-width:150px;
+ overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.logout-btn{
+ border:1px solid rgba(243,199,106,.45);
+ background:transparent;color:var(--gold);
+ padding:7px 10px;border-radius:8px;font-size:12px;cursor:pointer;
+}
+.logout-btn:hover{background:rgba(243,199,106,.1)}
+
 .admin-dashboard-link{
  display:none;align-items:center;gap:8px;
- padding:10px 14px;border:1px solid rgba(243,199,106,.65);
+ padding:10px 14px;border:1px solid rgba(243,199,106,.75);
  border-radius:10px;color:#f3c76a;
  background:linear-gradient(135deg,#193b5e,#102640);
- font-size:13px;font-weight:700;transition:.2s;
- white-space:nowrap;
+ font-size:13px;font-weight:700;white-space:nowrap;
+ transition:.2s;
 }
 .admin-dashboard-link:hover{
  background:#244b70;transform:translateY(-2px);
@@ -110,28 +117,14 @@ header{
  line-height:1.16;margin:20px 0 16px;letter-spacing:-1.5px;
 }
 .hero h1 span{display:block;color:var(--gold)}
-.hero-description{
- max-width:650px;color:var(--muted);
- font-size:16px;line-height:1.9;
-}
+.hero-description{max-width:650px;color:var(--muted);font-size:16px;line-height:1.9}
 .hero-buttons{display:flex;flex-wrap:wrap;gap:13px;margin-top:28px}
 .primary-btn,.secondary-btn{
  display:inline-flex;align-items:center;justify-content:center;gap:9px;
- padding:13px 21px;border-radius:11px;font-weight:600;
- font-size:14px;transition:.2s;
+ padding:13px 21px;border-radius:11px;font-weight:600;font-size:14px;
 }
-.primary-btn{
- background:linear-gradient(135deg,#398ff8,#1765c5);
- color:white;box-shadow:0 8px 22px rgba(49,136,245,.2);
-}
-.primary-btn:hover{
- transform:translateY(-3px);
- box-shadow:0 12px 28px rgba(49,136,245,.3);
-}
-.secondary-btn{
- border:1px solid var(--line);
- background:rgba(255,255,255,.03);color:#e7edf5;
-}
+.primary-btn{background:linear-gradient(135deg,#398ff8,#1765c5);color:white}
+.secondary-btn{border:1px solid var(--line);background:rgba(255,255,255,.03);color:#e7edf5}
 .secondary-btn:hover{border-color:var(--gold);color:var(--gold)}
 .hero-art{min-height:280px;display:grid;place-items:center;position:relative}
 .art-card{
@@ -139,13 +132,11 @@ header{
  background:linear-gradient(145deg,#173a5e,#0e2540);
  border:1px solid #345777;box-shadow:var(--shadow);
  display:grid;place-items:center;transform:rotate(-5deg);
- position:relative;
 }
 .qr-pattern{
  width:145px;height:145px;display:grid;
  grid-template-columns:repeat(9,1fr);gap:4px;
- padding:10px;background:white;border-radius:12px;
- transform:rotate(5deg);
+ padding:10px;background:white;border-radius:12px;transform:rotate(5deg);
 }
 .qr-pattern span{background:#0a1b2d;border-radius:2px}
 .qr-pattern span:nth-child(3n),
@@ -159,15 +150,11 @@ header{
 .art-badge.one{top:25px;right:-15px;color:var(--gold)}
 .art-badge.two{bottom:25px;left:-15px;color:#82baff}
 
-/* QUICK STATS */
-.stats{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:14px;margin:10px 0 65px;
-}
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:10px 0 65px}
 .stat{
  padding:17px;border:1px solid var(--line);border-radius:13px;
- background:rgba(16,38,64,.65);
- display:flex;align-items:center;gap:13px;
+ background:rgba(16,38,64,.65);display:flex;align-items:center;gap:13px;
 }
 .stat-icon{
  width:42px;height:42px;display:grid;place-items:center;
@@ -176,7 +163,7 @@ header{
 .stat strong{display:block;font-size:16px}
 .stat small{color:var(--muted);font-size:12px}
 
-/* SECTION */
+/* TOOLS */
 .section{padding:12px 0 48px}
 .section-heading{
  display:flex;align-items:flex-end;justify-content:space-between;
@@ -195,22 +182,13 @@ header{
  min-height:205px;padding:22px;border:1px solid var(--line);
  border-radius:16px;
  background:linear-gradient(145deg,rgba(19,46,74,.95),rgba(12,31,52,.95));
- transition:transform .25s,border-color .25s,box-shadow .25s;overflow:hidden;
-}
-.tool-card:before{
- content:"";position:absolute;width:120px;height:120px;
- border-radius:50%;background:rgba(49,136,245,.06);
- right:-50px;top:-50px;transition:.3s;
+ transition:.25s;overflow:hidden;
 }
 .tool-card:hover{
  transform:translateY(-5px);border-color:rgba(243,199,106,.6);
  box-shadow:var(--shadow);
 }
-.tool-card:hover:before{transform:scale(1.5)}
-.tool-top{
- display:flex;justify-content:space-between;
- align-items:center;margin-bottom:16px;
-}
+.tool-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
 .tool-icon{
  width:49px;height:49px;display:grid;place-items:center;
  border-radius:13px;background:linear-gradient(145deg,#1b4771,#153453);
@@ -226,8 +204,7 @@ header{
  margin-top:auto;display:flex;justify-content:space-between;
  align-items:center;color:var(--gold);font-size:13px;font-weight:600;
 }
-.tool-open span:last-child{font-size:19px;transition:.2s}
-.tool-card:hover .tool-open span:last-child{transform:translateX(5px)}
+.tool-open span:last-child{font-size:19px}
 
 /* FEATURE */
 .feature{
@@ -255,9 +232,7 @@ header{
 .info strong{color:var(--gold)}
 
 /* FOOTER */
-footer{
- border-top:1px solid var(--line);background:#061222;padding:35px 0 22px;
-}
+footer{border-top:1px solid var(--line);background:#061222;padding:35px 0 22px}
 .footer-inner{
  display:flex;justify-content:space-between;align-items:center;
  gap:20px;flex-wrap:wrap;
@@ -274,24 +249,9 @@ footer{
  text-align:center;color:#8296ac;font-size:11px;
 }
 
-/* ACCOUNT & LOGIN PROTECTION */
+/* LOGIN PROTECTION */
 body.auth-check{visibility:hidden}
 body.auth-ready{visibility:visible}
-.account-box{
- display:flex;align-items:center;gap:10px;padding:7px 10px;
- border:1px solid var(--line);border-radius:10px;
- background:rgba(255,255,255,.035);flex-wrap:wrap;
-}
-.account-name{
- font-size:12px;color:#dce8f5;max-width:150px;
- overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
-}
-.logout-btn{
- border:1px solid rgba(243,199,106,.45);background:transparent;
- color:var(--gold);padding:7px 10px;border-radius:8px;
- font-size:12px;cursor:pointer;
-}
-.logout-btn:hover{background:rgba(243,199,106,.1)}
 .auth-error{
  position:fixed;inset:0;z-index:9999;background:#071426;color:#f7f9fd;
  display:flex;align-items:center;justify-content:center;
@@ -531,6 +491,7 @@ body.auth-ready{visibility:visible}
    করা আরও সহজ হয়।
   </p>
  </div>
+
  <div class="feature-list">
   <div class="feature-item"><span>✓</span> সহজ ব্যবহার</div>
   <div class="feature-item"><span>✓</span> আলাদা টুল পেজ</div>
@@ -596,88 +557,104 @@ body.auth-ready{visibility:visible}
   });
  }
 
- if(!token){
-  window.location.replace("login.html");
-  return;
- }
-
- fetch(API+"/api/me",{
-  method:"GET",
-  headers:{"Authorization":"Bearer "+token}
- })
- .then(async function(response){
+ async function getJson(url){
+  var response=await fetch(API+url,{
+   method:"GET",
+   headers:{"Authorization":"Bearer "+token}
+  });
   var data={};
   try{data=await response.json()}catch(e){}
+  return {response:response,data:data};
+ }
 
-  if(response.status===401||response.status===403){
-   clearSession();
+ async function start(){
+  if(!token){
    window.location.replace("login.html");
-   return null;
+   return;
   }
 
-  if(!response.ok||data.success===false){
-   throw new Error(data.message||"সার্ভার থেকে লগইন যাচাই করা যায়নি।");
-  }
-  return data;
- })
- .then(function(data){
-  if(!data)return;
-
-  var savedUser={};
   try{
-   savedUser=JSON.parse(localStorage.getItem("rifat_ai_user")||"{}");
-  }catch(e){savedUser={};}
+   /* প্রথমে সাধারণ লগইন যাচাই */
+   var memberResult=await getJson("/api/me");
 
-  var user=data.user||savedUser||{};
-  var displayName=user.name||user.email||"Member";
-  var area=document.getElementById("accountArea");
+   if(memberResult.response.status===401||memberResult.response.status===403){
+    clearSession();
+    window.location.replace("login.html");
+    return;
+   }
 
-  var name=document.createElement("span");
-  name.className="account-name";
-  name.textContent="স্বাগতম, "+displayName;
-  area.appendChild(name);
+   if(!memberResult.response.ok||memberResult.data.success===false){
+    throw new Error(memberResult.data.message||"সার্ভার থেকে লগইন যাচাই করা যায়নি।");
+   }
 
-  /*
-    Admin Dashboard button:
-    Only show when the server-verified /api/me response
-    identifies the current user as an administrator.
-  */
-  var role=String(user.role||"").toLowerCase();
-
-  if(role==="admin"){
-   var adminLink=document.createElement("a");
-   adminLink.href="admin-payment.html";
-   adminLink.className="admin-dashboard-link";
-   adminLink.textContent="⚙ Admin Dashboard";
-   adminLink.style.display="inline-flex";
-   adminLink.setAttribute("aria-label","Open Admin Dashboard");
-   area.appendChild(adminLink);
-  }
-
-  var logout=document.createElement("button");
-  logout.type="button";
-  logout.className="logout-btn";
-  logout.textContent="Logout";
-
-  logout.addEventListener("click",async function(){
-   logout.disabled=true;
-   logout.textContent="...";
+   var savedUser={};
    try{
-    await fetch(API+"/api/logout",{
-     method:"POST",
-     headers:{"Authorization":"Bearer "+token}
-    });
-   }catch(e){}
-   clearSession();
-   window.location.replace("login.html");
-  });
+    savedUser=JSON.parse(localStorage.getItem("rifat_ai_user")||"{}");
+   }catch(e){savedUser={};}
 
-  area.appendChild(logout);
-  document.body.className="auth-ready";
- })
- .catch(function(error){
-  showAuthError(error.message||"লগইন যাচাই করা যায়নি। আবার চেষ্টা করুন।");
- });
+   var user=memberResult.data.user||savedUser||{};
+   var displayName=user.name||user.email||"Member";
+   var area=document.getElementById("accountArea");
+
+   var name=document.createElement("span");
+   name.className="account-name";
+   name.textContent="স্বাগতম, "+displayName;
+   area.appendChild(name);
+
+   /*
+    * Admin পরিচয় আলাদাভাবে সার্ভার থেকে যাচাই।
+    * LocalStorage-এর role-কে Admin প্রমাণ হিসেবে ব্যবহার করা হবে না।
+    */
+   try{
+    var adminResult=await getJson("/api/admin/me");
+
+    if(adminResult.response.ok){
+     var adminData=adminResult.data||{};
+     var verifiedAdmin=adminData.user||adminData.admin||adminData;
+
+     if(String(verifiedAdmin.role||"").toLowerCase()==="admin"){
+      var adminLink=document.createElement("a");
+      adminLink.href="admin-payment.html";
+      adminLink.className="admin-dashboard-link";
+      adminLink.textContent="⚙ Admin Dashboard";
+      adminLink.style.display="inline-flex";
+      adminLink.setAttribute("aria-label","Open Admin Dashboard");
+      area.appendChild(adminLink);
+     }
+    }
+   }catch(adminError){
+    /* Admin যাচাই ব্যর্থ হলে Dashboard বাটন দেখানো হবে না */
+    console.log("Admin verification unavailable.");
+   }
+
+   /* Logout */
+   var logout=document.createElement("button");
+   logout.type="button";
+   logout.className="logout-btn";
+   logout.textContent="Logout";
+
+   logout.addEventListener("click",async function(){
+    logout.disabled=true;
+    logout.textContent="...";
+    try{
+     await fetch(API+"/api/logout",{
+      method:"POST",
+      headers:{"Authorization":"Bearer "+token}
+     });
+    }catch(e){}
+    clearSession();
+    window.location.replace("login.html");
+   });
+
+   area.appendChild(logout);
+   document.body.className="auth-ready";
+
+  }catch(error){
+   showAuthError(error.message||"লগইন যাচাই করা যায়নি। আবার চেষ্টা করুন।");
+  }
+ }
+
+ start();
 })();
 </script>
 
